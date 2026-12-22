@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<base href="/Site-masterdiver/">
+<script>
+/* Базовый адрес: /Site-masterdiver/ на GitHub Pages, / на воркере и локально.
+   Нужен до первой ссылки: на /blog/<slug>/ относительные пути иначе ломаются. */
+(function(){var h=location.hostname,b=/\.github\.io$/.test(h)?'/'+location.pathname.split('/')[1]+'/':'/',e=document.querySelector('base')||document.head.appendChild(document.createElement('base'));e.setAttribute('href',b)})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#04293a">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Первое погружение: что будет происходить по шагам — Глубже</title>
+<meta name="description" content="От анкеты о здоровье до первого вдоха под водой. Что проверят, чему научат, чего бояться не нужно и в каком случае стоит отказаться.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Глубже">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Первое погружение: что будет происходить по шагам — Глубже">
+<meta property="og:description" content="От анкеты о здоровье до первого вдоха под водой. Что проверят, чему научат, чего бояться не нужно и в каком случае стоит отказаться.">
+<meta property="og:image" content="https://bercutishka.github.io/Site-masterdiver/img/covers/pervoe.jpg">
+<meta property="og:url" content="https://bercutishka.github.io/Site-masterdiver/blog/pervoe-pogruzhenie-chto-budet-proishodit-po-shagam/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bercutishka.github.io/Site-masterdiver/blog/pervoe-pogruzhenie-chto-budet-proishodit-po-shagam/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304293a'/%3E%3Cpath d='M7 9h18' stroke='%238df3dd' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 9v11' stroke='%238df3dd' stroke-width='3'/%3E%3Ccircle cx='16' cy='23' r='4' fill='%23ff7a62'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=9423eaf5">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Павел Смотров","jobTitle":"PADI Rescue Diver, кандидат в Divemaster","url":"https://bercutishka.github.io/Site-masterdiver/","sameAs":["https://t.me/divemaster_glubzhe"]}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Первое погружение: что будет происходить по шагам","description":"От анкеты о здоровье до первого вдоха под водой. Что проверят, чему научат, чего бояться не нужно и в каком случае стоит отказаться.","datePublished":"2026-12-22","author":{"@type":"Person","name":"Павел Смотров"},"publisher":{"@type":"Person","name":"Павел Смотров"},"image":"https://bercutishka.github.io/Site-masterdiver/img/covers/pervoe.jpg","mainEntityOfPage":"https://bercutishka.github.io/Site-masterdiver/blog/pervoe-pogruzhenie-chto-budet-proishodit-po-shagam/"}</script>
+<meta property="article:published_time" content="2026-12-22">
+</head>
+<body data-page="home">
+<a class="skip" href="#main" data-anchor="main">К содержанию</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" data-go="home" aria-label="Глубже, на главную">Глубже<b>.</b></a>
+    <nav id="navlinks" aria-label="Основная навигация">
+      <a href="blog/" data-go="blog">Журнал</a>
+      <a href="logbook/" data-go="logbook">Логбук</a>
+      <a href="spots/" data-go="spots">Споты</a>
+      <a href="dive/" data-dive="">3D</a>
+      <a href="tools/" data-go="tools">Расчёты</a>
+      <a href="gallery/" data-go="gallery">Галерея</a>
+      <a href="about/" data-go="about">Обо мне</a>
+      <a class="btn" href="buddy/" data-go="buddy">Найти бади</a>
+    </nav>
+    <button type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="navlinks"><i></i><i></i></button>
+  </div>
+  <span id="read" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+
+<!-- ГЛАВНАЯ -->
+<div class="page deep" id="page-home">
+  <div class="depth" aria-hidden="true"><i></i><span id="depth-read">0 м</span></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Я живу там, где заканчивается воздух</h1>
+        <p class="hero-sub">Меня зовут Павел Смотров. Я Rescue Diver PADI и иду к Divemaster. Веду открытый логбук, разбираю аварии и ищу тех, с кем нырять.</p>
+        <div class="btns">
+          <a class="btn" href="buddy/" data-go="buddy">Найти бади</a>
+          <a class="btn btn-line" href="blog/" data-go="blog">Читать журнал</a>
+        </div>
+        <dl class="facts">
+          <div><dt id="dives-label">погружение в логбуке</dt><dd data-stat="dives">41</dd></div>
+          <div><dt>максимальная глубина</dt><dd>40 м</dd></div>
+          <div><dt>страны</dt><dd>3</dd></div>
+        </dl>
+      </div>
+      <div class="hero-img"><img src="img/selfi-na-rife.jpg" width="675" height="900" alt="Павел Смотров под водой у кораллового рифа" fetchpriority="high"></div>
+    </div>
+
+    <a class="dive" href="dive/" data-dive="">
+      <img src="dive/cover.jpg" width="1200" height="630" alt="Кадр 3D-сцены: дайвер у рифовой стены" loading="lazy" decoding="async">
+      <span class="dive-t">
+        <strong>Спустись сам, прямо в браузере</strong>
+        <span>Риф Рас-Мухаммад, «Тистлегорм» и Blue Hole в 3D. Меняй глубину, включай фонарь и смотри, как вода съедает цвета.</span>
+        <span class="btn">Погрузиться</span>
+      </span>
+    </a>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Свежее в журнале</h2><a class="more" href="blog/" data-go="blog">Все статьи →</a></div>
+      <div class="posts posts-home" id="home-posts"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Последние погружения</h2><a class="more" href="logbook/" data-go="logbook">Весь логбук →</a>
+        <p>Линия сверху — поверхность. Чем длиннее столбец, тем глубже был дайв.</p></div>
+      <div id="home-log"></div>
+    </section>
+
+    <section class="final">
+      <h2>Не ныряй один</h2>
+      <p>Оставь анкету: уровень, место, даты. Я проверю её вручную и добавлю в список, чтобы вы с будущим бади нашли друг друга.</p>
+      <a class="btn" href="buddy/" data-go="buddy">Заполнить анкету</a>
+    </section>
+  </div>
+</div>
+
+<!-- ЖУРНАЛ -->
+<div class="page" id="page-blog">
+  <div class="head deep"><div class="wrap"><h1>Журнал</h1><p>Безопасность, техника, снаряжение и места. Для тех, кто уже ныряет, и тех, кто собирается.</p></div></div>
+  <div class="wrap body">
+    <div class="filter">
+      <div class="search"><label class="vh" for="blog-q">Поиск по статьям</label><input id="blog-q" type="search" placeholder="Найти: маска, наркоз, самолёт…" autocomplete="off" enterkeyhint="search"><span id="blog-count" role="status"></span></div>
+      <div class="chips" id="blog-cats" role="group" aria-label="Рубрики"></div>
+    </div>
+    <div class="posts" id="blog-list"></div>
+  </div>
+</div>
+
+<!-- СТАТЬЯ -->
+<div class="page active" id="page-article">
+  <div class="head deep"><div class="wrap"><a class="back" href="blog/" data-go="blog">← Журнал</a><h1 id="art-title">Первое погружение: что будет происходить по шагам</h1><div class="art-meta" id="art-meta"><span>Путь</span><time datetime="2026-12-22">22 дек 2026</time><span>3 мин чтения</span></div></div></div>
+  <div class="wrap body">
+    <figure class="cover" id="art-cover"><img src="img/covers/pervoe.jpg" alt="" width="1200" height="675" decoding="async"></figure>
+    <div class="art">
+      <div id="art-toc"><nav class="toc" aria-label="Содержание статьи"><b>В статье</b><a href="#s-snachala-anketa" data-anchor="s-snachala-anketa">Сначала анкета</a><a href="#s-polchasa-teorii" data-anchor="s-polchasa-teorii">Полчаса теории</a><a href="#s-snaryazhenie" data-anchor="s-snaryazhenie">Снаряжение</a><a href="#s-melkovode" data-anchor="s-melkovode">Мелководье</a><a href="#s-samo-pogruzhenie" data-anchor="s-samo-pogruzhenie">Само погружение</a><a href="#s-ushi-chto-pochuvstvuesh" data-anchor="s-ushi-chto-pochuvstvuesh">Уши: что почувствуешь</a><a href="#s-chego-boyatsya-chasche-vsego" data-anchor="s-chego-boyatsya-chasche-vsego">Чего боятся чаще всего</a><a href="#s-kogda-luchshe-perenesti" data-anchor="s-kogda-luchshe-perenesti">Когда лучше перенести</a><a href="#s-esli-ponravilos" data-anchor="s-esli-ponravilos">Если понравилось</a></nav></div>
+      <article>
+        <div class="prose" id="art-body"><p>Пробное погружение не делает из тебя дайвера. Его задача проще: понять, нравится ли тебе дышать под водой. Сертификат для этого не нужен, рядом всё время будет инструктор. Ниже порядок, по которому обычно проходит день.</p>
+<h2 id="s-snachala-anketa">Сначала анкета</h2>
+<p>Перед водой заполняют медицинскую анкету. Вопросы про сердце, лёгкие, уши, эпилепсию, беременность, недавние операции. Отвечай честно: «да» не всегда означает отказ, но часто означает, что нужна справка от врача. Скрытая астма под водой опаснее, чем потерянная предоплата.</p>
+<h2 id="s-polchasa-teorii">Полчаса теории</h2>
+<p>Три правила, ради которых всё затевается:</p>
+<ol><li><strong>Дыши непрерывно.</strong> Никогда не задерживай дыхание: при подъёме воздух в лёгких расширяется.</li><li><strong>Продувай уши рано и часто.</strong> Начинай с первого метра, не жди боли.</li><li><strong>Показывай проблему сразу.</strong> Кивок и терпение тут не помогают, помогает сигнал.</li></ol>
+<h2 id="s-snaryazhenie">Снаряжение</h2>
+<p>На поверхности всё кажется тяжёлым и тесным. Баллон, жилет и грузы вместе весят больше двадцати килограммов. В воде вес исчезает. Костюм должен сидеть плотно, но не мешать глубоко вдохнуть, а маска держаться на лице без ремешка при лёгком вдохе носом.</p>
+<h2 id="s-melkovode">Мелководье</h2>
+<p>Сначала вы стоите по грудь или на коленях у дна. Инструктор попросит подышать, вынуть и вернуть регулятор, немного залить и продуть маску. Первые вдохи почти у всех частые, это нормально. Дай себе минуту и делай выдох длиннее вдоха.</p>
+<blockquote>Если на мелководье не понравилось, можно остановиться. Это не провал, а честный ответ на вопрос, за которым ты пришёл.</blockquote>
+<h2 id="s-samo-pogruzhenie">Само погружение</h2>
+<p>На пробных программах PADI предел глубины 12 метров, на практике часто хватает пяти–шести: там светлее, ярче цвета и больше рыбы. Плавать быстро не нужно. Руки держи при себе, кораллы не трогай, смотри на инструктора чаще, чем на рыб.</p>
+<h2 id="s-ushi-chto-pochuvstvuesh">Уши: что почувствуешь</h2>
+<p>Первые метры самые заметные, потому что давление там меняется быстрее всего. Зажми нос и мягко выдохни в него, пока не услышишь щелчок. Не получилось — поднимись на полметра и повтори. Терпеть боль нельзя: из-за упрямства на трёх метрах можно лишиться всей поездки. Подробно об этом есть <a href="blog/ushi-i-davlenie-kak-produvatsya-pravilno/">отдельная статья</a>.</p>
+<h2 id="s-chego-boyatsya-chasche-vsego">Чего боятся чаще всего</h2>
+<p><strong>«Кончится воздух».</strong> На пробном погружении манометр смотрит инструктор, а запас рассчитан с избытком. Но спросить «сколько осталось» можно в любой момент.</p>
+<p><strong>«Вода попадёт в маску».</strong> Попадёт, и это не авария. Прижми верхний край, выдохни носом, вода уйдёт снизу.</p>
+<p><strong>«Я запаникую».</strong> Если стало не по себе, остановись, возьмись за руку инструктора и сделай три длинных выдоха. Не прошло — покажи «вверх». Подниматься самому рывком нельзя.</p>
+<h2 id="s-kogda-luchshe-perenesti">Когда лучше перенести</h2>
+<ul><li>Насморк или заложенные уши.</li><li>Алкоголь накануне, недосып, похмелье.</li><li>Самолёт в ближайшие сутки.</li><li>Инструктор торопит, отмахивается от вопросов или берёт слишком большую группу.</li></ul>
+<h2 id="s-esli-ponravilos">Если понравилось</h2>
+<p>Следующий шаг — курс Open Water Diver: теория, занятия на закрытой воде и четыре погружения в море. Нужно уметь проплыть 200 метров без остановки (или 300 в маске и ластах) и продержаться на воде десять минут. Скорость не важна.</p></div>
+        <div class="art-end"><button type="button" class="btn btn-line" data-share>Поделиться</button><a class="btn btn-line" href="book/" data-go="book">Задать вопрос</a></div>
+      </article>
+    </div>
+    <aside class="rel" id="art-related"><h2>Читать дальше</h2><div class="posts posts-3"><a class="post" href="blog/den-kogda-moya-naparnica-poteryala-soznanie-pod-vodoy/" data-post="den-kogda-moya-naparnica-poteryala-soznanie-pod-vodoy"><img src="img/covers/naparnica-s.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="post-txt"><span class="post-meta"><b>Путь</b> 7 янв 2026</span><span class="post-t">День, когда моя напарница потеряла сознание под водой</span><span class="post-x">Седьмое января изменило моё отношение к дайвингу навсегда. История о том, почему я пошёл учиться на Rescue Diver — рассказываю как было.</span></span></a><a class="post" href="blog/azotnyy-narkoz-kogda-glubina-bet-v-golovu/" data-post="azotnyy-narkoz-kogda-glubina-bet-v-golovu"><img src="img/covers/narkoz-s.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="post-txt"><span class="post-meta"><b>Безопасность</b> 22 дек 2026</span><span class="post-t">Азотный наркоз: когда глубина бьёт в голову</span><span class="post-x">Глубже тридцати метров азот начинает работать как лёгкий анестетик. Как узнать наркоз у себя и у бади и почему самое опасное в нём то, что он приятен.</span></span></a><a class="post" href="blog/signaly-pod-vodoy-minimum-kotoryy-nuzhen-kazhdomu/" data-post="signaly-pod-vodoy-minimum-kotoryy-nuzhen-kazhdomu"><img src="img/covers/signaly-s.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="post-txt"><span class="post-meta"><b>Техника</b> 22 дек 2026</span><span class="post-t">Сигналы под водой: минимум, который нужен каждому</span><span class="post-x">Двенадцать жестов, которых хватает на обычное погружение. И одна привычка, без которой они не работают.</span></span></a></div></aside>
+  </div>
+</div>
+
+<!-- ЛОГБУК -->
+<div class="page" id="page-logbook">
+  <div class="head deep"><div class="wrap"><h1>Логбук</h1><p>Открытый дневник погружений: где, как глубоко, сколько минут и что запомнилось.</p></div></div>
+  <div class="wrap body">
+    <div class="goal" style="margin-top:0"><p><span>Путь к Divemaster</span><span><span data-stat="dives">41</span> из <span data-stat="goal">100</span> погружений</span></p><div class="goal-bar"><i style="width:41%"></i></div></div>
+    <div id="logbook-full"></div>
+  </div>
+</div>
+
+<!-- СПОТЫ -->
+<div class="page" id="page-spots">
+  <div class="head deep"><div class="wrap"><h1>Дайв-споты</h1><p>Глубины, уровень и условия мест, о которых пишу. Три из них можно сначала посмотреть в 3D.</p></div></div>
+  <div class="wrap body spots">
+    <div class="map">
+      <svg viewBox="0 0 400 440" role="img" aria-label="Схема: Синай и северная часть Красного моря">
+        <path fill="#d9d2b4" d="M0 0H44L15 57 57 126 110 233 162 299 185 369 202 384 219 440H0Z"/>
+        <path fill="#d9d2b4" d="M44 0 62 57 112 135 175 250 206 298 256 324 262 304 280 270 290 213 306 146 336 72 344 0Z"/>
+        <path fill="#c9c2a4" d="M400 0H352L342 102 322 213 300 270 375 298 400 341Z"/>
+        <text class="town" x="200" y="150" text-anchor="middle">Синай</text>
+        <text class="town" x="20" y="250">Египет</text>
+        <text class="sea" x="246" y="400">Красное море</text>
+        <a href="spots/blue-hole-dahab/" data-spot="blue-hole-dahab"><circle cx="292" cy="203" r="7"/><text x="281" y="208" text-anchor="end" style="fill:#0a2831">Blue Hole</text></a>
+        <a href="spots/ss-thistlegorm/" data-spot="ss-thistlegorm"><circle cx="215" cy="311" r="7"/><text x="166" y="316" text-anchor="end" style="fill:#0a2831">Thistlegorm</text><path d="M170 312H206" stroke="#0a2831" stroke-width="1.5"/></a>
+        <a href="spots/ras-mohammed/" data-spot="ras-mohammed"><circle cx="256" cy="324" r="7"/><text x="268" y="344">Ras Mohammed</text></a>
+      </svg>
+      <p>Схема упрощённая, не для навигации. Острова Гили — в Индонезии, рядом с Ломбоком.</p>
+    </div>
+    <div><div class="chips" id="spot-cats" role="group" aria-label="Регион"></div><div class="spot-list" id="spot-list"></div></div>
+  </div>
+</div>
+
+<!-- СПОТ -->
+<div class="page" id="page-spot-detail">
+  <div class="head deep"><div class="wrap"><a class="back" href="spots/" data-go="spots">← Все споты</a><h1 id="sd-title"></h1><p id="sd-sub"></p></div></div>
+  <div class="wrap body">
+    <figure class="cover" id="sd-cover"></figure>
+    <dl class="spec" id="sd-facts"></dl>
+    <div class="narrow">
+      <div class="prose" id="sd-body"></div>
+      <div class="art-end"><a class="btn" id="sd-dive" href="dive/" hidden>Посмотреть в 3D</a><a class="btn btn-line" href="buddy/" data-go="buddy">Найти бади сюда</a><button type="button" class="btn btn-line" data-share>Поделиться</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- РАСЧЁТЫ -->
+<div class="page" id="page-tools">
+  <div class="head deep"><div class="wrap"><h1>Расчёты</h1><p>Прикинуть воздух и смесь до того, как собирать баллон. Меняй числа, ответ обновится сразу.</p></div></div>
+  <div class="wrap body">
+    <div class="calcs">
+      <section class="calc"><div class="calc-in"><h2>На сколько хватит воздуха</h2><p>Время на одной глубине, пока давление не упадёт до остатка.</p>
+        <div class="calc-f">
+          <div class="f"><label for="g-depth">Глубина, м</label><input id="g-depth" inputmode="decimal" value="18"></div>
+          <div class="f"><label for="g-sac">Расход, л/мин</label><input id="g-sac" inputmode="decimal" value="20"></div>
+          <div class="f"><label for="g-tank">Баллон, л</label><input id="g-tank" inputmode="decimal" value="12"></div>
+          <div class="f"><label for="g-start">Старт, бар</label><input id="g-start" inputmode="decimal" value="200"></div>
+          <div class="f"><label for="g-end">Остаток, бар</label><input id="g-end" inputmode="decimal" value="50"></div>
+        </div></div><div class="calc-out deep"><dl id="g-out" aria-live="polite"></dl></div></section>
+      <section class="calc"><div class="calc-in"><h2>Мой расход</h2><p>Возьми цифры из логбука. Лучше усреднить по нескольким погружениям.</p>
+        <div class="calc-f">
+          <div class="f"><label for="s-used">Потрачено, бар</label><input id="s-used" inputmode="decimal" value="130"></div>
+          <div class="f"><label for="s-tank">Баллон, л</label><input id="s-tank" inputmode="decimal" value="12"></div>
+          <div class="f"><label for="s-min">Время, мин</label><input id="s-min" inputmode="decimal" value="45"></div>
+          <div class="f"><label for="s-avg">Средняя глубина, м</label><input id="s-avg" inputmode="decimal" value="12"></div>
+        </div></div><div class="calc-out deep"><dl id="s-out" aria-live="polite"></dl></div></section>
+      <section class="calc"><div class="calc-in"><h2>Найтрокс</h2><p>Предел глубины для смеси и какой глубине на воздухе она соответствует по азоту.</p>
+        <div class="calc-f">
+          <div class="f"><label for="n-o2">Кислород, %</label><input id="n-o2" inputmode="decimal" value="32"></div>
+          <div class="f"><label for="n-depth">Глубина, м</label><input id="n-depth" inputmode="decimal" value="30"></div>
+        </div></div><div class="calc-out deep"><dl id="n-out" aria-live="polite"></dl></div></section>
+    </div>
+    <p class="disc">Расчёты учебные и не заменяют курс, компьютер и анализатор газа. Они не считают бездекомпрессионный предел, а расход растёт от холода, течения и волнения. Подробнее: <a href="blog/pravilo-tretey-skolko-vozduha-brat-pod-vodu/" data-post="pravilo-tretey-skolko-vozduha-brat-pod-vodu">правило третей</a> и <a href="blog/naytroks-prostymi-slovami-chto-daet-i-chego-ne-daet/" data-post="naytroks-prostymi-slovami-chto-daet-i-chego-ne-daet">найтрокс простыми словами</a>.</p>
+  </div>
+</div>
+
+<!-- ГАЛЕРЕЯ -->
+<div class="page" id="page-gallery">
+  <div class="head deep"><div class="wrap"><h1>Галерея</h1><p>Кадры с погружений и с борта. Нажми на снимок, чтобы открыть его целиком.</p></div></div>
+  <div class="wrap body">
+    <div class="gal" id="gallery">
+      <a href="img/selfi-na-rife.jpg"><img src="img/selfi-na-rife.jpg" width="675" height="900" loading="lazy" decoding="async" alt="На рифе, Красное море"></a>
+      <a href="img/ballony-s-naytroksom-na-bote.jpg"><img src="img/ballony-s-naytroksom-na-bote.jpg" width="506" height="900" loading="lazy" decoding="async" alt="Баллоны с найтроксом на боте"></a>
+      <a href="img/brifing-pered-pogruzheniem.jpg"><img src="img/brifing-pered-pogruzheniem.jpg" width="900" height="675" loading="lazy" decoding="async" alt="Подготовка перед погружением"></a>
+      <a href="img/pered-pogruzheniem.jpg"><img src="img/pered-pogruzheniem.jpg" width="900" height="675" loading="lazy" decoding="async" alt="Перед заходом в воду, Шарм"></a>
+      <a href="img/v-polnom-snaryazhenii-na-palube.jpg"><img src="img/v-polnom-snaryazhenii-na-palube.jpg" width="900" height="675" loading="lazy" decoding="async" alt="В полном снаряжении на палубе, Синай"></a>
+    </div>
+  </div>
+</div>
+
+<!-- ОБО МНЕ -->
+<div class="page" id="page-about">
+  <div class="head deep"><div class="wrap"><h1>Обо мне</h1><p>Rescue Diver PADI на пути к Divemaster. Учусь, ошибаюсь, разбираю и пишу об этом открыто.</p></div></div>
+  <div class="wrap body about">
+    <img src="img/pavel-smotrov.jpg" width="900" height="675" loading="lazy" decoding="async" alt="Павел Смотров в снаряжении перед погружением">
+    <div>
+      <div class="prose">
+        <p>Пришёл в дайвинг через пробное погружение в отпуске — и понял, что хочу разобраться, как это работает по-настоящему.</p>
+        <p>Нырял в трёх странах: в Египте, в Турции на рэке «Париж-2» и в Доминикане. Самое глубокое погружение — 40 метров.</p>
+        <p>Этот сайт — мой открытый логбук и блог. Пишу про то, что происходит на погружениях, разбираю аварийные случаи из открытых источников и ищу людей, которым интересно нырять вместе.</p>
+        <p>Не инструктор, не гид — просто человек в процессе, который думает вслух. Если тебе близко то, что я пишу, или ищешь бади для поездки — напиши.</p>
+      </div>
+      <div class="goal"><p><span>Путь к Divemaster</span><span><span data-stat="dives">41</span> из <span data-stat="goal">100</span> погружений</span></p><div class="goal-bar"><i style="width:41%"></i></div></div>
+      <ul class="certs">
+        <li>Open Water Diver <span>PADI</span></li><li>Advanced Open Water <span>PADI</span></li><li>Deep Diver, 40 м <span>PADI</span></li><li>Enriched Air Nitrox <span>PADI</span></li><li>Rescue Diver <span>PADI</span></li><li>Первая помощь <span>EFR</span></li><li>Divemaster <span class="next">в процессе</span></li>
+      </ul>
+      <div class="art-end"><a class="btn" href="book/" data-go="book">Написать мне</a><a class="btn btn-line" href="blog/den-kogda-moya-naparnica-poteryala-soznanie-pod-vodoy/" data-post="den-kogda-moya-naparnica-poteryala-soznanie-pod-vodoy">Почему я пошёл на Rescue</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- БАДИ -->
+<div class="page" id="page-buddy">
+  <div class="head deep"><div class="wrap"><h1>Найти бади</h1><p>Здесь дайверы, которые уже написали, что ищут напарника. Выбирай по уровню и месту или добавь себя.</p></div></div>
+  <div class="wrap body buddy-g">
+    <section>
+      <h2>Кто ищет сейчас</h2>
+      <div id="buddy-list"></div>
+      <div class="pairs" id="pairs" hidden><h2>Уже нашли друг друга</h2><ul id="pairs-list"></ul></div>
+    </section>
+    <section>
+      <h2>Добавить себя</h2>
+      <form class="form" id="buddy-form" novalidate>
+        <div class="f"><label for="b-name">Имя</label><input id="b-name" name="name" autocomplete="given-name" maxlength="100" aria-describedby="b-name-err"><span class="err" id="b-name-err"></span></div>
+        <div class="f"><label for="b-tg">Telegram</label><input id="b-tg" name="tg" placeholder="@nick" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" aria-describedby="b-tg-err b-tg-hint"><span class="err" id="b-tg-err"></span><span class="hint" id="b-tg-hint">Будет виден всем в списке, по нему тебе напишут.</span></div>
+        <div class="f"><label for="b-level">Уровень</label><select id="b-level" name="level"><option>OWD</option><option>Advanced OWD</option><option>Rescue Diver</option><option>Divemaster</option><option>Инструктор</option></select></div>
+        <div class="f"><label for="b-loc">Где и когда хочешь нырять</label><input id="b-loc" name="loc" placeholder="Дахаб, март" maxlength="200"></div>
+        <div class="f"><label for="b-about">Пара слов о себе</label><textarea id="b-about" name="about" placeholder="Сколько погружений, что ищешь в напарнике" maxlength="1000"></textarea></div>
+        <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Отправить анкету</button>
+        <p class="hint">Анкета появится в списке после ручной проверки.</p>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- КОНТАКТ -->
+<div class="page" id="page-book">
+  <div class="head deep"><div class="wrap"><h1>Написать мне</h1><p>Вопрос по статье, тема для разбора или идея поездки. Быстрее всего отвечаю в <a href="https://t.me/divemaster_glubzhe" target="_blank" rel="noopener">Telegram</a>.</p></div></div>
+  <div class="wrap body"><div class="narrow">
+    <form class="form" id="contact-form" novalidate>
+      <div class="f"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" maxlength="100" aria-describedby="f-name-err"><span class="err" id="f-name-err"></span></div>
+      <div class="f"><label for="f-contact">Telegram или email</label><input id="f-contact" name="contact" autocapitalize="none" spellcheck="false" maxlength="120" aria-describedby="f-contact-err"><span class="err" id="f-contact-err"></span></div>
+      <div class="f"><label for="f-topic">Тема</label><select id="f-topic" name="topic"><option>Вопрос по статье или разбору</option><option>Нырнуть вместе</option><option>Тема для статьи</option><option>Другое</option></select></div>
+      <div class="f"><label for="f-level">Твой уровень</label><select id="f-level" name="level"><option>Пока не ныряю</option><option>Open Water</option><option>Advanced / Rescue</option><option>Divemaster и выше</option></select></div>
+      <div class="f full"><label for="f-message">Сообщение</label><textarea id="f-message" name="message" maxlength="3000" aria-describedby="f-message-err"></textarea><span class="err" id="f-message-err"></span></div>
+      <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn full" type="submit">Отправить</button>
+      <p class="form-msg full" role="status"></p>
+    </form>
+  </div></div>
+</div>
+
+</main>
+
+<footer class="foot deep">
+  <div class="wrap">
+    <div><a class="logo" href="./" data-go="home">Глубже<b>.</b></a><p>Блог о дайвинге без глянца. Новые записи и заметки с погружений выходят в Telegram.</p></div>
+    <nav aria-label="Нижнее меню">
+      <a href="blog/" data-go="blog">Журнал</a><a href="logbook/" data-go="logbook">Логбук</a><a href="spots/" data-go="spots">Споты</a>
+      <a href="dive/" data-dive="">3D-погружение</a><a href="tools/" data-go="tools">Расчёты</a><a href="gallery/" data-go="gallery">Галерея</a>
+      <a href="about/" data-go="about">Обо мне</a><a href="buddy/" data-go="buddy">Найти бади</a><a href="book/" data-go="book">Написать</a>
+      <a href="https://t.me/divemaster_glubzhe" target="_blank" rel="noopener">Telegram</a><button type="button" data-share>Поделиться</button>
+    </nav>
+    <small>© 2026 Павел Смотров. Статьи не заменяют курс, инструктора и врача.</small>
+  </div>
+</footer>
+
+<section id="chat-panel" role="dialog" aria-label="Помощник по сайту" hidden>
+  <div class="chat-h"><b>Помощник по сайту</b><button type="button" id="chat-close" aria-label="Закрыть помощника">✕</button></div>
+  <div id="chat-body" role="log" aria-live="polite"></div>
+  <div id="chat-ask"></div>
+  <form id="chat-form"><label class="vh" for="chat-input">Вопрос</label><input id="chat-input" placeholder="Спроси о дайвинге" autocomplete="off" maxlength="300"><button class="btn" type="submit" aria-label="Отправить">↑</button></form>
+</section>
+<button type="button" id="chat-fab" aria-label="Открыть помощника" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
+
+<dialog id="viewer" aria-label="Просмотр фотографии">
+  <img id="viewer-img" src="data:," alt="">
+  <div class="viewer-bar"><button type="button" data-step="-1" aria-label="Предыдущее фото">←</button><p id="viewer-cap"></p><button type="button" data-step="1" aria-label="Следующее фото">→</button><button type="button" data-close aria-label="Закрыть">✕</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="assets/data.js?v=e2c0ed3c"></script>
+<script src="assets/render.js?v=e0dba5dd"></script>
+<script src="assets/app.js?v=17dd07ce"></script>
+</body>
+</html>

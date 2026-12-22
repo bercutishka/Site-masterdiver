@@ -36,9 +36,23 @@ await check('Pages: index.html отдаётся и похож на сайт', as
   const r = await fetch(PAGES);
   expect(r.ok, `HTTP ${r.status}`);
   const html = await r.text();
-  expect(html.length > 100_000, `подозрительно маленький (${html.length} байт)`);
   expect(html.includes('id="page-home"'), 'нет разметки SPA (id="page-home")');
+  const parts = [...html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)].map((m) => m[1]);
+  expect(parts.length === 4, `ожидали 4 файла assets/, нашли ${parts.length}`);
+  for (const f of parts) {
+    const a = await fetch(PAGES + f);
+    expect(a.ok, `${f}: HTTP ${a.status}`);
+  }
   return `${Math.round(html.length / 1024)} КБ`;
+});
+
+await check('Pages: статья и раздел отдаются готовыми страницами', async () => {
+  const map = await (await fetch(PAGES + 'sitemap.xml')).text();
+  const urls = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const res = await Promise.all(urls.map((u) => fetch(u)));
+  const lost = res.filter((r) => !r.ok).map((r) => r.url);
+  expect(urls.length > 30 && !lost.length, `не открываются: ${lost.join(', ') || 'карта сайта пуста'}`);
+  return `${urls.length} адресов из sitemap.xml`;
 });
 
 await check('Pages: /dive/ (3D-погружение) отдаётся вместе с обложкой', async () => {
