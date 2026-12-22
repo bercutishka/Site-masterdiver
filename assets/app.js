@@ -207,9 +207,18 @@ function depthChart(list, limit) {
       + '<span class="chart-t">' + esc(f.Place) + '</span><span class="chart-d">' + [f.DiveNumber && '№ ' + esc(f.DiveNumber), ruDate(f.Date)].filter(Boolean).join(' · ') + '</span></li>';
   }).join('') + '</ol>';
 }
-function logRow(f) { // пустые поля не показываем: у старых погружений записано не всё
+// Одинаковые записи без номера (погружения, которые не записывались) сворачиваем в одну «×6»
+function groupDives(list) {
+  const seen = new Map();
+  list.forEach((f) => {
+    const key = f.DiveNumber ? Symbol() : JSON.stringify([f.Place, f.Location, f.Date, f.Depth, f.Duration, f.Visibility, f.Notes]);
+    if (seen.has(key)) seen.get(key).count++; else seen.set(key, { f, count: 1 });
+  });
+  return [...seen.values()];
+}
+function logRow({ f, count }) { // пустые поля не показываем: у старых погружений записано не всё
   const facts = [['Глубина', f.Depth], ['Время', f.Duration], ['Видимость', f.Visibility]].filter((x) => x[1]);
-  return '<li class="log"><span class="log-n">' + esc(f.DiveNumber) + '</span>'
+  return '<li class="log"><span class="log-n">' + (f.DiveNumber ? esc(f.DiveNumber) : count > 1 ? '×' + count : '') + '</span>'
     + '<div class="log-main"><h3>' + esc(f.Place) + '</h3><p class="log-w">' + [esc(f.Location), ruDate(f.Date)].filter(Boolean).join(', ') + '</p>'
     + (f.Notes ? '<p>' + esc(f.Notes) + '</p>' : '') + '</div>'
     + '<dl class="log-f">' + facts.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl></li>';
@@ -222,7 +231,7 @@ function renderLogbook() {
     const list = d.records.map((r) => r.fields);
     const chart = depthChart(list, 12);
     el.innerHTML = list.length
-      ? (chart && '<div class="deep">' + chart + '</div>') + '<ul class="logs">' + list.map(logRow).join('') + '</ul>'
+      ? (chart && '<div class="deep">' + chart + '</div>') + '<ul class="logs">' + groupDives(list).map(logRow).join('') + '</ul>'
       : '<div class="note">Записей пока нет.</div>';
     el.dataset.ok = 1;
   }).catch(() => { el.innerHTML = failed('Логбук не загрузился.', 'renderLogbook'); });
