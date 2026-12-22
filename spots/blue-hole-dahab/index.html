@@ -1,1887 +1,333 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<base href="/Site-masterdiver/">
 <meta charset="UTF-8">
-<meta name="color-scheme" content="light only">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/Site-masterdiver/">
+<script>
+/* Базовый адрес: /Site-masterdiver/ на GitHub Pages, / на воркере и локально.
+   Нужен до первой ссылки: на /blog/<slug>/ относительные пути иначе ломаются. */
+(function(){var h=location.hostname,b=/\.github\.io$/.test(h)?'/'+location.pathname.split('/')[1]+'/':'/',e=document.querySelector('base')||document.head.appendChild(document.createElement('base'));e.setAttribute('href',b)})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#04293a">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Blue Hole · Дахаб — Глубже</title>
-
-<meta property="og:type"        content="website">
-<meta property="og:site_name"   content="Глубже">
-<meta property="og:title"       content="Blue Hole · Дахаб — Глубже">
+<meta name="description" content="Легендарная воронка у берега Дахаба. Красивая и безопасная — если уважать лимиты.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Глубже">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Blue Hole · Дахаб — Глубже">
 <meta property="og:description" content="Легендарная воронка у берега Дахаба. Красивая и безопасная — если уважать лимиты.">
-<meta property="og:image"       content="https://bercutishka.github.io/Site-masterdiver/og-cover.jpg">
-<meta property="og:url"         content="https://bercutishka.github.io/Site-masterdiver/spots/blue-hole-dahab/">
-<meta property="og:locale"      content="ru_RU">
-<meta name="twitter:card"       content="summary_large_image">
-<meta name="twitter:title"      content="Blue Hole · Дахаб — Глубже">
-<meta name="twitter:description" content="Легендарная воронка у берега Дахаба. Красивая и безопасная — если уважать лимиты.">
-<meta name="twitter:image"      content="https://bercutishka.github.io/Site-masterdiver/og-cover.jpg">
-<meta name="description"        content="Легендарная воронка у берега Дахаба. Красивая и безопасная — если уважать лимиты.">
-<link rel="canonical"           href="https://bercutishka.github.io/Site-masterdiver/spots/blue-hole-dahab/">
+<meta property="og:image" content="https://bercutishka.github.io/Site-masterdiver/img/covers/spot-bluehole.jpg">
+<meta property="og:url" content="https://bercutishka.github.io/Site-masterdiver/spots/blue-hole-dahab/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bercutishka.github.io/Site-masterdiver/spots/blue-hole-dahab/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304293a'/%3E%3Cpath d='M7 9h18' stroke='%238df3dd' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 9v11' stroke='%238df3dd' stroke-width='3'/%3E%3Ccircle cx='16' cy='23' r='4' fill='%23ff7a62'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root{ color-scheme: light;
-    --abyss:#063040;     /* тёмная бирюза только для баннеров/футера */
-    --deep:#0a4358;
-    --teal:#0a7d8c;
-    --aqua:#0a8a96;      /* акцент на светлом — тёмный аква */
-    --aqua-light:#1fb6bd;
-    --foam:#0a8a96;
-    --coral:#e8543f;     /* тёплый акцент, контрастный на светлом */
-    --sun:#d99412;       /* статистика — приглушённое золото, читается на светлом */
-    --bg:#f3f6f5;        /* основной светлый фон */
-    --bg-alt:#e7eeed;    /* чередующийся фон секций */
-    --card:#ffffff;
-    --text:#0d2731;      /* основной тёмный текст */
-    --text-dim:#4a6168;  /* второстепенный текст, тоже тёмный */
-    --line:rgba(13,39,49,.12);
-    /* ── дизайн-токены: радиусы и тени ── */
-    --r-sm:12px; --r-md:16px; --r-lg:22px; --r-xl:28px; --pill:999px;
-    --sh-1:0 4px 14px rgba(13,39,49,.05);
-    --sh-2:0 8px 24px rgba(13,39,49,.07);
-    --sh-3:0 16px 40px rgba(13,39,49,.13);
-    --ease:cubic-bezier(.22,.61,.36,1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Outfit',sans-serif;background:#f3f6f5;color:#0d2731;overflow-x:hidden;line-height:1.65;-webkit-text-size-adjust:100%}
-  h1,h2,h3,h4{font-family:'Fraunces',serif;line-height:1.08;font-weight:900;color:#0a1f27}
-  ::selection{background:#e8543f;color:#fff}
-  a{color:inherit}
-  /* видимый фокус для клавиатуры (на программный фокус заголовков не влияет) */
-  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
-    outline:2px solid #1fb6bd;outline-offset:2px;border-radius:6px}
-
-  /* NAV */
-  nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;
-    align-items:center;padding:16px 6vw;backdrop-filter:blur(14px);
-    background:rgba(6,48,64,.92);border-bottom:1px solid rgba(255,255,255,.1)}
-  .logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.4rem;letter-spacing:-.5px;color:#8df3dd;cursor:pointer;background:none;border:none}
-  .logo span{color:#e8543f}
-  .nav-links{display:flex;gap:26px;align-items:center}
-  .nav-links button{color:#eaf6f5;background:none;border:none;font-family:'Outfit';font-size:.94rem;
-    font-weight:500;cursor:pointer;opacity:.9;transition:.2s;padding:6px 2px;border-bottom:2px solid transparent}
-  .nav-links button:hover{opacity:1;color:#8df3dd}
-  .nav-links button.active{color:#8df3dd;border-bottom-color:#e8543f;opacity:1}
-  .nav-cta{background:#e8543f!important;color:#fff!important;padding:9px 20px!important;
-    border-radius:40px!important;border:none!important;opacity:1!important}
-  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
-  .burger span{width:26px;height:2px;background:#8df3dd;transition:.3s}
-
-  /* PAGE SYSTEM */
-  .page{display:none;animation:fade .5s ease}
-  .page.active{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-  .btn{display:inline-block;padding:14px 30px;border-radius:50px;font-weight:600;text-decoration:none;
-    font-size:.95rem;transition:transform .25s,box-shadow .25s;cursor:pointer;border:none;font-family:'Outfit'}
-  .btn-primary{background:#e8543f;color:#fff;box-shadow:0 10px 30px rgba(232,84,63,.35)}
-  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(232,84,63,.5)}
-  .btn-ghost{background:transparent;color:#0a8a96;border:1.5px solid #0a8a96}
-  .btn-ghost:hover{background:rgba(10,138,150,.1);transform:translateY(-3px)}
-  /* ghost button on dark band/hero stays light */
-  header .btn-ghost,.band .btn-ghost{color:#bff3ee;border-color:rgba(191,243,238,.6)}
-  header .btn-ghost:hover,.band .btn-ghost:hover{background:rgba(191,243,238,.14)}
-
-  /* HERO */
-  header{min-height:100vh;position:relative;display:flex;align-items:center;padding:110px 6vw 56px;
-    background:radial-gradient(120% 90% at 70% 8%,rgba(39,208,213,.32),transparent 55%),
-      radial-gradient(100% 80% at 8% 92%,rgba(10,125,140,.45),transparent 60%),
-      linear-gradient(180deg,#021b2e,#053a52 70%,#021b2e);overflow:hidden}
-  .rays{position:absolute;inset:0;opacity:.5;pointer-events:none;
-    background:repeating-linear-gradient(105deg,transparent 0 40px,rgba(141,243,221,.05) 40px 42px);animation:drift 18s linear infinite}
-  @keyframes drift{to{transform:translateX(-120px)}}
-  .bubbles{position:absolute;inset:0;pointer-events:none}
-  .bubbles i{position:absolute;bottom:-40px;border-radius:50%;
-    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(141,243,221,.1));animation:rise linear infinite}
-  @keyframes rise{to{transform:translateY(-115vh);opacity:0}}
-  .hero-inner{position:relative;z-index:2;max-width:920px}
-  .hero-inner h1{color:#fff}
-  .hero-split{max-width:1240px;width:100%;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
-  .hero-copy{min-width:0}
-  .hero-photo{position:relative}
-  .hero-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block;
-    box-shadow:0 30px 70px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.14)}
-  .photo-cap{position:absolute;left:16px;bottom:16px;background:rgba(6,48,64,.78);backdrop-filter:blur(6px);
-    color:#cfe6e4;font-size:.78rem;padding:7px 14px;border-radius:30px;letter-spacing:.5px}
-  .about-photo img{width:100%;height:100%;object-fit:cover;border-radius:24px;display:block}
-  .gallery figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
-  .gallery figure:hover img{transform:scale(1.08)}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:3px;
-    text-transform:uppercase;color:#8df3dd;margin-bottom:22px;font-weight:600}
-  .eyebrow::before{content:"";width:34px;height:1px;background:#8df3dd}
-  h1{font-size:clamp(2.6rem,7vw,5.4rem);letter-spacing:-2px}
-  h1 em{font-style:italic;font-weight:500;color:#8df3dd}
-  .hero-sub{font-size:clamp(1.05rem,2vw,1.3rem);max-width:580px;margin:20px 0 30px;color:#cfe6e4}
-  .cta-row{display:flex;gap:16px;flex-wrap:wrap}
-  .stats{display:flex;gap:48px;margin-top:44px;flex-wrap:wrap}
-  .stat b{font-family:'Space Mono',monospace;font-weight:700;font-size:2.4rem;color:#d99412;display:block;line-height:1;letter-spacing:-1px}
-  .stat span{font-size:.84rem;color:#aed4d2;letter-spacing:1px}
-
-  /* SECTIONS */
-  section{padding:100px 6vw;position:relative}
-  .narrow{max-width:1180px;margin:0 auto}
-  .sec-head{margin-bottom:50px;max-width:680px}
-  .sec-head .eyebrow{color:#076670}
-  .sec-head .eyebrow::before{background:#0a8a96}
-  .sec-head h2{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-1px}
-  .sec-head h2 em{color:#0a8a96;font-style:italic;font-weight:500}
-  .sec-head p{margin-top:14px;color:#4a6168}
-  .alt-bg{background:#e7eeed}
-
-  /* page header band */
-  .band{padding:150px 6vw 70px;background:radial-gradient(120% 100% at 80% 0%,rgba(39,208,213,.25),transparent 60%),linear-gradient(180deg,#053a52,#021b2e);position:relative;overflow:hidden}
-  .band .rays{opacity:.35}
-  .band-inner{position:relative;z-index:2;max-width:1180px;margin:0 auto}
-  .band h1{color:#fff}
-  .crumb{font-size:.82rem;color:#9fe9e1;letter-spacing:1px;margin-bottom:14px;cursor:pointer}
-  .crumb:hover{text-decoration:underline}
-  .band h1{font-size:clamp(2.4rem,6vw,4.2rem)}
-  .band p{margin-top:16px;max-width:620px;color:#cfe6e4;font-size:1.1rem}
-
-  /* GALLERY */
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-rows:210px}
-  .gallery figure{position:relative;border-radius:18px;overflow:hidden;cursor:pointer}
-  .gallery figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:42px 16px 14px;
-    font-size:.86rem;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(2,27,46,.92));
-    opacity:0;transition:.3s;transform:translateY(8px)}
-  .gallery figure:hover figcaption{opacity:1;transform:translateY(0)}
-  /* на тач-устройствах hover нет — подписи видны всегда */
-  @media(hover:none),(max-width:880px){
-    .gallery figure figcaption{opacity:1;transform:none;padding:32px 14px 12px}
-  }
-  .ph{width:100%;height:100%;transition:transform .6s;display:flex;align-items:center;justify-content:center;font-size:2.4rem}
-  .gallery figure:hover .ph{transform:scale(1.08)}
-  .g1{grid-column:span 2;grid-row:span 2}.g-wide{grid-column:span 2}
-  .ph-a{background:linear-gradient(135deg,#0a7d8c,#27d0d5)}
-  .ph-b{background:linear-gradient(135deg,#053a52,#0a7d8c)}
-  .ph-c{background:linear-gradient(160deg,#27d0d5,#8df3dd)}
-  .ph-d{background:linear-gradient(135deg,#021b2e,#0a7d8c)}
-  .ph-e{background:linear-gradient(140deg,#ff6b5c,#ffd166)}
-  .ph-f{background:linear-gradient(135deg,#0a7d8c,#053a52)}
-  .ph-g{background:linear-gradient(150deg,#1a4f6b,#27d0d5)}
-  .ph-h{background:linear-gradient(135deg,#ffd166,#ff6b5c)}
-
-  /* CARDS GRID */
-  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-
-  /* COURSES */
-  .course{background:#ffffff;border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:34px 30px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-2)}
-  .course:hover{transform:translateY(-6px);border-color:#0a8a96;box-shadow:var(--sh-3)}
-  .course.feat{background:linear-gradient(160deg,#ffffff,#eafafa);border-color:#e8543f;box-shadow:0 14px 34px rgba(232,84,63,.14)}
-  .tag{position:absolute;top:18px;right:18px;background:#e8543f;color:#fff;font-size:.7rem;
-    font-weight:700;letter-spacing:1px;padding:5px 12px;border-radius:30px}
-  .course h3{font-size:1.5rem;margin-bottom:6px}
-  .lvl{font-size:.76rem;letter-spacing:2px;text-transform:uppercase;color:#0a8a96;font-weight:700}
-  .price{font-family:'Fraunces',serif;font-size:2.3rem;color:#e8543f;margin:16px 0 4px}
-  .price small{font-size:.9rem;color:#4a6168;font-family:'Outfit'}
-  .course ul{list-style:none;margin:16px 0 24px;flex:1}
-  .course li{padding:7px 0;font-size:.92rem;color:#4a6168;display:flex;gap:10px;align-items:flex-start}
-  .course li::before{content:"◆";color:#0a8a96;font-size:.7rem;margin-top:5px}
-  .course .btn{width:100%;text-align:center;padding:13px}
-
-  /* SPOTS */
-  .spots-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
-  .spots-side{display:flex;flex-direction:column;gap:18px;min-width:0}
-  .map{position:relative;background:linear-gradient(160deg,#0a4358,#063040);border-radius:24px;
-    aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(13,39,49,.12)}
-  .map svg{width:100%;height:100%}
-  .pin-label{fill:#cfe6e4;font-size:12px;font-family:'Outfit',sans-serif;font-weight:600;text-anchor:middle;letter-spacing:.4px;paint-order:stroke;stroke:rgba(2,27,46,.75);stroke-width:3px}
-  .pin{cursor:pointer}
-  .pin circle.dot{transition:.25s}
-  .pin:hover circle.dot{r:11;fill:#e8543f}
-  .pin .pulse{fill:#27d0d5;opacity:.4;animation:pulse 2.4s ease-out infinite}
-  @keyframes pulse{0%{r:6;opacity:.55}100%{r:22;opacity:0}}
-  .spot-list{display:flex;flex-direction:column;gap:14px}
-  .spot{background:#ffffff;border:1px solid var(--line);border-radius:var(--r-md);
-    padding:18px 22px;transition:transform .25s var(--ease),background .25s,border-color .25s;cursor:pointer;box-shadow:var(--sh-1)}
-  .spot:hover,.spot.active{background:#eafafa;border-color:#0a8a96;transform:translateX(6px)}
-  .spot h4{font-family:'Fraunces';font-size:1.2rem;font-weight:600}
-  .spot .meta{display:flex;gap:16px;font-size:.82rem;color:#4a6168;margin-top:4px;flex-wrap:wrap}
-  .spot .meta b{color:#0a8a96;font-weight:700}
-
-  /* BLOG */
-  .post{background:#ffffff;border-radius:var(--r-lg);overflow:hidden;
-    border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);cursor:pointer;display:flex;flex-direction:column;box-shadow:var(--sh-2)}
-  .post:hover{transform:translateY(-6px);border-color:#0a8a96;box-shadow:var(--sh-3)}
-  .post .cover{height:175px;display:flex;align-items:center;justify-content:center;font-size:2.6rem}
-  .post .cover svg{width:52px;height:52px;color:#fff;opacity:.95}
-  .article-hero svg{width:90px;height:90px;color:#fff;opacity:.95}
-  .post .body{padding:24px;flex:1;display:flex;flex-direction:column}
-  .post .cat{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#c9432f;font-weight:700}
-  .post h3{font-size:1.3rem;margin:10px 0;font-weight:600}
-  .post p{font-size:.92rem;color:#4a6168;flex:1}
-  .post .date{font-size:.8rem;color:#4a6168;opacity:.85;margin-top:14px}
-
-  /* ARTICLE */
-  .article{max-width:760px;margin:0 auto}
-  .article p{margin:20px 0;font-size:1.08rem;color:#0d2731}
-  .article h2{font-size:1.9rem;margin:44px 0 8px;color:#0a1f27}
-  .article h3{font-size:1.35rem;margin:32px 0 6px;color:#0a8a96}
-  .article ul{margin:18px 0 18px 22px}
-  .article li{margin:10px 0;color:#0d2731}
-  .article blockquote{border-left:3px solid #e8543f;padding:6px 22px;margin:28px 0;
-    font-family:'Fraunces';font-style:italic;font-size:1.3rem;color:#0a8a96}
-  .article-hero{height:180px;border-radius:22px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:2.4rem}
-  .meta-row{display:flex;gap:18px;color:#aed4d2;font-size:.9rem;margin:18px 0 30px;flex-wrap:wrap}
-  .meta-row b{color:#8df3dd}
-
-  /* ABOUT */
-  .about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:center}
-  .about-photo{aspect-ratio:3/4;border-radius:24px;background:linear-gradient(160deg,#0a7d8c,#063040);
-    display:flex;align-items:center;justify-content:center;font-size:5rem;border:1px solid rgba(13,39,49,.12)}
-  .about-text p{color:#0d2731;margin:16px 0;font-size:1.08rem}
-  .badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-  .badge{background:#eafafa;border:1px solid #0a8a96;color:#076670;
-    padding:8px 16px;border-radius:30px;font-size:.85rem;font-weight:600}
-
-  /* SPOT DETAIL */
-
-  .spot-hero-img{width:100%;height:260px;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}
-  .spot-attr{font-size:.68rem;color:#4a6168;margin-bottom:24px}
-  .spot-attr a{color:#0a8a96;text-decoration:none}
-  .spot-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0}
-  .info-card{background:#ffffff;border:1px solid var(--line);border-radius:var(--r-md);padding:22px;box-shadow:var(--sh-1)}
-  .info-card .k{font-size:.78rem;letter-spacing:1px;color:#4a6168;text-transform:uppercase}
-  .info-card .v{font-family:'Space Mono',monospace;font-weight:700;font-size:1.35rem;color:#0a8a96;margin-top:6px;letter-spacing:-.5px}
-
-  /* FORM */
-  .book{background:#ffffff;
-    border:1px solid rgba(13,39,49,.12);border-radius:28px;padding:50px;max-width:760px;margin:0 auto;box-shadow:0 10px 34px rgba(13,39,49,.08)}
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
-  .field{display:flex;flex-direction:column;gap:8px}
-  .field.full{grid-column:span 2}
-  label{font-size:.84rem;letter-spacing:.5px;color:#4a6168;font-weight:600}
-  input,select,textarea{background:#fbfdfc;border:1.5px solid rgba(13,39,49,.12);border-radius:12px;
-    padding:14px 16px;color:#0d2731;font-family:'Outfit';font-size:.95rem;transition:.25s}
-  input::placeholder,textarea::placeholder{color:#8aa1a5}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:#0a8a96;background:#fff}
-  textarea{resize:vertical;min-height:90px}
-  .form-msg{margin-top:18px;padding:14px;border-radius:12px;background:#eafafa;
-    color:#076670;font-weight:600;display:none}
-  .form-msg.error{background:#fdecea;color:#c0392b}
-
-  /* CTA strip */
-  .cta-strip{background:linear-gradient(120deg,#fff,#eafafa);
-    border:1px solid rgba(13,39,49,.12);border-radius:26px;padding:48px;text-align:center;max-width:900px;margin:0 auto;box-shadow:0 10px 30px rgba(13,39,49,.07)}
-  .cta-strip h2{font-size:2.2rem;margin-bottom:12px}
-  .cta-strip p{color:#4a6168;margin-bottom:26px}
-
-  /* 3D-ПОГРУЖЕНИЕ: карточка-вход на /dive/ */
-  .dive-card{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;color:#0d2731;text-decoration:none;border:1px solid var(--line);
-    border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-2);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-  .dive-card:hover{transform:translateY(-4px);box-shadow:var(--sh-3)}
-  .dive-card img{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:62% 50%;display:block}
-  .dive-card-txt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:36px 40px;min-width:0}
-  .dive-card-txt .eyebrow{margin:0;color:var(--teal)}
-  .dive-card-h{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.08;color:#0a1f27}
-  .dive-card-p{color:#4a6168}
-  .dive-card .btn{margin-top:6px}
-  .spots-wrap + .dive-card{margin-top:48px}
-  .btn[hidden]{display:none}
-  .sd-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-
-  /* FOOTER */
-  footer{padding:56px 6vw 36px;background:#063040;display:flex;
-    justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center}
-  footer .logo{font-size:1.6rem}
-  .socials{display:flex;flex-wrap:wrap;gap:12px 18px}
-  .socials button{color:#cfe6e4;opacity:.9;text-decoration:none;font-size:.9rem;transition:.2s;background:none;border:none;cursor:pointer;font-family:'Outfit'}
-  .socials button:hover{opacity:1;color:#9fe9e1}
-
-  .soc-link{color:#cfe6e4;opacity:.9;text-decoration:none;font-size:.9rem;transition:.2s;font-family:'Outfit'}
-  .soc-link:hover{opacity:1;color:#9fe9e1}
-  .copy{width:100%;font-size:.82rem;color:#9fb6b8;text-align:center;margin-top:18px}
-
-  .reveal{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.3,1)}
-  .reveal.in{opacity:1;transform:none}
-  /* скелетоны загрузки */
-  .skel{background:linear-gradient(100deg,#e9efee 25%,#f5f8f7 50%,#e9efee 75%);background-size:200% 100%;animation:shimmer 1.3s ease-in-out infinite}
-  @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-  .skel-card{height:190px;border-radius:var(--r-lg)}
-  .skel-row{height:88px;border-radius:var(--r-md);margin-bottom:14px}
-  /* шкала глубины (индикатор прокрутки в стиле дайв-компьютера) */
-  .depth-gauge{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:150;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-  .depth-track{width:3px;height:160px;background:rgba(13,39,49,.14);border-radius:3px;overflow:hidden;position:relative}
-  .depth-fill{position:absolute;top:0;left:0;width:100%;height:0;background:linear-gradient(180deg,#27d0d5,#0a4358);transition:height .12s linear}
-  .depth-read{font-family:'Space Mono',monospace;font-size:.7rem;color:#0a7d8c;letter-spacing:-.5px;white-space:nowrap;background:rgba(243,246,245,.72);padding:2px 7px;border-radius:var(--pill);backdrop-filter:blur(4px)}
-  @media(max-width:1180px){.depth-gauge{display:none}}
-  /* похожие статьи */
-  .art-related{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
-  .rel-head{font-size:1.4rem;margin-bottom:20px}
-  .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .rel-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;text-decoration:none;box-shadow:var(--sh-1);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
-  .rel-card:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:#0a8a96}
-  .rel-ic{flex:0 0 auto;width:46px;height:46px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center}
-  .rel-ic svg{width:24px;height:24px;color:#fff}
-  .rel-cat{display:block;font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:#c9432f;font-weight:700}
-  .rel-t{display:block;font-family:'Fraunces';font-weight:600;font-size:.98rem;color:#0a1f27;margin-top:3px;line-height:1.25}
-  @media(max-width:760px){.rel-grid{grid-template-columns:1fr}}
-  /* блоки доверия */
-  .trust-strip{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
-  .trust-badge{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--pill);padding:9px 16px;color:#eaf6f5}
-  .trust-badge svg{width:20px;height:20px;color:#8df3dd;flex:0 0 auto}
-  .trust-badge b{font-weight:600;font-size:.9rem}
-  @media(max-width:600px){.trust-badge{padding:8px 13px}.trust-badge b{font-size:.82rem}
-    /* запас снизу, чтобы кнопка чата не перекрывала CTA hero на первом экране */
-    header{padding-bottom:120px}}
-  .form-hint{font-size:.78rem;color:#4a6168;margin-top:10px;text-align:center;line-height:1.5}
-
-  /* REVIEWS */
-  /* 4 отзыва → сетка 2×2, чтобы не было «сироты» в трёхколоночнике */
-  .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-  @media(max-width:760px){.rev-grid{grid-template-columns:1fr}}
-  .review{background:#ffffff;border:1px solid rgba(13,39,49,.12);border-radius:20px;padding:28px;
-    box-shadow:0 6px 20px rgba(13,39,49,.06);display:flex;flex-direction:column}
-  .review .stars{color:#f0a500;font-size:.95rem;letter-spacing:2px;margin-bottom:12px}
-  .review p{color:#0d2731;font-size:1rem;flex:1;font-style:italic}
-  .review .who{display:flex;align-items:center;gap:12px;margin-top:18px}
-  .review .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,#0a7d8c,#0a8a96);
-    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Fraunces';font-size:1.1rem}
-  .review .who b{display:block;font-size:.95rem;color:#0a1f27}
-  .review .who span{font-size:.82rem;color:#4a6168}
-
-
-  /* TG STRIP */
-  #tg-strip{background:linear-gradient(135deg,#0088cc,#005fa3);padding:20px 6vw;position:relative;z-index:10}
-  .tg-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-  .tg-icon{font-size:2rem;flex-shrink:0}
-  .tg-inner div{flex:1;min-width:200px}
-  .tg-inner b{display:block;color:#fff;font-size:1.05rem;font-weight:700}
-  .tg-inner span{color:rgba(255,255,255,.8);font-size:.88rem}
-  .btn-tg{background:#fff;color:#0088cc;font-weight:700;padding:10px 24px;border-radius:30px;
-    text-decoration:none;font-size:.9rem;white-space:nowrap;transition:.2s;flex-shrink:0}
-  .btn-tg:hover{background:#e8f4fc;transform:translateY(-2px)}
-  @media(max-width:880px){.tg-inner{gap:14px}.btn-tg{width:100%;text-align:center}}
-
-  /* CHATBOT */
-  #chat-fab{position:fixed;right:22px;bottom:22px;z-index:300;width:62px;height:62px;border-radius:50%;
-    background:#e8543f;border:none;cursor:pointer;box-shadow:0 10px 30px rgba(232,84,63,.45);
-    color:#fff;font-size:1.6rem;transition:transform .25s;display:flex;align-items:center;justify-content:center}
-  #chat-fab:hover{transform:scale(1.08)}
-  #chat-panel{position:fixed;right:22px;bottom:96px;z-index:300;width:380px;max-width:calc(100vw - 32px);
-    height:540px;max-height:calc(100vh - 130px);background:#fff;border-radius:22px;display:none;
-    flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(13,39,49,.28);border:1px solid rgba(13,39,49,.12)}
-  #chat-panel.open{display:flex;animation:fade .3s ease}
-  .chat-head{background:linear-gradient(135deg,#063040,#0a7d8c);padding:18px 20px;color:#fff;display:flex;align-items:center;gap:12px}
-  .chat-head .av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;
-    align-items:center;justify-content:center;font-size:1.3rem}
-  .chat-head b{font-family:'Fraunces';font-size:1.05rem;display:block}
-  .chat-head span{font-size:.78rem;color:#bfe6e2}
-  .chat-head .x{margin-left:auto;background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer;opacity:.8}
-  .chat-head .x:hover{opacity:1}
-  .chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:#f3f6f5}
-  .msg{max-width:82%;padding:11px 15px;border-radius:16px;font-size:.92rem;line-height:1.5}
-  .msg.bot{background:#fff;border:1px solid rgba(13,39,49,.12);color:#0d2731;align-self:flex-start;border-bottom-left-radius:5px}
-  .msg.user{background:#0a7d8c;color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
-  .msg.typing{color:#4a6168;font-style:italic}
-  .chat-sugg{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px;background:#f3f6f5}
-  .chat-sugg button{background:#fff;border:1px solid #0a8a96;color:#0a8a96;font-family:'Outfit';
-    font-size:.8rem;padding:7px 12px;border-radius:30px;cursor:pointer;transition:.2s}
-  .chat-sugg button:hover{background:#0a8a96;color:#fff}
-  .chat-input{display:flex;gap:8px;padding:14px;border-top:1px solid rgba(13,39,49,.12);background:#fff}
-  .chat-input input{flex:1;border:1.5px solid rgba(13,39,49,.12);border-radius:30px;padding:11px 16px;font-family:'Outfit';font-size:.92rem;color:#0d2731;background:#fbfdfc}
-  .chat-input input:focus{outline:none;border-color:#0a8a96}
-  .chat-input button{background:#e8543f;border:none;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.1rem;flex-shrink:0}
-  .chat-input button:disabled{opacity:.5;cursor:default}
-  @media(max-width:880px){
-    #chat-panel{right:8px;bottom:88px;height:70vh}
-  }
-
-  /* ── ПРИНУДИТЕЛЬНАЯ СВЕТЛАЯ ТЕМА: перебиваем dark mode браузера ── */
-  @media (prefers-color-scheme: dark) {
-    html, body {
-      background: #f3f6f5 !important;
-      color: #0d2731 !important;
-    }
-    body * {
-      forced-color-adjust: none;
-    }
-    /* Все секции на светлом фоне */
-    section, .page, .narrow, .sec-head, .sec-head p,
-    .about-text p, .article p, .article li,
-    .post p, .post h3, .post .date,
-    .course li, .price small,
-    .review p {
-      background-color: inherit;
-      color: #0d2731 !important;
-    }
-    /* Белые карточки */
-    .course, .post, .review, .spot, .book, .info-card,
-    .cta-strip, .chat-body, .chat-input {
-      background: #ffffff !important;
-      color: #0d2731 !important;
-    }
-    /* alt-bg секции */
-    .alt-bg { background: #e7eeed !important; }
-    /* Аква акценты */
-    .sec-head .eyebrow, .lvl, .spot .meta b,
-    .post .body .cat + h3, .article h3,
-    .meta-row b, .info-card .v, .badge,
-    .article blockquote, .btn-ghost {
-      color: #0a8a96 !important;
-    }
-    /* Приглушённый текст */
-    .sec-head p, .price small, .course li, .post p,
-    .post .date, .meta-row, .spot .meta, .label,
-    .review .who span, .spot-attr, .about-text p,
-    label, .text-dim {
-      color: #4a6168 !important;
-    }
-    /* h1, h2, h3 заголовки на светлом фоне */
-    section h2, section h3, section h4,
-    .sec-head h2, .course h3, .post h3,
-    .spot h4, .cta-strip h2, .review .who b,
-    .about-text h2, .about-text h3 {
-      color: #0a1f27 !important;
-    }
-    /* Бейджи */
-    .badge { background: #eafafa !important; border-color: #0a8a96 !important; color: #076670 !important; }
-    /* Форма */
-    input, select, textarea {
-      background: #fbfdfc !important;
-      color: #0d2731 !important;
-      border-color: rgba(13,39,49,.12) !important;
-    }
-    input::placeholder, textarea::placeholder { color: #8aa1a5 !important; }
-    /* Чат */
-    .msg.bot { background: #fff !important; color: #0d2731 !important; }
-    .chat-sugg button { background: #fff !important; color: #0a8a96 !important; }
-    /* FAQ / accordion */
-    .faq-q, .faq-a, details, summary { background: #fff !important; color: #0d2731 !important; }
-    /* Линии */
-    .course, .post, .review, .spot, .book, .info-card {
-      border-color: rgba(13,39,49,.12) !important;
-    }
-    /* cta-strip */
-    .cta-strip { background: linear-gradient(120deg,#fff,#eafafa) !important; }
-    .cta-strip p { color: #4a6168 !important; }
-  }
-
-
-
-  /* DIVE MAP / GEO CARDS */
-  .dive-map-wrap{background:#fff;border:1px solid rgba(13,39,49,.12);border-radius:24px;
-    padding:30px;box-shadow:0 6px 20px rgba(13,39,49,.06);margin-top:40px}
-  .dive-map-wrap h3{font-size:1.4rem;color:#0a1f27;margin-bottom:6px}
-  .dive-map-wrap .map-sub{color:#4a6168;font-size:.9rem;margin-bottom:20px}
-  .geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .geo-card{border-radius:18px;padding:24px;position:relative;overflow:hidden;color:#fff}
-  .geo-redsea{background:linear-gradient(135deg,#053a52,#0a7d8c)}
-  .geo-indo{background:linear-gradient(135deg,#0a7d8c,#27d0d5)}
-  .geo-flag{font-size:1.8rem;margin-bottom:8px}
-  .geo-name{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;margin-bottom:4px}
-  .geo-places{font-size:.8rem;opacity:.85;margin-bottom:14px;line-height:1.5}
-  .geo-count{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:900;line-height:1}
-  .geo-count span{font-family:'Outfit';font-size:.8rem;font-weight:400;opacity:.85}
-  @media(max-width:880px){.geo-grid{grid-template-columns:1fr}}
-  @media(prefers-color-scheme:dark){
-    .dive-map-wrap{background:#fff!important}
-    .dive-map-wrap h3{color:#0a1f27!important}
-    .geo-redsea{background:linear-gradient(135deg,#053a52,#0a7d8c)!important;color:#fff!important}
-    .geo-indo{background:linear-gradient(135deg,#0a7d8c,#27d0d5)!important;color:#fff!important}
-  }
-
-  /* PROGRESS BAR */
-  .progress-wrap{background:#fff;border:1px solid rgba(13,39,49,.12);border-radius:24px;padding:36px;box-shadow:0 6px 20px rgba(13,39,49,.06)}
-  .progress-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
-  .progress-title h3{font-size:1.4rem;color:#0a1f27}
-  .progress-title span{font-size:.9rem;color:#4a6168}
-  .prog-bar{height:14px;background:#e7eeed;border-radius:30px;overflow:hidden;margin-bottom:10px}
-  .prog-fill{height:100%;background:linear-gradient(90deg,#0a8a96,#27d0d5);border-radius:30px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-  .prog-milestones{display:flex;justify-content:space-between;font-size:.78rem;color:#4a6168;margin-top:6px}
-  .prog-milestones b{color:#0a8a96}
-  .cert-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}
-  .cert{background:#eafafa;border:1px solid #0a8a96;border-radius:16px;padding:14px 18px;flex:1;min-width:140px}
-  .cert .c-name{font-weight:700;color:#0a1f27;font-size:.95rem}
-  .cert .c-date{font-size:.78rem;color:#4a6168;margin-top:4px}
-  .cert .c-check{color:#0a8a96;font-size:1.1rem;margin-bottom:6px}
-
-  /* LOGBOOK */
-  .logbook-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .log-card{background:#fff;border:1px solid rgba(13,39,49,.12);border-radius:18px;padding:22px;
-    box-shadow:0 4px 14px rgba(13,39,49,.05);transition:.25s;cursor:pointer}
-  .log-card:hover{transform:translateY(-4px);border-color:#0a8a96;box-shadow:0 10px 28px rgba(13,39,49,.1)}
-  .log-num{font-family:'Fraunces',serif;font-size:2.2rem;color:#e8543f;line-height:1;margin-bottom:4px}
-  .log-place{font-weight:700;font-size:1rem;color:#0a1f27;margin-bottom:2px}
-  .log-date{font-size:.78rem;color:#4a6168;margin-bottom:10px}
-  .log-stats{display:flex;gap:12px;flex-wrap:wrap}
-  .log-stat{font-size:.78rem;background:#f3f6f5;padding:4px 10px;border-radius:20px;color:#4a6168}
-  .log-stat b{color:#0a8a96}
-  .log-note{font-size:.86rem;color:#4a6168;margin-top:10px;font-style:italic;border-top:1px solid rgba(13,39,49,.08);padding-top:10px}
-  @media(max-width:880px){.logbook-grid{grid-template-columns:1fr}}
-
-  /* INCIDENTS (разборы) */
-
-  .blog-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
-  .blog-filter{background:#fff;border:1.5px solid rgba(13,39,49,.15);color:#4a6168;
-    padding:7px 18px;border-radius:30px;cursor:pointer;font-size:.85rem;
-    font-family:'Outfit';transition:.2s;font-weight:500}
-  .blog-filter:hover{border-color:#0a8a96;color:#0a8a96}
-  .blog-filter.active{background:#0a8a96;border-color:#0a8a96;color:#fff;font-weight:600}
-  @media(prefers-color-scheme:dark){
-    .blog-filter{background:#fff!important;color:#4a6168!important}
-    .blog-filter.active{background:#0a8a96!important;color:#fff!important}
-  }
-  .incident-card{background:#fff;border-left:4px solid #e8543f;border-radius:0 16px 16px 0;
-    padding:22px 26px;box-shadow:0 4px 14px rgba(13,39,49,.05);margin-bottom:16px;transition:.25s;cursor:pointer}
-  .incident-card:hover{transform:translateX(6px);box-shadow:0 8px 24px rgba(13,39,49,.1)}
-  .inc-tag{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#e8543f;font-weight:700;margin-bottom:6px}
-  .inc-title{font-family:'Fraunces',serif;font-size:1.25rem;color:#0a1f27;margin-bottom:6px}
-  .inc-meta{font-size:.8rem;color:#4a6168;margin-bottom:8px}
-  .inc-summary{font-size:.9rem;color:#4a6168}
-
-  /* BUDDY PAGE */
-  .buddy-intro{max-width:680px;margin:0 auto 48px;text-align:center}
-  .buddy-intro p{color:#4a6168;font-size:1.05rem;margin-top:14px}
-  .buddy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:48px}
-  .buddy-card{background:#fff;border:1px solid rgba(13,39,49,.12);border-radius:20px;padding:28px;
-    box-shadow:0 6px 20px rgba(13,39,49,.06)}
-  .buddy-card .b-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(140deg,#0a7d8c,#27d0d5);
-    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
-    font-family:'Fraunces';font-size:1.4rem;margin-bottom:14px}
-  .buddy-card .b-name{font-weight:700;font-size:1.05rem;color:#0a1f27}
-  .buddy-card .b-level{font-size:.8rem;color:#0a8a96;font-weight:600;margin-bottom:10px}
-  .buddy-card .b-tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-  .buddy-card .b-tag{background:#f3f6f5;border:1px solid rgba(13,39,49,.1);color:#4a6168;
-    font-size:.75rem;padding:4px 10px;border-radius:20px}
-  .buddy-card .b-bio{font-size:.88rem;color:#4a6168;line-height:1.55}
-  .buddy-form-wrap{background:#fff;border:1px solid rgba(13,39,49,.12);border-radius:24px;
-    padding:40px;max-width:680px;margin:0 auto;box-shadow:0 10px 30px rgba(13,39,49,.07)}
-  .buddy-form-wrap h3{font-size:1.6rem;margin-bottom:8px}
-  .buddy-form-wrap p{color:#4a6168;margin-bottom:24px}
-
-  .btn-buddy-contact{display:inline-block;margin-top:14px;background:#0a8a96;color:#fff;
-    padding:9px 20px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:600;
-    transition:.2s;font-family:'Outfit'}
-  .btn-buddy-contact:hover{background:#0a7d8c;transform:translateY(-2px)}
-  .buddy-loading{text-align:center;color:#4a6168;padding:40px;font-size:1rem}
-  .buddy-empty{text-align:center;color:#4a6168;padding:40px;font-size:1rem;
-    background:#f3f6f5;border-radius:16px}
-  @media(prefers-color-scheme:dark){
-    .btn-buddy-contact{background:#0a8a96!important;color:#fff!important}
-  }
-
-  /* ARCHIVE PAIRS */
-  .pairs-section{margin-top:60px}
-  .pairs-section h2{font-size:1.8rem;margin-bottom:8px;color:#0a1f27}
-  .pairs-section .sub{color:#4a6168;margin-bottom:28px;font-size:.95rem}
-  .pair-card{background:#fff;border:1px solid rgba(13,39,49,.12);border-radius:18px;
-    padding:24px;margin-bottom:16px;box-shadow:0 4px 14px rgba(13,39,49,.05)}
-  .pair-card .pair-names{font-weight:700;font-size:1.05rem;color:#0a1f27;margin-bottom:4px}
-  .pair-card .pair-meta{font-size:.8rem;color:#0a8a96;font-weight:600;margin-bottom:10px}
-  .pair-card .pair-story{font-size:.92rem;color:#4a6168;line-height:1.6;font-style:italic}
-  .pairs-empty{text-align:center;color:#4a6168;padding:30px;background:#f3f6f5;
-    border-radius:16px;font-size:.95rem}
-  @media(prefers-color-scheme:dark){
-    .pair-card{background:#fff!important;color:#0d2731!important}
-    .pair-card .pair-names{color:#0a1f27!important}
-    .pair-card .pair-story{color:#4a6168!important}
-  }
-  @media(max-width:880px){.buddy-grid{grid-template-columns:1fr}}
-
-  /* DARK MODE additions */
-  @media(prefers-color-scheme:dark){
-    .progress-wrap,.log-card,.incident-card,.buddy-card,.buddy-form-wrap{background:#fff!important;color:#0d2731!important}
-    .cert{background:#eafafa!important}
-    .log-stat{background:#f3f6f5!important}
-    .log-num{color:#e8543f!important}
-    .inc-title,.b-name{color:#0a1f27!important}
-    .prog-bar{background:#e7eeed!important}
-  }
-
-  @media(max-width:880px){
-    .hero-split{grid-template-columns:1fr;gap:32px}
-    .hero-photo{order:-1}
-    /* фото — компактный баннер, чтобы заголовок и CTA были видны на первом экране */
-    .hero-photo img{aspect-ratio:auto;height:36vh;height:36svh;min-height:240px}
-    .nav-links{position:fixed;top:62px;right:0;flex-direction:column;background:rgba(6,48,64,.98);
-      padding:24px 30px;border-radius:0 0 0 18px;gap:18px;align-items:flex-start;display:none;
-      border:1px solid rgba(141,243,221,.16)}
-    .nav-links.open{display:flex}
-    .burger{display:flex}
-    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
-    .g1{grid-column:span 2}.g-wide{grid-column:span 2}
-    .grid-3{grid-template-columns:1fr}
-    .spots-wrap,.about-grid,.spot-detail-grid,.form-grid{grid-template-columns:1fr}
-    .field.full{grid-column:span 1}
-    .book,.cta-strip{padding:30px 22px}
-    .dive-card{grid-template-columns:1fr}
-    .dive-card img{height:auto;min-height:0;aspect-ratio:16/10}
-    .dive-card-txt{padding:26px 22px 28px}
-    .stats{gap:30px}
-  }
-  /* a11y: программный фокус на заголовке экрана не рисует рамку */
-  [tabindex="-1"]:focus{outline:none}
-</style>
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=94f5ec88">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Павел Смотров",
-  "jobTitle": "PADI Rescue Diver, кандидат в Divemaster",
-  "description": "Блог о пути в дайвинге. 41 погружение, Rescue Diver PADI, учусь на Divemaster. Разбираю реальные аварийные случаи, веду логбук, ищу бади для совместных погружений.",
-  "url": "https://bercutishka.github.io/Site-masterdiver/",
-  "sameAs": [
-    "https://t.me/divemaster_glubzhe"
-  ]
-}
+{"@context":"https://schema.org","@type":"Person","name":"Павел Смотров","jobTitle":"PADI Rescue Diver, кандидат в Divemaster","url":"https://bercutishka.github.io/Site-masterdiver/","sameAs":["https://t.me/divemaster_glubzhe"]}
 </script>
 </head>
-<body>
+<body data-page="home">
+<a class="skip" href="#main" data-anchor="main">К содержанию</a>
 
-<nav aria-label="Основная навигация">
-  <button class="logo" onclick="go('home')">Глубже<span>.</span></button>
-  <div class="nav-links" id="navlinks">
-    <button data-nav="home" onclick="go('home')">Главная</button>
-    <button data-nav="logbook" onclick="go('logbook')">Логбук</button>
-    <button data-nav="blog" onclick="go('blog')">Блог</button>
-    <button data-nav="spots" onclick="go('spots')">Споты</button>
-    <button data-nav="gallery" onclick="go('gallery')">Галерея</button>
-    <button data-nav="about" onclick="go('about')">Обо мне</button>
-    <button class="nav-cta" onclick="go('buddy')">Найти бади</button>
-    <button onclick="sharesite()" style="opacity:.7;padding:6px 8px;line-height:0" title="Поделиться" aria-label="Поделиться сайтом"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-7"/><path d="M12 15V3.5"/><path d="M7.5 8 12 3.5 16.5 8"/></svg></button>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" data-go="home" aria-label="Глубже, на главную">Глубже<b>.</b></a>
+    <nav id="navlinks" aria-label="Основная навигация">
+      <a href="blog/" data-go="blog">Журнал</a>
+      <a href="logbook/" data-go="logbook">Логбук</a>
+      <a href="spots/" data-go="spots">Споты</a>
+      <a href="dive/" data-dive="">3D</a>
+      <a href="tools/" data-go="tools">Расчёты</a>
+      <a href="gallery/" data-go="gallery">Галерея</a>
+      <a href="about/" data-go="about">Обо мне</a>
+      <a class="btn" href="buddy/" data-go="buddy">Найти бади</a>
+    </nav>
+    <button type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="navlinks"><i></i><i></i></button>
   </div>
-  <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="navlinks" onclick="toggleNav(this)"><span></span><span></span><span></span></button>
-</nav>
+  <span id="read" aria-hidden="true"></span>
+</header>
 
-<!-- ============ HOME ============ -->
-<div class="page" id="page-home">
-  <header>
-    <div class="rays"></div>
-    <div class="bubbles" id="bubbles"></div>
-    <div class="hero-inner hero-split">
-      <div class="hero-copy">
-        <span class="eyebrow">Dive · Photo · Stories</span>
-        <h1>Я живу там, где <em>заканчивается</em> воздух.</h1>
-        <p class="hero-sub">Меня зовут Павел Смотров. Я Rescue Diver PADI, иду к Divemaster и подводный фотограф. Веду группы, учу нырять с нуля и снимаю синюю тишину на глубине.</p>
-        <div class="cta-row">
-          <button class="btn btn-primary" onclick="go('buddy')">Найти бади</button>
-          <button class="btn btn-ghost" onclick="go('gallery')">Смотреть кадры</button>
+<main id="main">
+
+<!-- ГЛАВНАЯ -->
+<div class="page deep" id="page-home">
+  <div class="depth" aria-hidden="true"><i></i><span id="depth-read">0 м</span></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Я живу там, где заканчивается воздух</h1>
+        <p class="hero-sub">Меня зовут Павел Смотров. Я Rescue Diver PADI и иду к Divemaster. Веду открытый логбук, разбираю аварии и ищу тех, с кем нырять.</p>
+        <div class="btns">
+          <a class="btn" href="buddy/" data-go="buddy">Найти бади</a>
+          <a class="btn btn-line" href="blog/" data-go="blog">Читать журнал</a>
         </div>
-        <div class="stats">
-          <div class="stat"><b>41</b><span>ПОГРУЖЕНИЙ</span></div>
-          <div class="stat"><b>42 м</b><span>МАКС. ГЛУБИНА</span></div>
-          <div class="stat"><b>9</b><span>СТРАН</span></div>
-          <div class="stat"><b>120+</b><span>УЧЕНИКОВ</span></div>
-        </div>
-        <div class="trust-strip">
-          <span class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5v5.5c0 4.2-2.9 7.4-7 8.5-4.1-1.1-7-4.3-7-8.5V5.5z"/><path d="M9 12l2 2 4-4"/></svg><b>PADI Rescue Diver</b></span>
-          <span class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.3A3.7 3.7 0 0 1 12 8a3.7 3.7 0 0 1 7 2.7C19 15.6 12 20 12 20z"/><path d="M12 11v3M10.5 12.5h3"/></svg><b>EFR · Первая помощь</b></span>
-          <span class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-1.6h5.6L18 6h0a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.2"/></svg><b>Подводный фотограф</b></span>
-          <span class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 2.5 14.6 0 17M12 3.5c-2.5 2.4-2.5 14.6 0 17"/></svg><b>9 стран</b></span>
-          <span class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 21V4"/><path d="M6.5 5h10l-2 3 2 3h-10"/></svg><b>Иду к Divemaster</b></span>
-        </div>
+        <dl class="facts">
+          <div><dt id="dives-label">погружение в логбуке</dt><dd data-stat="dives">41</dd></div>
+          <div><dt>максимальная глубина</dt><dd>42 м</dd></div>
+          <div><dt>стран</dt><dd>9</dd></div>
+        </dl>
       </div>
-      <div class="hero-photo">
-        <img width="825" height="1100" decoding="async" fetchpriority="high" src="img/pavel-smotrov-na-pogruzhenii-v-krasnom-more.jpg" alt="Павел Смотров на погружении в Красном море">
-        <span class="photo-cap">Красное море · под лучами света</span>
-      </div>
+      <div class="hero-img"><img src="img/selfi-na-rife.jpg" width="675" height="900" alt="Павел Смотров под водой у кораллового рифа" fetchpriority="high"></div>
     </div>
-  </header>
 
-  <section><div class="narrow">
-    <a class="dive-card" href="dive/" data-dive="">
-      <img src="dive/cover.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Кадр 3D-сцены: дайвер у рифовой стены Рас-Мухаммада">
-      <span class="dive-card-txt">
-        <span class="eyebrow">3D-погружение</span>
-        <span class="dive-card-h">Спустись сам</span>
-        <span class="dive-card-p">Риф Рас-Мухаммад, «Тистлегорм» и Blue Hole. Меняй глубину, включай фонарь и смотри, как вода съедает цвета.</span>
-        <span class="btn btn-primary">Погрузиться</span>
+    <a class="dive" href="dive/" data-dive="">
+      <img src="dive/cover.jpg" width="1200" height="630" alt="Кадр 3D-сцены: дайвер у рифовой стены" loading="lazy" decoding="async">
+      <span class="dive-t">
+        <strong>Спустись сам, прямо в браузере</strong>
+        <span>Риф Рас-Мухаммад, «Тистлегорм» и Blue Hole в 3D. Меняй глубину, включай фонарь и смотри, как вода съедает цвета.</span>
+        <span class="btn">Погрузиться</span>
       </span>
     </a>
-  </div></section>
 
-  <section class="alt-bg"><div class="narrow">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Журнал</span>
-      <h2>Свежее в <em>журнале</em></h2>
-      <p>Разборы аварий, техника и снаряжение — из опыта, без воды.</p>
-    </div>
-    <div class="grid-3" id="blog-preview"></div>
-    <div style="text-align:center;margin-top:32px">
-      <button class="btn btn-ghost" onclick="go('blog')">Весь журнал →</button>
-    </div>
-  </div></section>
+    <section class="sec">
+      <div class="sec-h"><h2>Свежее в журнале</h2><a class="more" href="blog/" data-go="blog">Все статьи →</a></div>
+      <div class="posts posts-home" id="home-posts"></div>
+    </section>
 
-  <section><div class="narrow">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Последние записи</span>
-      <h2>Из <em>логбука</em></h2>
-    </div>
-    <div id="logbook-preview"></div>
-    <div style="text-align:center;margin-top:32px">
-      <button class="btn btn-ghost" onclick="go('logbook')">Весь логбук →</button>
-    </div>
-  </div></section>
+    <section class="sec">
+      <div class="sec-h"><h2>Последние погружения</h2><a class="more" href="logbook/" data-go="logbook">Весь логбук →</a>
+        <p>Линия сверху — поверхность. Чем длиннее столбец, тем глубже был дайв.</p></div>
+      <div id="home-log"></div>
+    </section>
 
-  <section class="alt-bg">
-    <div class="narrow">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Подводный архив</span>
-        <h2>Избранные <em>кадры</em></h2>
-        <p>Рифы, затонувшие корабли и встречи, ради которых стоит спускаться. Полная галерея — отдельной страницей.</p>
+    <section class="sec">
+      <div class="sec-h"><h2>Что говорят</h2></div>
+      <div class="quotes">
+        <blockquote><p>Нашёл блог когда искал инфу по Blue Hole перед поездкой. Статья про наркоз реально помогла — пошёл на 32 метра уже зная что ожидать.</p><footer>Антон Р., Advanced OWD</footer></blockquote>
+        <blockquote><p>Страх глубины у меня был серьёзный. Прочитала статью про панику — первый раз увидела объяснение что происходит с телом, не просто «не бойся».</p><footer>Маша К., новичок в дайвинге</footer></blockquote>
+        <blockquote><p>Ныряли вместе в Шарме несколько дней. Паша спокойный, внимательный напарник — следит за группой, не торопит.</p><footer>Дима П., Rescue Diver</footer></blockquote>
+        <blockquote><p>Нашла через страницу бади. Списались, оказались в Дахабе в одно время. Хоть немного понимаешь с кем идёшь.</p><footer>Лена В., OWD</footer></blockquote>
       </div>
-      <div class="gallery reveal">
-        <figure class="g1" onclick="go('gallery')"><img width="480" height="640" decoding="async" loading="lazy" src="img/pavel-na-rife.jpg" alt="Павел на рифе"><figcaption>Селфи на рифе · Красное море</figcaption></figure>
-        
-        
-        
-        
-      </div>
-      <div style="text-align:center;margin-top:34px" class="reveal">
-        <button class="btn btn-ghost" onclick="go('gallery')">Вся галерея →</button>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  
-
-  <section>
-    <div class="narrow">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Читатели и бади</span>
-        <h2>Что <em>говорят</em></h2>
-        <p>Читатели блога, люди с которыми нырял, те кто нашёл бади через сайт.</p>
-      </div>
-      <div class="rev-grid reveal" id="reviews"></div>
-    </div>
-  </section>
-
-  <section class="alt-bg">
-    <div class="narrow">
-      <div class="cta-strip reveal">
-        <h2>Готов спуститься глубже?</h2>
-        <p>Оставь заявку — отвечу в течение дня и подберём дату под твой уровень.</p>
-        <button class="btn btn-primary" onclick="go('book')">Оставить заявку</button>
-      </div>
-    </div>
-  </section>
+    <section class="final">
+      <h2>Не ныряй один</h2>
+      <p>Оставь анкету: уровень, место, даты. Я проверю её вручную и добавлю в список, чтобы вы с будущим бади нашли друг друга.</p>
+      <a class="btn" href="buddy/" data-go="buddy">Заполнить анкету</a>
+    </section>
+  </div>
 </div>
 
-<!-- ============ ABOUT ============ -->
-<div class="page" id="page-about">
-  <div class="band"><div class="rays"></div><div class="band-inner">
-    <div class="crumb" onclick="go('home')">← На главную</div>
-    <h1>Обо мне</h1>
-    <p>41 погружение, Rescue Diver PADI, иду к Divemaster. Учусь, ошибаюсь, разбираю — и пишу об этом открыто.</p>
-  </div></div>
-  <section><div class="narrow">
-    <div class="about-grid">
-      <div class="about-photo"><img width="900" height="675" decoding="async" loading="lazy" src="img/pavel-smotrov.jpg" alt="Павел Смотров"></div>
-      <div class="about-text">
-        <h2 style="font-size:2rem">Павел Смотров</h2>
-        <p>Пришёл в дайвинг через пробное погружение в отпуске — и понял, что хочу разобраться как это работает по-настоящему. Сейчас у меня 41 погружение, сертификат Rescue Diver PADI и активный курс Divemaster.</p>
-        <p>Этот сайт — мой открытый логбук и блог. Пишу про то, что происходит на погружениях, разбираю реальные аварийные случаи из открытых источников, и ищу людей, которым интересно нырять вместе.</p>
-        <p>Не инструктор, не гид — просто человек в процессе, который думает вслух. Если тебе близко то, что я пишу, или ищешь бади для поездки — напиши.</p>
-        <div class="badges">
-          <span class="badge">PADI Rescue Diver</span>
-          <span class="badge">Advanced OWD</span>
-          <span class="badge">Deep Diver 40m</span>
-          <span class="badge">EFR</span>
-          <span class="badge">Nitrox</span>
-          <span class="badge">→ Divemaster</span>
-        </div>
-      </div>
-    </div>
-  </div></section>
-  <section class="alt-bg"><div class="narrow">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Прогресс</span>
-      <h2>Путь к <em>Divemaster</em></h2>
-      <p>Открытый счётчик — где я сейчас и куда иду.</p>
-    </div>
-    <div id="progress-block"></div>
-  </div></section>
-
-  <section><div class="narrow">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Разборы аварий</span>
-      <h2>Что пошло <em>не так</em></h2>
-      <p>Реальные случаи из открытых источников — разбираю что произошло и почему.</p>
-    </div>
-    <div id="incidents-preview"></div>
-    <div style="text-align:center;margin-top:32px">
-      <button class="btn btn-ghost" onclick="go('blog')">Все разборы →</button>
-    </div>
-  </div></section>
-
-  <section class="alt-bg"><div class="narrow">
-    <div class="cta-strip">
-      <h2>Ищешь бади?</h2>
-      <p>Подбираю партнёров для совместных погружений — по уровню, локации и стилю дайвинга.</p>
-      <button class="btn btn-primary" onclick="go('buddy')">Найти бади →</button>
-    </div>
-  </div></section>
-</div>
-
-<!-- ============ GALLERY ============ -->
-<div class="page" id="page-gallery">
-  <div class="band"><div class="rays"></div><div class="band-inner">
-    <div class="crumb" onclick="go('home')">← На главную</div>
-    <h1>Галерея</h1>
-    <p>Подводный архив с погружений по Красному морю, Индонезии и Средиземке. Наведи на снимок, чтобы увидеть подпись.</p>
-  </div></div>
-  <section><div class="narrow">
-        <div class="gallery">
-      
-      <figure><img width="675" height="900" decoding="async" loading="lazy" src="img/selfi-na-rife.jpg" alt="Селфи на рифе"><figcaption>Селфи на рифе</figcaption></figure>
-      <figure><img width="900" height="675" decoding="async" loading="lazy" src="img/brifing-pered-pogruzheniem.jpg" alt="Брифинг перед погружением"><figcaption>Брифинг перед заходом</figcaption></figure>
-      <figure><img width="900" height="675" decoding="async" loading="lazy" src="img/v-polnom-snaryazhenii-na-palube.jpg" alt="В полном снаряжении на палубе"><figcaption>Готов к спуску · Синай</figcaption></figure>
-      
-      <figure class="g-wide"><img width="506" height="900" decoding="async" loading="lazy" src="img/ballony-s-naytroksom-na-bote.jpg" alt="Баллоны с найтроксом на боте"><figcaption>Найтрокс на боте перед дайвом</figcaption></figure>
-      
-      
-      <figure class="g-wide"><img width="900" height="675" decoding="async" loading="lazy" src="img/pered-pogruzheniem.jpg" alt="Перед погружением"><figcaption>Перед заходом в воду · Шарм</figcaption></figure>
-      
-    </div>
-  </div></section>
-</div>
-
-<!-- COURSES removed -->
-<!-- ============ SPOTS ============ -->
-<div class="page" id="page-spots">
-  <div class="band"><div class="rays"></div><div class="band-inner">
-    <div class="crumb" onclick="go('home')">← На главную</div>
-    <h1>Дайв-споты</h1>
-    <p>Места, куда я регулярно вожу группы. Нажми на точку на карте или на карточку — откроется описание.</p>
-  </div></div>
-  <section><div class="narrow">
-    <div class="spots-wrap">
-      <div class="map">
-        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
-          <path d="M0,210 Q60,180 120,200 T260,195 T400,205 L400,300 L0,300 Z" fill="rgba(2,27,46,.6)"/>
-          <path d="M0,235 Q80,215 160,232 T400,238 L400,300 L0,300 Z" fill="rgba(10,125,140,.3)"/>
-          <g class="pin" data-i="0" transform="translate(95,120)"><circle class="pulse"/><circle class="dot" r="7" fill="#0a8a96"/><text class="pin-label" x="0" y="-14">Blue Hole</text></g>
-          <g class="pin" data-i="1" transform="translate(210,95)"><circle class="pulse"/><circle class="dot" r="7" fill="#0a8a96"/><text class="pin-label" x="0" y="-14">Thistlegorm</text></g>
-          <g class="pin" data-i="2" transform="translate(300,150)"><circle class="pulse"/><circle class="dot" r="7" fill="#0a8a96"/><text class="pin-label" x="0" y="-14">Ras Mohammed</text></g>
-          <g class="pin" data-i="3" transform="translate(160,170)"><circle class="pulse"/><circle class="dot" r="7" fill="#0a8a96"/><text class="pin-label" x="0" y="-14">Гили</text></g>
-        </svg>
-      </div>
-      <div class="spots-side">
-        <div class="blog-filters" id="spot-filters"></div>
-        <div class="spot-list" id="spot-list"></div>
-      </div>
-    </div>
-    <a class="dive-card" href="dive/" data-dive="">
-      <img src="dive/cover.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Кадр 3D-сцены: дайвер у рифовой стены Рас-Мухаммада">
-      <span class="dive-card-txt">
-        <span class="eyebrow">3D-погружение</span>
-        <span class="dive-card-h">Спустись сам</span>
-        <span class="dive-card-p">Риф Рас-Мухаммад, «Тистлегорм» и Blue Hole. Меняй глубину, включай фонарь и смотри, как вода съедает цвета.</span>
-        <span class="btn btn-primary">Погрузиться</span>
-      </span>
-    </a>
-  </div></section>
-</div>
-
-<!-- ============ SPOT DETAIL ============ -->
-<div class="page active" id="page-spot-detail">
-  <div class="band"><div class="rays"></div><div class="band-inner">
-    <div class="crumb" onclick="go('spots')">← Все споты</div>
-    <h1 id="sd-title">Blue Hole · Дахаб</h1>
-    <p id="sd-sub">Легендарная воронка у берега Дахаба. Красивая и безопасная — если уважать лимиты.</p>
-  </div></div>
-  <section><div class="narrow article">
-    <div class="" id="sd-hero"><img class="spot-hero-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzIwIj4KPGRlZnM+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJiaCIgY3g9IjUwJSIgY3k9IjQwJSIgcj0iNjAlIj4KICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMjFiMmUiLz4KICAgIDxzdG9wIG9mZnNldD0iNDAlIiBzdG9wLWNvbG9yPSIjMGE0MzU4IiBzdG9wLW9wYWNpdHk9Ii45NSIvPgogICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjdkMGQ1IiBzdG9wLW9wYWNpdHk9Ii43Ii8+CiAgPC9yYWRpYWxHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9ImhvbGUiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjQ1JSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9Ii45NSIvPgogICAgPHN0b3Agb2Zmc2V0PSI4MCUiIHN0b3AtY29sb3I9IiMwMjFiMmUiIHN0b3Atb3BhY2l0eT0iLjYiLz4KICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0idHJhbnNwYXJlbnQiLz4KICA8L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2JoKSIvPgo8ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMTU1IiByeD0iMTIwIiByeT0iMTMwIiBmaWxsPSJ1cmwoI2hvbGUpIi8+CjxwYXRoIGQ9Ik0wLDI2MCBRMjAwLDI0MCA0MDAsMjYwIFQ4MDAsMjYwIEw4MDAsMzIwIEwwLDMyMCBaIiBmaWxsPSIjMGE0MzU4IiBvcGFjaXR5PSIuOCIvPgo8cGF0aCBkPSJNMCwyODUgUTIwMCwyNzAgNDAwLDI4NSBUODAwLDI4NSBMODAwLDMyMCBMMCwzMjAgWiIgZmlsbD0iIzA1M2E1MiIgb3BhY2l0eT0iLjYiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTEwIiByPSIzIiBmaWxsPSIjOGRmM2RkIiBvcGFjaXR5PSIuNyIvPgo8Y2lyY2xlIGN4PSIyODAiIGN5PSI4NSIgcj0iMiIgZmlsbD0iIzhkZjNkZCIgb3BhY2l0eT0iLjUiLz4KPGNpcmNsZSBjeD0iNTYwIiBjeT0iOTUiIHI9IjMiIGZpbGw9IiM4ZGYzZGQiIG9wYWNpdHk9Ii43Ii8+CjxjaXJjbGUgY3g9IjY0MCIgY3k9IjEyMCIgcj0iMiIgZmlsbD0iIzhkZjNkZCIgb3BhY2l0eT0iLjUiLz4KPGNpcmNsZSBjeD0iMzgwIiBjeT0iMjAwIiByPSIyLjUiIGZpbGw9IiMyN2QwZDUiIG9wYWNpdHk9Ii40Ii8+Cjx0ZXh0IHg9IjQwMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzhkZjNkZCIgb3BhY2l0eT0iLjkiPkJsdWUgSG9sZSDCtyDQlNCw0YXQsNCxPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2NmZTZlNCIgb3BhY2l0eT0iLjciPn4xMzAg0Lwgwrcg0JrRgNCw0YHQvdC+0LUg0LzQvtGA0LUgwrcg0JXQs9C40L/QtdGCPC90ZXh0Pgo8L3N2Zz4=" alt="Blue Hole · Дахаб" width="800" height="320" loading="lazy"><p class="spot-attr">Freediving at the Blue Hole &amp;mdash; &lt;a href="https://commons.wikimedia.org/wiki/File:Free_divers_at_the_Blue_Hole.jpg" target="_blank"&gt;Brocken Inaglory&lt;/a&gt;, CC BY-SA 3.0</p></div>
-    <div class="spot-detail-grid" id="sd-cards"><div class="info-card"><div class="k">Глубина</div><div class="v">риф 5–40 м (дно ~130 м)</div></div><div class="info-card"><div class="k">Уровень</div><div class="v">OWD / Advanced</div></div><div class="info-card"><div class="k">Темп. воды</div><div class="v">21–28°C</div></div><div class="info-card"><div class="k">Видимость</div><div class="v">25–35 м</div></div></div>
-    <div id="sd-body"><p>Blue Hole — это почти идеально круглая провальная воронка около 60 метров в диаметре, прямо у берега в 8 км к северу от Дахаба. Вход прямо с берега по каменным ступеням — лодка не нужна. Внутри она уходит на глубину порядка 120–130 метров.</p><h3>Что с репутацией</h3><p>За Blue Hole тянется прозвище «кладбище дайверов», но важно отделить факты от мифов. Почти все трагедии связаны с «Аркой» — 26-метровым тоннелем, верх которого лежит на 52–56 метрах. Это далеко за пределами рекреационных лимитов и территория только тех-дайверов с тримиксом и резервным снаряжением.</p><blockquote>На рекреационных глубинах это один из красивейших береговых дайвов мира.</blockquote><h3>Как ныряем мы</h3><p>Классика — дрифт от соседнего сайта The Bells: вход в узкую расщелину, выход на стену около 28 метров и плавный дрифт вдоль рифа до «седла» на 7 метрах, где мы делаем остановку безопасности. Я работаю только малыми группами, с кислородом на берегу и жёстким лимитом по глубине. Арка — никогда.</p></div>
-    <div class="sd-cta"><button class="btn btn-primary" onclick="go('book')">Хочу сюда нырнуть</button><a class="btn btn-ghost" id="sd-dive" href="dive/" hidden>Погрузиться в 3D</a></div>
-  </div></section>
-</div>
-
-<!-- ============ BLOG ============ -->
+<!-- ЖУРНАЛ -->
 <div class="page" id="page-blog">
-  <div class="band"><div class="rays"></div><div class="band-inner">
-    <div class="crumb" onclick="go('home')">← На главную</div>
-    <h1>Журнал</h1>
-    <p>Заметки о технике, снаряжении и местах. Пишу из опыта, без воды (кроме той, что вокруг).</p>
-  </div></div>
-  <section><div class="narrow">
-    <div class="blog-filters" id="blog-filters"></div>
-    <div class="grid-3" id="blog-list"></div>
-  </div></section>
+  <div class="head deep"><div class="wrap"><h1>Журнал</h1><p>Безопасность, техника, снаряжение и места. Для тех, кто уже ныряет, и тех, кто собирается.</p></div></div>
+  <div class="wrap body">
+    <div class="filter">
+      <div class="search"><label class="vh" for="blog-q">Поиск по статьям</label><input id="blog-q" type="search" placeholder="Найти: маска, наркоз, самолёт…" autocomplete="off" enterkeyhint="search"><span id="blog-count" role="status"></span></div>
+      <div class="chips" id="blog-cats" role="group" aria-label="Рубрики"></div>
+    </div>
+    <div class="posts" id="blog-list"></div>
+  </div>
 </div>
 
-<!-- ============ ARTICLE ============ -->
+<!-- СТАТЬЯ -->
 <div class="page" id="page-article">
-  <div class="band"><div class="rays"></div><div class="band-inner">
-    <div class="crumb" onclick="go('blog')">← В журнал</div>
-    <h1 id="art-title"></h1>
-    <div class="meta-row" id="art-meta"></div>
-  </div></div>
-  <section><div class="narrow article">
-    <div class="article-hero" id="art-hero"></div>
-    <div id="art-body"></div>
-    <div id="art-related" class="art-related"></div>
-    <div style="margin-top:40px;border-top:1px solid rgba(141,243,221,.16);padding-top:30px">
-      <button class="btn btn-ghost" onclick="go('blog')">← Читать другие статьи</button>
+  <div class="head deep"><div class="wrap"><a class="back" href="blog/" data-go="blog">← Журнал</a><h1 id="art-title"></h1><div class="art-meta" id="art-meta"></div></div></div>
+  <div class="wrap body">
+    <figure class="cover" id="art-cover"></figure>
+    <div class="art">
+      <div id="art-toc"></div>
+      <article>
+        <div class="prose" id="art-body"></div>
+        <div class="art-end"><button type="button" class="btn btn-line" data-share>Поделиться</button><a class="btn btn-line" href="book/" data-go="book">Задать вопрос</a></div>
+      </article>
     </div>
-  </div></section>
+    <aside class="rel" id="art-related"></aside>
+  </div>
 </div>
 
-<!-- ============ BOOK ============ -->
-<div class="page" id="page-book">
-  <div class="band"><div class="rays"></div><div class="band-inner">
-    <div class="crumb" onclick="go('home')">← На главную</div>
-    <h1>Написать мне</h1>
-    <p>Есть вопрос, хочешь обсудить погружение или просто нашёл что-то интересное — пиши.</p>
-  </div></div>
-  <section><div class="narrow">
-    <div class="book">
-      <div class="form-grid">
-        <div class="field"><label>Имя</label><input id="f-name" type="text" placeholder="Как тебя зовут"></div>
-        <div class="field"><label>Telegram / Email</label><input id="f-contact" type="text" placeholder="@ник или email"></div>
-        <div class="field"><label>Тема</label>
-          <select id="f-type">
-            <option>Хочу найти бади для погружений</option>
-            <option>Вопрос по блогу или разбору</option>
-            <option>Предложить тему для статьи</option>
-            <option>Просто написать</option>
-          </select></div>
-        <div class="field"><label>Твой уровень</label>
-          <select id="f-lvl"><option>Начинающий (OWD и ниже)</option><option>Advanced / Rescue</option><option>Divemaster+</option><option>Пока не ныряю</option></select></div>
-        <div class="field full"><label>Сообщение</label><textarea id="f-msg" placeholder="Расскажи о себе, своём опыте, что ищешь…"></textarea></div>
+<!-- ЛОГБУК -->
+<div class="page" id="page-logbook">
+  <div class="head deep"><div class="wrap"><h1>Логбук</h1><p>Открытый дневник погружений: где, как глубоко, сколько минут и что запомнилось.</p></div></div>
+  <div class="wrap body">
+    <div class="goal" style="margin-top:0"><p><span>Путь к Divemaster</span><span><span data-stat="dives">41</span> из <span data-stat="goal">100</span> погружений</span></p><div class="goal-bar"><i style="width:41%"></i></div></div>
+    <div id="logbook-full"></div>
+  </div>
+</div>
+
+<!-- СПОТЫ -->
+<div class="page" id="page-spots">
+  <div class="head deep"><div class="wrap"><h1>Дайв-споты</h1><p>Глубины, уровень и условия мест, о которых пишу. Три из них можно сначала посмотреть в 3D.</p></div></div>
+  <div class="wrap body spots">
+    <div class="map">
+      <svg viewBox="0 0 400 440" role="img" aria-label="Схема: Синай и северная часть Красного моря">
+        <path fill="#d9d2b4" d="M0 0H44L15 57 57 126 110 233 162 299 185 369 202 384 219 440H0Z"/>
+        <path fill="#d9d2b4" d="M44 0 62 57 112 135 175 250 206 298 256 324 262 304 280 270 290 213 306 146 336 72 344 0Z"/>
+        <path fill="#c9c2a4" d="M400 0H352L342 102 322 213 300 270 375 298 400 341Z"/>
+        <text class="town" x="200" y="150" text-anchor="middle">Синай</text>
+        <text class="town" x="20" y="250">Египет</text>
+        <text class="sea" x="246" y="400">Красное море</text>
+        <a href="spots/blue-hole-dahab/" data-spot="blue-hole-dahab"><circle cx="292" cy="203" r="7"/><text x="281" y="208" text-anchor="end" style="fill:#0a2831">Blue Hole</text></a>
+        <a href="spots/ss-thistlegorm/" data-spot="ss-thistlegorm"><circle cx="215" cy="311" r="7"/><text x="166" y="316" text-anchor="end" style="fill:#0a2831">Thistlegorm</text><path d="M170 312H206" stroke="#0a2831" stroke-width="1.5"/></a>
+        <a href="spots/ras-mohammed/" data-spot="ras-mohammed"><circle cx="256" cy="324" r="7"/><text x="268" y="344">Ras Mohammed</text></a>
+      </svg>
+      <p>Схема упрощённая, не для навигации. Острова Гили — в Индонезии, рядом с Ломбоком.</p>
+    </div>
+    <div><div class="chips" id="spot-cats" role="group" aria-label="Регион"></div><div class="spot-list" id="spot-list"></div></div>
+  </div>
+</div>
+
+<!-- СПОТ -->
+<div class="page active" id="page-spot-detail">
+  <div class="head deep"><div class="wrap"><a class="back" href="spots/" data-go="spots">← Все споты</a><h1 id="sd-title">Blue Hole · Дахаб</h1><p id="sd-sub">Легендарная воронка у берега Дахаба. Красивая и безопасная — если уважать лимиты.</p></div></div>
+  <div class="wrap body">
+    <figure class="cover" id="sd-cover"><img src="img/covers/spot-bluehole.jpg" alt="" width="1200" height="675" decoding="async"></figure>
+    <dl class="spec" id="sd-facts"><div><dt>Глубина</dt><dd>риф 5–40 м (дно ~130 м)</dd></div><div><dt>Уровень</dt><dd>OWD / Advanced</dd></div><div><dt>Вода</dt><dd>21–28°C</dd></div><div><dt>Видимость</dt><dd>25–35 м</dd></div></dl>
+    <div class="narrow">
+      <div class="prose" id="sd-body"><p>Blue Hole — это почти идеально круглая провальная воронка около 60 метров в диаметре, прямо у берега в 8 км к северу от Дахаба. Вход прямо с берега по каменным ступеням — лодка не нужна. Внутри она уходит на глубину порядка 120–130 метров.</p>
+<h3>Что с репутацией</h3>
+<p>За Blue Hole тянется прозвище «кладбище дайверов», но важно отделить факты от мифов. Почти все трагедии связаны с «Аркой» — 26-метровым тоннелем, верх которого лежит на 52–56 метрах. Это далеко за пределами рекреационных лимитов и территория только тех-дайверов с тримиксом и резервным снаряжением.</p>
+<blockquote>На рекреационных глубинах это один из красивейших береговых дайвов мира.</blockquote>
+<h3>Как здесь ныряют</h3>
+<p>Классика — дрифт от соседнего сайта The Bells: вход в узкую расщелину, выход на стену около 28 метров и плавный дрифт вдоль рифа до «седла» на 7 метрах, где делают остановку безопасности. Идти стоит малой группой, с кислородом на берегу и жёстким лимитом по глубине. Арка — никогда.</p></div>
+      <div class="art-end"><a class="btn" id="sd-dive" href="dive/" hidden>Посмотреть в 3D</a><a class="btn btn-line" href="buddy/" data-go="buddy">Найти бади сюда</a><button type="button" class="btn btn-line" data-share>Поделиться</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- РАСЧЁТЫ -->
+<div class="page" id="page-tools">
+  <div class="head deep"><div class="wrap"><h1>Расчёты</h1><p>Прикинуть воздух и смесь до того, как собирать баллон. Меняй числа, ответ обновится сразу.</p></div></div>
+  <div class="wrap body">
+    <div class="calcs">
+      <section class="calc"><div class="calc-in"><h2>На сколько хватит воздуха</h2><p>Время на одной глубине, пока давление не упадёт до остатка.</p>
+        <div class="calc-f">
+          <div class="f"><label for="g-depth">Глубина, м</label><input id="g-depth" inputmode="decimal" value="18"></div>
+          <div class="f"><label for="g-sac">Расход, л/мин</label><input id="g-sac" inputmode="decimal" value="20"></div>
+          <div class="f"><label for="g-tank">Баллон, л</label><input id="g-tank" inputmode="decimal" value="12"></div>
+          <div class="f"><label for="g-start">Старт, бар</label><input id="g-start" inputmode="decimal" value="200"></div>
+          <div class="f"><label for="g-end">Остаток, бар</label><input id="g-end" inputmode="decimal" value="50"></div>
+        </div></div><div class="calc-out deep"><dl id="g-out" aria-live="polite"></dl></div></section>
+      <section class="calc"><div class="calc-in"><h2>Мой расход</h2><p>Возьми цифры из логбука. Лучше усреднить по нескольким погружениям.</p>
+        <div class="calc-f">
+          <div class="f"><label for="s-used">Потрачено, бар</label><input id="s-used" inputmode="decimal" value="130"></div>
+          <div class="f"><label for="s-tank">Баллон, л</label><input id="s-tank" inputmode="decimal" value="12"></div>
+          <div class="f"><label for="s-min">Время, мин</label><input id="s-min" inputmode="decimal" value="45"></div>
+          <div class="f"><label for="s-avg">Средняя глубина, м</label><input id="s-avg" inputmode="decimal" value="12"></div>
+        </div></div><div class="calc-out deep"><dl id="s-out" aria-live="polite"></dl></div></section>
+      <section class="calc"><div class="calc-in"><h2>Найтрокс</h2><p>Предел глубины для смеси и какой глубине на воздухе она соответствует по азоту.</p>
+        <div class="calc-f">
+          <div class="f"><label for="n-o2">Кислород, %</label><input id="n-o2" inputmode="decimal" value="32"></div>
+          <div class="f"><label for="n-depth">Глубина, м</label><input id="n-depth" inputmode="decimal" value="30"></div>
+        </div></div><div class="calc-out deep"><dl id="n-out" aria-live="polite"></dl></div></section>
+    </div>
+    <p class="disc">Расчёты учебные и не заменяют курс, компьютер и анализатор газа. Они не считают бездекомпрессионный предел, а расход растёт от холода, течения и волнения. Подробнее: <a href="blog/pravilo-tretey-skolko-vozduha-brat-pod-vodu/" data-post="pravilo-tretey-skolko-vozduha-brat-pod-vodu">правило третей</a> и <a href="blog/naytroks-prostymi-slovami-chto-daet-i-chego-ne-daet/" data-post="naytroks-prostymi-slovami-chto-daet-i-chego-ne-daet">найтрокс простыми словами</a>.</p>
+  </div>
+</div>
+
+<!-- ГАЛЕРЕЯ -->
+<div class="page" id="page-gallery">
+  <div class="head deep"><div class="wrap"><h1>Галерея</h1><p>Кадры с погружений и с борта. Нажми на снимок, чтобы открыть его целиком.</p></div></div>
+  <div class="wrap body">
+    <div class="gal" id="gallery">
+      <a href="img/selfi-na-rife.jpg"><img src="img/selfi-na-rife.jpg" width="675" height="900" loading="lazy" decoding="async" alt="На рифе, Красное море"></a>
+      <a href="img/ballony-s-naytroksom-na-bote.jpg"><img src="img/ballony-s-naytroksom-na-bote.jpg" width="506" height="900" loading="lazy" decoding="async" alt="Баллоны с найтроксом на боте"></a>
+      <a href="img/brifing-pered-pogruzheniem.jpg"><img src="img/brifing-pered-pogruzheniem.jpg" width="900" height="675" loading="lazy" decoding="async" alt="Подготовка перед погружением"></a>
+      <a href="img/pered-pogruzheniem.jpg"><img src="img/pered-pogruzheniem.jpg" width="900" height="675" loading="lazy" decoding="async" alt="Перед заходом в воду, Шарм"></a>
+      <a href="img/v-polnom-snaryazhenii-na-palube.jpg"><img src="img/v-polnom-snaryazhenii-na-palube.jpg" width="900" height="675" loading="lazy" decoding="async" alt="В полном снаряжении на палубе, Синай"></a>
+    </div>
+  </div>
+</div>
+
+<!-- ОБО МНЕ -->
+<div class="page" id="page-about">
+  <div class="head deep"><div class="wrap"><h1>Обо мне</h1><p>Rescue Diver PADI на пути к Divemaster. Учусь, ошибаюсь, разбираю и пишу об этом открыто.</p></div></div>
+  <div class="wrap body about">
+    <img src="img/pavel-smotrov.jpg" width="900" height="675" loading="lazy" decoding="async" alt="Павел Смотров в снаряжении перед погружением">
+    <div>
+      <div class="prose">
+        <p>Пришёл в дайвинг через пробное погружение в отпуске — и понял, что хочу разобраться, как это работает по-настоящему.</p>
+        <p>Этот сайт — мой открытый логбук и блог. Пишу про то, что происходит на погружениях, разбираю аварийные случаи из открытых источников и ищу людей, которым интересно нырять вместе.</p>
+        <p>Не инструктор, не гид — просто человек в процессе, который думает вслух. Если тебе близко то, что я пишу, или ищешь бади для поездки — напиши.</p>
       </div>
-      <input id="f-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button class="btn btn-primary" style="margin-top:24px;width:100%" onclick="submitForm()">Отправить</button>
-      <div class="form-msg" id="formMsg"></div>
+      <div class="goal"><p><span>Путь к Divemaster</span><span><span data-stat="dives">41</span> из <span data-stat="goal">100</span> погружений</span></p><div class="goal-bar"><i style="width:41%"></i></div></div>
+      <ul class="certs">
+        <li>Open Water Diver <span>PADI</span></li><li>Advanced Open Water <span>PADI</span></li><li>Deep Diver, 40 м <span>PADI</span></li><li>Enriched Air Nitrox <span>PADI</span></li><li>Rescue Diver <span>PADI</span></li><li>Первая помощь <span>EFR</span></li><li>Divemaster <span class="next">в процессе</span></li>
+      </ul>
+      <div class="art-end"><a class="btn" href="book/" data-go="book">Написать мне</a><a class="btn btn-line" href="blog/den-kogda-moya-naparnica-poteryala-soznanie-pod-vodoy/" data-post="den-kogda-moya-naparnica-poteryala-soznanie-pod-vodoy">Почему я пошёл на Rescue</a></div>
     </div>
-  </div></section>
-</div>
-
-<!-- ============ CHATBOT ============ -->
-<div id="depth-gauge" class="depth-gauge" aria-hidden="true">
-  <div class="depth-track"><div class="depth-fill" id="depth-fill"></div></div>
-  <div class="depth-read" id="depth-read">0&nbsp;м</div>
-</div>
-<button id="chat-fab" onclick="toggleChat()" aria-label="Открыть чат" aria-expanded="false" aria-controls="chat-panel">💬</button>
-<div id="chat-panel" role="dialog" aria-label="Чат-помощник «Глубже»" aria-hidden="true">
-  <div class="chat-head">
-    <div class="av" aria-hidden="true">🤿</div>
-    <div>
-      <b>Помощник Глубже</b>
-      <span>Про дайвинг, споты, логбук и бади</span>
-    </div>
-    <button class="x" onclick="toggleChat()" aria-label="Закрыть чат">✕</button>
-  </div>
-  <div class="chat-body" id="chat-body" role="log" aria-live="polite" aria-label="История чата"></div>
-  <div class="chat-sugg" id="chat-sugg"></div>
-  <div class="chat-input">
-    <input id="chat-input" type="text" placeholder="Напишите вопрос…" aria-label="Сообщение" onkeydown="if(event.key==='Enter')sendChat()">
-    <button id="chat-send" onclick="sendChat()" aria-label="Отправить">➤</button>
   </div>
 </div>
 
-
-<div id="tg-strip">
-  <div class="tg-inner">
-    <span class="tg-icon">✈️</span>
-    <div>
-      <b>Блог «Глубже» в Telegram</b>
-      <span>Логбук, разборы аварий, заметки с погружений — в реальном времени</span>
-    </div>
-    <a class="btn-tg" href="https://t.me/divemaster_glubzhe" target="_blank" rel="noopener">Подписаться</a>
+<!-- БАДИ -->
+<div class="page" id="page-buddy">
+  <div class="head deep"><div class="wrap"><h1>Найти бади</h1><p>Здесь дайверы, которые уже написали, что ищут напарника. Выбирай по уровню и месту или добавь себя.</p></div></div>
+  <div class="wrap body buddy-g">
+    <section>
+      <h2>Кто ищет сейчас</h2>
+      <div id="buddy-list"></div>
+      <div class="pairs" id="pairs" hidden><h2>Уже нашли друг друга</h2><ul id="pairs-list"></ul></div>
+    </section>
+    <section>
+      <h2>Добавить себя</h2>
+      <form class="form" id="buddy-form" novalidate>
+        <div class="f"><label for="b-name">Имя</label><input id="b-name" name="name" autocomplete="given-name" maxlength="100" aria-describedby="b-name-err"><span class="err" id="b-name-err"></span></div>
+        <div class="f"><label for="b-tg">Telegram</label><input id="b-tg" name="tg" placeholder="@nick" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" aria-describedby="b-tg-err b-tg-hint"><span class="err" id="b-tg-err"></span><span class="hint" id="b-tg-hint">Будет виден всем в списке, по нему тебе напишут.</span></div>
+        <div class="f"><label for="b-level">Уровень</label><select id="b-level" name="level"><option>OWD</option><option>Advanced OWD</option><option>Rescue Diver</option><option>Divemaster</option><option>Инструктор</option></select></div>
+        <div class="f"><label for="b-loc">Где и когда хочешь нырять</label><input id="b-loc" name="loc" placeholder="Дахаб, март" maxlength="200"></div>
+        <div class="f"><label for="b-about">Пара слов о себе</label><textarea id="b-about" name="about" placeholder="Сколько погружений, что ищешь в напарнике" maxlength="1000"></textarea></div>
+        <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Отправить анкету</button>
+        <p class="hint">Анкета появится в списке после ручной проверки.</p>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </section>
   </div>
 </div>
-<footer>
-  <button class="logo" onclick="go('home')">Глубже<span>.</span></button>
-  <div class="socials">
-    <button onclick="go('about')">Обо мне</button>
-    <button onclick="go('blog')">Блог</button>
-    <button onclick="go('logbook')">Логбук</button>
-    <a class="soc-link" href="dive/" data-dive="">3D-погружение</a>
-    <button onclick="go('buddy')">Найти бади</button>
-    <button onclick="go('book')">Контакт</button>
-    <a class="soc-link" href="https://t.me/divemaster_glubzhe" target="_blank" rel="noopener">Telegram</a>
+
+<!-- КОНТАКТ -->
+<div class="page" id="page-book">
+  <div class="head deep"><div class="wrap"><h1>Написать мне</h1><p>Вопрос по статье, тема для разбора или идея поездки. Быстрее всего отвечаю в <a href="https://t.me/divemaster_glubzhe" target="_blank" rel="noopener">Telegram</a>.</p></div></div>
+  <div class="wrap body"><div class="narrow">
+    <form class="form" id="contact-form" novalidate>
+      <div class="f"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" maxlength="100" aria-describedby="f-name-err"><span class="err" id="f-name-err"></span></div>
+      <div class="f"><label for="f-contact">Telegram или email</label><input id="f-contact" name="contact" autocapitalize="none" spellcheck="false" maxlength="120" aria-describedby="f-contact-err"><span class="err" id="f-contact-err"></span></div>
+      <div class="f"><label for="f-topic">Тема</label><select id="f-topic" name="topic"><option>Вопрос по статье или разбору</option><option>Нырнуть вместе</option><option>Тема для статьи</option><option>Другое</option></select></div>
+      <div class="f"><label for="f-level">Твой уровень</label><select id="f-level" name="level"><option>Пока не ныряю</option><option>Open Water</option><option>Advanced / Rescue</option><option>Divemaster и выше</option></select></div>
+      <div class="f full"><label for="f-message">Сообщение</label><textarea id="f-message" name="message" maxlength="3000" aria-describedby="f-message-err"></textarea><span class="err" id="f-message-err"></span></div>
+      <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn full" type="submit">Отправить</button>
+      <p class="form-msg full" role="status"></p>
+    </form>
+  </div></div>
+</div>
+
+</main>
+
+<footer class="foot deep">
+  <div class="wrap">
+    <div><a class="logo" href="./" data-go="home">Глубже<b>.</b></a><p>Блог о дайвинге без глянца. Новые записи и заметки с погружений выходят в Telegram.</p></div>
+    <nav aria-label="Нижнее меню">
+      <a href="blog/" data-go="blog">Журнал</a><a href="logbook/" data-go="logbook">Логбук</a><a href="spots/" data-go="spots">Споты</a>
+      <a href="dive/" data-dive="">3D-погружение</a><a href="tools/" data-go="tools">Расчёты</a><a href="gallery/" data-go="gallery">Галерея</a>
+      <a href="about/" data-go="about">Обо мне</a><a href="buddy/" data-go="buddy">Найти бади</a><a href="book/" data-go="book">Написать</a>
+      <a href="https://t.me/divemaster_glubzhe" target="_blank" rel="noopener">Telegram</a><button type="button" data-share>Поделиться</button>
+    </nav>
+    <small>© 2026 Павел Смотров. Статьи не заменяют курс, инструктора и врача.</small>
   </div>
-  <div class="copy">© 2026 Глубже — Павел Смотров, Rescue Diver PADI, учусь на Divemaster.</div>
 </footer>
 
-<script>
-  /* ---------- DATA ---------- */
-  const courses=[
-    {lvl:'Старт',name:'Try Dive',price:'4 900 ₽',unit:'/ занятие',feat:false,
-     items:['Первое погружение с инструктором','Снаряжение включено','Бассейн + базовая теория','Глубина до 6 м']},
-    {lvl:'Базовый',name:'Open Water Diver',price:'38 000 ₽',unit:'/ курс',feat:true,
-     items:['Международный сертификат PADI','4 погружения на открытой воде','Теория + онлайн e-learning','Глубина до 18 м']},
-    {lvl:'Продвинутый',name:'Advanced + Rescue',price:'52 000 ₽',unit:'/ курс',feat:false,
-     items:['Глубоководная и навигационная специализации','Спасательные навыки','Работа с экстренными ситуациями','Глубина до 30–40 м']},
-,
-    {cat:'Разбор',ph:'ph-d',emoji:'⚠️',title:'Почему дайвер не всплыл: история с утяжелением',date:'1 июн 2026',read:'7 мин',
-     excerpt:'Реальный случай из отчёта DAN: дайвер с избыточным весом не смог контролировать плавучесть после отказа BCD. Разбираем что пошло не так.',
-     body:'<p>Этот случай произошёл в Красном море в 2023 году. Дайвер с опытом около 50 погружений ушёл под воду с арендованным BCD незнакомой модели. На глубине 18 метров поддув перестал работать.</p><h2>Что произошло</h2><p>Дайвер запаниковал и попытался резко всплыть, скинув пояс с грузами. В спешке он скинул только один груз вместо обоих — нарушился баланс, он перевернулся вниз головой. Напарник не успел среагировать вовремя. Финал — декомпрессионная остановка пропущена, DCS лёгкой степени, госпитализация.</p><h2>Что пошло не так</h2><p>Первая ошибка — незнакомое снаряжение без предварительной проверки в бассейне. Вторая — избыточный вес (он взял «с запасом» потому что боялся всплыть случайно). Третья — паника вместо первого шага: остановиться, дышать, оценить.</p><blockquote>Аварийный сброс грузов — это последний резерв, не первый шаг.</blockquote><h2>Что нужно было сделать</h2><p>При отказе поддува: сначала попробовать ртом надуть BCD, затем медленно подняться используя ластование, информировать напарника сигналом. Сброс грузов — только если ничего другое не работает и вы уже контролируете ситуацию.</p><h2>Урок</h2><p>Я лично после прочтения этого кейса пересмотрел свою схему утяжеления. Теперь проверяю плавучесть с новым снаряжением всегда — даже если спешу на лодку.</p>'},
-    {cat:'Разбор',ph:'ph-g',emoji:'🧠',title:'Паника на глубине: физиология и как её остановить',date:'29 мая 2026',read:'9 мин',
-     excerpt:'Большинство смертей при дайвинге начинаются не с отказа оборудования. Разбираю физиологию паники и конкретные приёмы — по данным DAN и PADI.',
-     body:'<p>По статистике DAN (Divers Alert Network), в большинстве смертельных случаев при дайвинге снаряжение было исправно. Причина — паника. Это не слабость характера. Это автоматическая реакция нервной системы, которую можно научиться прерывать.</p><h2>Что происходит в теле</h2><p>Мозг воспринимает угрозу → выброс адреналина → сужение сосудов → учащение сердцебиения → резкое учащение дыхания → рост расхода воздуха → потеря контроля плавучести. Весь цикл занимает секунды.</p><blockquote>Дыхание — единственный параметр, который мы можем сознательно контролировать во время стресса.</blockquote><h2>Триггеры</h2><p>Самые частые: потеря ориентации (темнота, муть), оборудование ведёт себя непривычно, потеря напарника из вида, ощущение нехватки воздуха (даже если воздуха ещё много).</p><h2>Что работает</h2><p>STOP — Stop, Think, Observe, Plan. Буквально остановиться. Не двигаться. Один медленный вдох — длинный выдох. Это разрывает физиологический цикл. Потом — оценить ситуацию. Потом — действовать.</p><h2>Как тренируется</h2><p>На курсе Rescue мы специально отрабатываем стрессовые сценарии — в том числе на себе. Это единственный способ создать мышечную память спокойной реакции до того, как она понадобится по-настоящему.</p>'},
-    {cat:'Разбор',ph:'ph-c',emoji:'💨',title:'Азотный наркоз: когда глубина бьёт в голову',date:'24 мая 2026',read:'6 мин',
-     excerpt:'На 30+ метрах азот начинает действовать как слабый анестетик. Разбираю реальные истории и объясняю почему это опасно именно тогда, когда кажется хорошо.',
-     body:'<p>Азотный наркоз — одна из тех вещей, про которые на курсе рассказывают, но пока не почувствуешь сам, не очень понимаешь. Я почувствовал на своём 28-м погружении, на 33 метрах.</p><h2>Как это было</h2><p>Всё шло нормально, потом я вдруг заметил, что смотрю на рыбу уже минуты три и мне очень хорошо. Напарник показал ок — я показал отлично. Потом посмотрел на манометр и не сразу понял что там написано.</p><p>Это не было страшно. Это было очень хорошо. И вот именно это — проблема.</p><h2>Физиология</h2><p>Под давлением азот растворяется в липидах нервных клеток и замедляет передачу нервных импульсов. Эффект похож на лёгкое алкогольное опьянение. Глубина наступления индивидуальна — у одних на 25 метрах, у других на 40.</p><blockquote>Мартини-эффект: каждые 10 метров — как ещё один бокал вина на пустой желудок.</blockquote><h2>Почему это опасно</h2><p>Потому что принятие решений нарушается незаметно. Вы можете не заметить что не следите за давлением. Или пропустить сигнал напарника. Или решить что арка на 55 метрах — отличная идея.</p><h2>Что делать</h2><p>Признать, что это происходит. Показать напарнику сигнал наркоз. Подняться на 5–10 метров — эффект проходит быстро. Не стесняться: это не слабость, это физиология.</p>'}  ];
-  const spots=[
-    {"t":"Blue Hole · Дахаб","dive":"blue-hole","emoji":"U0001f573️","ph":"ph-a","depth":"риф 5–40 м (дно ~130 м)","level":"OWD / Advanced","temp":"21–28°C","vis":"25–35 м","sub":"Легендарная воронка у берега Дахаба. Красивая и безопасная — если уважать лимиты.","body":"<p>Blue Hole — это почти идеально круглая провальная воронка около 60 метров в диаметре, прямо у берега в 8 км к северу от Дахаба. Вход прямо с берега по каменным ступеням — лодка не нужна. Внутри она уходит на глубину порядка 120–130 метров.</p><h3>Что с репутацией</h3><p>За Blue Hole тянется прозвище «кладбище дайверов», но важно отделить факты от мифов. Почти все трагедии связаны с «Аркой» — 26-метровым тоннелем, верх которого лежит на 52–56 метрах. Это далеко за пределами рекреационных лимитов и территория только тех-дайверов с тримиксом и резервным снаряжением.</p><blockquote>На рекреационных глубинах это один из красивейших береговых дайвов мира.</blockquote><h3>Как ныряем мы</h3><p>Классика — дрифт от соседнего сайта The Bells: вход в узкую расщелину, выход на стену около 28 метров и плавный дрифт вдоль рифа до «седла» на 7 метрах, где мы делаем остановку безопасности. Я работаю только малыми группами, с кислородом на берегу и жёстким лимитом по глубине. Арка — никогда.</p>","img":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzIwIj4KPGRlZnM+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJiaCIgY3g9IjUwJSIgY3k9IjQwJSIgcj0iNjAlIj4KICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMjFiMmUiLz4KICAgIDxzdG9wIG9mZnNldD0iNDAlIiBzdG9wLWNvbG9yPSIjMGE0MzU4IiBzdG9wLW9wYWNpdHk9Ii45NSIvPgogICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjdkMGQ1IiBzdG9wLW9wYWNpdHk9Ii43Ii8+CiAgPC9yYWRpYWxHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9ImhvbGUiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjQ1JSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9Ii45NSIvPgogICAgPHN0b3Agb2Zmc2V0PSI4MCUiIHN0b3AtY29sb3I9IiMwMjFiMmUiIHN0b3Atb3BhY2l0eT0iLjYiLz4KICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0idHJhbnNwYXJlbnQiLz4KICA8L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2JoKSIvPgo8ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMTU1IiByeD0iMTIwIiByeT0iMTMwIiBmaWxsPSJ1cmwoI2hvbGUpIi8+CjxwYXRoIGQ9Ik0wLDI2MCBRMjAwLDI0MCA0MDAsMjYwIFQ4MDAsMjYwIEw4MDAsMzIwIEwwLDMyMCBaIiBmaWxsPSIjMGE0MzU4IiBvcGFjaXR5PSIuOCIvPgo8cGF0aCBkPSJNMCwyODUgUTIwMCwyNzAgNDAwLDI4NSBUODAwLDI4NSBMODAwLDMyMCBMMCwzMjAgWiIgZmlsbD0iIzA1M2E1MiIgb3BhY2l0eT0iLjYiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTEwIiByPSIzIiBmaWxsPSIjOGRmM2RkIiBvcGFjaXR5PSIuNyIvPgo8Y2lyY2xlIGN4PSIyODAiIGN5PSI4NSIgcj0iMiIgZmlsbD0iIzhkZjNkZCIgb3BhY2l0eT0iLjUiLz4KPGNpcmNsZSBjeD0iNTYwIiBjeT0iOTUiIHI9IjMiIGZpbGw9IiM4ZGYzZGQiIG9wYWNpdHk9Ii43Ii8+CjxjaXJjbGUgY3g9IjY0MCIgY3k9IjEyMCIgcj0iMiIgZmlsbD0iIzhkZjNkZCIgb3BhY2l0eT0iLjUiLz4KPGNpcmNsZSBjeD0iMzgwIiBjeT0iMjAwIiByPSIyLjUiIGZpbGw9IiMyN2QwZDUiIG9wYWNpdHk9Ii40Ii8+Cjx0ZXh0IHg9IjQwMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzhkZjNkZCIgb3BhY2l0eT0iLjkiPkJsdWUgSG9sZSDCtyDQlNCw0YXQsNCxPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9Ijc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2NmZTZlNCIgb3BhY2l0eT0iLjciPn4xMzAg0Lwgwrcg0JrRgNCw0YHQvdC+0LUg0LzQvtGA0LUgwrcg0JXQs9C40L/QtdGCPC90ZXh0Pgo8L3N2Zz4=","attr":"Freediving at the Blue Hole &mdash; <a href=\"https://commons.wikimedia.org/wiki/File:Free_divers_at_the_Blue_Hole.jpg\" target=\"_blank\">Brocken Inaglory</a>, CC BY-SA 3.0","region":"Египет"},
-    {"t":"SS Thistlegorm","dive":"thistlegorm","emoji":"U0001f6a2","ph":"ph-d","depth":"16–30 м","level":"Advanced, 50+ дайвов","temp":"22–28°C","vis":"15–25 м","sub":"Британское судно, потопленное в 1941-м. Один из лучших рэк-дайвов мира.","body":"<p>SS Thistlegorm — британское грузовое судно длиной около 126 метров, построенное в 1940 году. В ночь на 6 октября 1941 года оно стояло на якоре у Sha’ab Ali, ожидая прохода через Суэцкий канал, и было потоплено двумя немецкими бомбардировщиками Heinkel He 111. Погибли девять человек — это военное захоронение, и нырять здесь нужно с уважением.</p><h3>Подводный музей</h3><p>Судно везло военный груз для британских войск в Египте. До сих пор в трюмах лежат мотоциклы BSA и Norton, грузовики Bedford, винтовки, резиновые сапоги и даже железнодорожные вагоны. В начале 1950-х рэк нашёл Жак-Ив Кусто и показал в «Мире тишины», после чего место снова забыли почти на сорок лет — пока в 1990-х его не переоткрыли.</p><h3>Кому подходит</h3><p>Глубина, течения и закрытые пространства делают его недетским дайвом. Нужен уровень Advanced и желательно опыт от 50 погружений. Nitrox очень помогает продлить донное время. Лучше всего идти с яхты: ранний заход до дневных лодок из Шарма — это пустой рэк и ночной дайв.</p>","img":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJ0ZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAyMWIyZSIvPgogICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiMwNTNhNTIiLz4KICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBhNDM1OCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIzMjAiIGZpbGw9InVybCgjdGcpIi8+CjwhLS0g0LrQvtGA0L/Rg9GBINC60L7RgNCw0LHQu9GPIC0tPgo8cmVjdCB4PSIxMDAiIHk9IjE0MCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI4MCIgcng9IjgiIGZpbGw9IiMxYTNhNGEiIHN0cm9rZT0iIzI3ZDBkNSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2Utb3BhY2l0eT0iLjQiLz4KPHJlY3QgeD0iMjAwIiB5PSIxMDAiIHdpZHRoPSIyNTAiIGhlaWdodD0iNDUiIHJ4PSI0IiBmaWxsPSIjMGYyYTM4IiBzdHJva2U9IiMyN2QwZDUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLW9wYWNpdHk9Ii4zIi8+CjxyZWN0IHg9IjMxMCIgeT0iNzAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIzNSIgcng9IjMiIGZpbGw9IiMwYTFmMmUiLz4KPCEtLSDQuNC70LvRjtC80LjQvdCw0YLQvtGA0YsgLS0+CjxjaXJjbGUgY3g9IjE2MCIgY3k9IjE4MCIgcj0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI3ZDBkNSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9Ii41Ii8+CjxjaXJjbGUgY3g9IjIyMCIgY3k9IjE4MCIgcj0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI3ZDBkNSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9Ii41Ii8+CjxjaXJjbGUgY3g9IjUwMCIgY3k9IjE4MCIgcj0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI3ZDBkNSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9Ii41Ii8+CjxjaXJjbGUgY3g9IjU4MCIgY3k9IjE4MCIgcj0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI3ZDBkNSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9Ii41Ii8+CjwhLS0g0LTQvdC+IC8g0LLQvtC00L7RgNC+0YHQu9C4IC0tPgo8cGF0aCBkPSJNMCwyNjAgUTEwMCwyNTAgMjAwLDI1OCBUNDAwLDI1NSBUNjAwLDI2MCBUODAwLDI1OCBMODAwLDMyMCBMMCwzMjAgWiIgZmlsbD0iIzAyMWIyZSIgb3BhY2l0eT0iLjkiLz4KPHBhdGggZD0iTTUwLDI2MCBRNTUsMjMwIDYwLDI2MCIgc3Ryb2tlPSIjMGE3ZDhjIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii43Ii8+CjxwYXRoIGQ9Ik04MCwyNjIgUTg1LDIzOCA5MCwyNjIiIHN0cm9rZT0iIzBhN2Q4YyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNNjgwLDI2MCBRNjg1LDIzNSA2OTAsMjYwIiBzdHJva2U9IiMwYTdkOGMiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iLjciLz4KPCEtLSDQv9GD0LfRi9GA0LggLS0+CjxjaXJjbGUgY3g9IjMwMCIgY3k9IjEyMCIgcj0iMyIgZmlsbD0iIzhkZjNkZCIgb3BhY2l0eT0iLjQiLz4KPGNpcmNsZSBjeD0iMzIwIiBjeT0iOTUiIHI9IjIiIGZpbGw9IiM4ZGYzZGQiIG9wYWNpdHk9Ii4zIi8+CjxjaXJjbGUgY3g9IjM1MCIgY3k9IjEwOCIgcj0iMi41IiBmaWxsPSIjOGRmM2RkIiBvcGFjaXR5PSIuMzUiLz4KPHRleHQgeD0iNDAwIiB5PSI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjOGRmM2RkIiBvcGFjaXR5PSIuOSI+U1MgVGhpc3RsZWdvcm08L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjY2ZlNmU0IiBvcGFjaXR5PSIuNyI+0JfQsNGC0L7QvdGD0LsgNiDQvtC60YIuIDE5NDEgwrcgMzAg0Lwgwrcg0JrRgNCw0YHQvdC+0LUg0LzQvtGA0LU8L3RleHQ+Cjwvc3ZnPg==","attr":"SS Thistlegorm wreck &mdash; <a href=\"https://commons.wikimedia.org/wiki/File:Pecio_SS_Thistlegorm,_mar_Rojo,_Egipto,_2022-03-29,_DD_10.jpg\" target=\"_blank\">Diego Delso</a>, CC BY-SA 4.0","region":"Египет"},
-    {"t":"Ras Mohammed","dive":"reef","emoji":"U0001fab8","ph":"ph-e","depth":"10–30 м","level":"OWD+","temp":"22–29°C","vis":"20–40 м","sub":"Первый морской заповедник Египта на южной оконечности Синая.","body":"<p>Национальный парк Ras Mohammed — одно из лучших мест Красного моря. Отвесные стены Shark Reef и Yolanda Reef уходят в синюю бездну, а течение собирает облака стеклянных рыб, тунца, барракуд и иногда серых рифовых акул. На Yolanda Reef разбросаны остатки груза сухогруза — сантехника и даже ванны, ставшие своеобразной достопримечательностью.</p><p>Подходит уже после курса Open Water, но из-за течений это чаще дрифт-дайв: мы плывём по течению и позволяем рифу самому показывать нам жизнь.</p>","img":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJybSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBhN2Q4YyIvPgogICAgPHN0b3Agb2Zmc2V0PSI2MCUiIHN0b3AtY29sb3I9IiMwNTNhNTIiLz4KICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAyMWIyZSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIzMjAiIGZpbGw9InVybCgjcm0pIi8+CjwhLS0g0LLQtdGA0YLQuNC60LDQu9GM0L3QsNGPINGB0YLQtdC90LAg0YDQuNGE0LAg0YHQu9C10LLQsCAtLT4KPHBhdGggZD0iTTAsMCBMNjAsMCBRNzAsODAgNjUsMTYwIFE2MCwyNDAgNTUsMzIwIEwwLDMyMCBaIiBmaWxsPSIjMGE0MzU4IiBvcGFjaXR5PSIuOCIvPgo8IS0tINC60L7RgNCw0LvQu9GLIC0tPgo8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMjgwIiByeD0iMzAiIHJ5PSI1MCIgZmlsbD0iI2U4NTQzZiIgb3BhY2l0eT0iLjYiLz4KPGVsbGlwc2UgY3g9IjE3MCIgY3k9IjI5MCIgcng9IjIwIiByeT0iMzUiIGZpbGw9IiNmZjhjNmIiIG9wYWNpdHk9Ii41Ii8+CjxlbGxpcHNlIGN4PSI2NTAiIGN5PSIyODUiIHJ4PSIyNSIgcnk9IjQ1IiBmaWxsPSIjZTg1NDNmIiBvcGFjaXR5PSIuNSIvPgo8ZWxsaXBzZSBjeD0iNzAwIiBjeT0iMjkyIiByeD0iMTgiIHJ5PSIzMCIgZmlsbD0iI2ZmNmI1YyIgb3BhY2l0eT0iLjQiLz4KPCEtLSDRgdGC0LDRjyDRgNGL0LEgLS0+CjxnIGZpbGw9IiM4ZGYzZGQiIG9wYWNpdHk9Ii42Ij4KPGVsbGlwc2UgY3g9IjM1MCIgY3k9IjE1MCIgcng9IjgiIHJ5PSI0Ii8+PGVsbGlwc2UgY3g9IjM3MCIgY3k9IjE0NSIgcng9IjgiIHJ5PSI0Ii8+CjxlbGxpcHNlIGN4PSIzOTAiIGN5PSIxNTUiIHJ4PSI4IiByeT0iNCIvPjxlbGxpcHNlIGN4PSI0MTAiIGN5PSIxNDgiIHJ4PSI4IiByeT0iNCIvPgo8ZWxsaXBzZSBjeD0iNDMwIiBjeT0iMTU4IiByeD0iOCIgcnk9IjQiLz48ZWxsaXBzZSBjeD0iNDUwIiBjeT0iMTQ0IiByeD0iOCIgcnk9IjQiLz4KPC9nPgo8cGF0aCBkPSJNMCwyNjAgUTIwMCwyNDggNDAwLDI1OCBUODAwLDI1NSBMODAwLDMyMCBMMCwzMjAgWiIgZmlsbD0iIzAyMWIyZSIgb3BhY2l0eT0iLjg1Ii8+Cjx0ZXh0IHg9IjQwMCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzhkZjNkZCIgb3BhY2l0eT0iLjkiPtCg0LDRgS3QnNGD0YXQsNC80LzQsNC0PC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9IjcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2NmZTZlNCIgb3BhY2l0eT0iLjciPtCd0LDRhi4g0L/QsNGA0Logwrcg0KjQsNGA0Lwt0Y3Qu9GMLdCo0LXQudGFIMK3INCV0LPQuNC/0LXRgjwvdGV4dD4KPC9zdmc+","attr":"Коралловый риф, Ras Muhammad &mdash; <a href=\"https://commons.wikimedia.org/wiki/File:Coral_reef_in_Ras_Muhammad_nature_park.JPG\" target=\"_blank\">reibai</a>, CC BY-SA 3.0","region":"Египет"},
-    {"t":"Острова Гили","emoji":"U0001f422","ph":"ph-f","depth":"5–25 м","level":"любой","temp":"27–30°C","vis":"15–25 м","sub":"Индонезия. Тёплая вода, черепахи и идеальное место для новичков.","body":"<p>Три маленьких острова у северо-западного Ломбока — Gili Trawangan, Gili Meno и Gili Air — идеальны для первых погружений: тёплая вода, спокойные сайты и почти гарантированные встречи с зелёными и биссовыми черепахами. Именно здесь я чаще всего провожу курсы Open Water.</p><p>Для опытных есть и дрифты с рифовыми акулами, и подводные скульптуры — круг из фигур Nest на Gili Meno, облепленный кораллами.</p>","img":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnaSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzI3ZDBkNSIvPgogICAgPHN0b3Agb2Zmc2V0PSI0MCUiIHN0b3AtY29sb3I9IiMwYTdkOGMiLz4KICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAyMWIyZSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIzMjAiIGZpbGw9InVybCgjZ2kpIi8+CjwhLS0g0YfQtdGA0LXQv9Cw0YXQsCAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzgwLDE1MCkiIG9wYWNpdHk9Ii44NSI+CiAgPGVsbGlwc2UgY3g9IjAiIGN5PSIwIiByeD0iNTUiIHJ5PSIzOCIgZmlsbD0iIzJkN2EzYSIvPgogIDxlbGxpcHNlIGN4PSIwIiBjeT0iMCIgcng9IjQ4IiByeT0iMzIiIGZpbGw9IiMzYThhNDUiLz4KICA8IS0tINGD0LfQvtGAINC/0LDQvdGG0LjRgNGPIC0tPgogIDxwYXRoIGQ9Ik0tMjAsLTEwIEwwLC0yNSBMMjAsLTEwIEwyMCwxMCBMMCwyMCBMLTIwLDEwIFoiIGZpbGw9IiMyZDdhM2EiIHN0cm9rZT0iIzRhOWE1NSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPCEtLSDQs9C+0LvQvtCy0LAgLS0+CiAgPGVsbGlwc2UgY3g9IjU1IiBjeT0iLTUiIHJ4PSIxNSIgcnk9IjEyIiBmaWxsPSIjMmQ3YTNhIi8+CiAgPCEtLSDQu9Cw0YHRgtGLIC0tPgogIDxlbGxpcHNlIGN4PSItMzAiIGN5PSIzMCIgcng9IjI1IiByeT0iMTAiIGZpbGw9IiMyZDdhM2EiIHRyYW5zZm9ybT0icm90YXRlKC0zMCwtMzAsMzApIi8+CiAgPGVsbGlwc2UgY3g9IjMwIiBjeT0iMzIiIHJ4PSIyNSIgcnk9IjEwIiBmaWxsPSIjMmQ3YTNhIiB0cmFuc2Zvcm09InJvdGF0ZSgzMCwzMCwzMikiLz4KPC9nPgo8IS0tINC/0YPQt9GL0YDQuCDQvtGCINGH0LXRgNC10L/QsNGF0LggLS0+CjxjaXJjbGUgY3g9IjQ1MCIgY3k9IjExMCIgcj0iNCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9Ii4zIi8+CjxjaXJjbGUgY3g9IjQ2NSIgY3k9Ijg4IiByPSIzIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjI1Ii8+CjxjaXJjbGUgY3g9IjQ0MCIgY3k9IjcyIiByPSIyIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjIiLz4KPCEtLSDQtNC90L4gLS0+CjxwYXRoIGQ9Ik0wLDI3MCBRMjAwLDI2MCA0MDAsMjcyIFQ4MDAsMjY4IEw4MDAsMzIwIEwwLDMyMCBaIiBmaWxsPSIjMDIxYjJlIiBvcGFjaXR5PSIuOSIvPgo8IS0tINCy0L7QtNC+0YDQvtGB0LvQuCAtLT4KPHBhdGggZD0iTTE1MCwyNzAgUTE1NSwyNDUgMTYwLDI3MCIgc3Ryb2tlPSIjMWE3YTJhIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii42Ii8+CjxwYXRoIGQ9Ik02MDAsMjY4IFE2MDgsMjQwIDYxNSwyNjgiIHN0cm9rZT0iIzFhN2EyYSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNiIvPgo8dGV4dCB4PSI0MDAiIHk9IjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMwMjFiMmUiIG9wYWNpdHk9Ii45Ij7QntGB0YLRgNC+0LLQsCDQk9C40LvQuDwvdGV4dD4KPHRleHQgeD0iNDAwIiB5PSI3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMwMjFiMmUiIG9wYWNpdHk9Ii43Ij7Qp9C10YDQtdC/0LDRiNGM0Y8g0YHRgtC+0LvQuNGG0LAg0LzQuNGA0LAgwrcg0JjQvdC00L7QvdC10LfQuNGPPC90ZXh0Pgo8L3N2Zz4=","attr":"Gili Trawangan &mdash; <a href=\"https://commons.wikimedia.org/wiki/File:Gili_Trawangan_(16788754758).jpg\" target=\"_blank\">Kyle Taylor</a>, CC BY 2.0","region":"Индонезия"}
-  ];
-  const posts=[
-    {"cat":"Разбор","ph":"ph-e","emoji":"⚠️","title":"Перегруз и отказ компенсатора: почему дайвер не всплыл","date":"28 июн 2026","read":"8 мин","excerpt":"Разбираю типовой сценарий из отчётов о происшествиях: перегруженный дайвер, отказ поддува жилета и паника. Что пошло не так и как нужно было действовать.","body":"<p>Это не история про «невезение». Почти каждое происшествие складывается из цепочки мелких ошибок, каждая из которых по отдельности кажется пустяком. Разберём типовой сценарий, который раз за разом всплывает в отчётах о подводных авариях.</p><h2>Сценарий</h2><p>Дайвер с парой десятков погружений берёт в аренду незнакомый компенсатор и, как обычно, грузы «с запасом» — он боится не утонуть, а наоборот, всплыть раньше времени. На глубине около восемнадцати метров поддув жилета перестаёт держать воздух. Дайвер тяжелее воды, его тянет вниз, он начинает грести и паниковать.</p><h2>Что пошло не так</h2><p>Первая ошибка — лишний свинец. Перегруз означает, что без поддутого жилета дайвер отрицательно плавуч, и любой отказ компенсатора сразу тянет его на дно. Вторая — незнакомое снаряжение без проверки на мелководье. Третья, и решающая, — паника: вместо того чтобы остановиться и подумать, человек начинает беспорядочно барахтаться и сжигать воздух.</p><blockquote>Авария почти никогда не одна большая ошибка. Это пять маленьких, выстроившихся в ряд.</blockquote><h2>Как нужно было действовать</h2><p>При отказе поддува есть спокойный алгоритм. Первое — наполнить жилет ртом через инфлятор, такая возможность есть почти везде. Не помогло — переходим к подъёму ластами: мощное равномерное ластование вытолкнет вверх, а по мере всплытия воздух в жилете и костюме расширится и поможет. Параллельно — сигнал напарнику. И только если ничего не работает и дайвер уже контролирует положение тела, идёт аварийный сброс грузов — причём весь пояс целиком, а не один груз, иначе нарушится баланс и человека перевернёт.</p><h2>Правильное утяжеление</h2><p>Проверка веса делается на поверхности: с пустым жилетом и полным вдохом дайвер должен висеть на уровне глаз, а на выдохе медленно погружаться. Если приходится активно поддувать жилет уже на пяти метрах — груза слишком много. Лишние полтора-два килограмма свинца — это не «страховка», а риск, который проявит себя в самый неподходящий момент.</p><h2>Урок</h2><p>После таких разборов я каждый раз пересматриваю свою схему утяжеления и не ленюсь делать проверку плавучести с новым снаряжением, даже когда спешу на лодку. Спокойствие и правильный вес отменяют почти весь этот сценарий ещё до того, как он начнётся.</p>"},
-    {"cat":"Разбор","ph":"ph-d","emoji":"🧠","title":"Паника на глубине: физиология и как её прервать","date":"26 июн 2026","read":"9 мин","excerpt":"Большинство несчастных случаев начинаются не с отказа техники, а с паники. Разбираю, что происходит с телом и как остановить панику до того, как она победит.","body":"<p>Если посмотреть отчёты о подводных происшествиях, видно неприятную закономерность: чаще всего фатальной становится не сама неисправность, а реакция на неё. Снаряжение надёжно, глубина умеренная — но человек запаниковал, и дальше всё покатилось. Поэтому понимать механику паники не менее важно, чем уметь собирать регулятор.</p><h2>Что происходит с телом</h2><p>Паника — это древняя реакция «бей или беги», запущенная не вовремя. Сердце колотится, дыхание становится частым и поверхностным, сужается поле внимания — туннельное зрение. Под водой это особенно опасно: частое поверхностное дыхание не вентилирует лёгкие как следует, нарастает углекислый газ, и ощущение нехватки воздуха усиливается, даже когда баллон полон. Получается порочный круг: страх ускоряет дыхание, дыхание усиливает страх.</p><h2>Ранние признаки</h2><p>Паника редко включается мгновенно — обычно есть несколько секунд предупреждения. Широко раскрытые глаза, резкие беспорядочные движения, попытка рвануть вверх, вцепиться в напарника. Если замечаешь это у себя или у бади — это и есть момент, когда нужно вмешаться, пока тревога не переросла в панику.</p><blockquote>Паника побеждает не силу, а скорость. Кто на секунду остановился — тот уже наполовину справился.</blockquote><h2>Как прервать: правило СТОП</h2><p>Базовый приём, которому учат на курсах: остановись — замри и возьмись за что-нибудь устойчивое или просто перестань двигаться. Дыши — сделай медленный глубокий вдох и долгий выдох, это физически гасит реакцию тревоги. Думай — оцени, что именно случилось. Действуй — реши проблему по шагам. Несколько спокойных вдохов разрывают тот самый порочный круг и возвращают контроль.</p><h2>Как помочь напарнику</h2><p>Запаниковавший человек может вырвать у тебя регулятор или утянуть вверх. Подходи спереди, установи зрительный контакт, держи на расстоянии вытянутой руки, показывай спокойными жестами: «смотри на меня, дыши». Главное — не дать совершить быстрый неконтролируемый подъём. Если контакт есть — медленно ведёшь наверх вместе.</p><h2>Профилактика сильнее лечения</h2><p>Лучшая защита от паники — не доводить до неё. Это уверенные базовые навыки, доведённые до автоматизма, погружения в пределах своей подготовки и честность с собой. Если на брифинге что-то тревожит — лучше сказать об этом на поверхности, чем геройствовать и встретить тревогу на глубине. Спокойный дайвер — это не бесстрашный, а тот, кто умеет вовремя замедлиться.</p>"},
-    {"cat":"Безопасность","ph":"ph-f","emoji":"⛽","title":"Правило третей: сколько воздуха брать под воду","date":"24 июн 2026","read":"7 мин","excerpt":"Воздух под водой кончается быстрее, чем кажется на поверхности. Разбираю правило третей, как считать свой расход и почему запас — это не трусость, а норма.","body":"<p>Самый частый страх новичка — «а вдруг закончится воздух». И это здоровый страх: газ под водой — единственное, без чего нельзя. Хорошая новость в том, что расход — штука предсказуемая, и им можно управлять. Плохая — на глубине воздух уходит в разы быстрее, чем на трёх метрах, и об этом легко забыть.</p><h2>Почему на глубине воздух тает</h2><p>Чем глубже, тем плотнее газ, которым вы дышите. На 10 метрах давление вдвое больше поверхностного, на 30 — вчетверо. Это значит, что один и тот же вдох на тридцати метрах забирает из баллона вчетверо больше воздуха, чем на поверхности. Поэтому глубокое погружение всегда короче, и планировать его нужно от газа, а не от желания.</p><h2>Что такое правило третей</h2><p>Базовый принцип планирования: треть баллона — на путь «туда», треть — на возвращение, треть — неприкосновенный резерв. Резерв нужен не «на всякий случай», а на конкретные ситуации: помощь напарнику, встречное течение, задержка на остановке безопасности.</p><blockquote>Резерв воздуха — это не перестраховка. Это та часть плана, которая спасает, когда что-то идёт не так.</blockquote><p>В рекреационном дайвинге на рифе часто используют более мягкую схему — повернуть назад на половине и подниматься с ощутимым остатком. Но как только появляется потолок над головой — затонувший корабль, пещера, навес — правило третей становится жёстким минимумом, а не рекомендацией.</p><h2>Как узнать свой расход</h2><p>У каждого дайвера свой аппетит к воздуху. Опытный спокойный человек дышит экономно, новичок на адреналине — втрое больше. Чтобы понимать свои цифры, я записываю в логбук остаток воздуха, глубину и время каждого погружения. Через десяток записей видно закономерность: на скольких метрах и за сколько минут я подхожу к своей трети. Это и есть личный расход, и он со временем падает — спокойствие приходит с практикой.</p><h2>Что снижает расход</h2><p>Ровное медленное дыхание без задержек. Хорошая плавучесть — когда не машешь руками и не борешься с водой. Правильное утяжеление — лишний свинец заставляет поддувать жилет и грести. Тепло — если мёрзнешь, дышишь чаще. И, банально, спокойствие: паника сжигает воздух мгновенно.</p><h2>Моя привычка</h2><p>Я смотрю на манометр регулярно, а не «когда вспомню», и проговариваю с напарником точку разворота ещё на поверхности. Лучше всплыть с запасом и немного раньше, чем красиво досмотреть риф и подниматься на честном слове. Под водой нет смысла геройствовать — там выигрывает тот, кто планирует.</p>"},
-    {"cat":"Техника","ph":"ph-a","emoji":"👂","title":"Уши и давление: как продуваться правильно","date":"18 июн 2026","read":"6 мин","excerpt":"Боль в ушах — причина номер один, по которой новички прекращают погружение. Разбираю, почему это происходит и какими способами продуваться, чтобы спуск был комфортным.","body":"<p>Если на курсе что-то и идёт не так у большинства новичков, то это уши. Не потому что у кого-то «неправильные» уши, а потому что почти никто не умеет продуваться заранее и мягко. Хорошая новость: это навык, а не везение, и он быстро ставится.</p><h2>Что вообще происходит с ушами</h2><p>За барабанной перепонкой есть полость, которая соединяется с носоглоткой тонкой евстахиевой трубой. При спуске вода давит на перепонку снаружи, а изнутри давление прежнее — возникает разница, и появляется боль. Продуться — значит впустить немного воздуха в среднее ухо через эту трубу и уравнять давление.</p><h2>Способы продуться</h2><p>Вальсальва — самый известный: зажать нос и мягко подуть, как будто высморкаться. Работает, но если давить сильно и поздно, можно травмировать ухо. Френзель — аккуратнее: зажать нос и языком, как при звуке «к», протолкнуть воздух вверх. Тойнби — зажать нос и сглотнуть. Многие со временем учатся открывать трубу простым движением челюсти или зевком.</p><blockquote>Главное правило одно: продуваться рано и часто, ещё до того, как почувствовал боль.</blockquote><h2>Почему «рано и часто»</h2><p>Если ждать боли, евстахиева труба уже пережата перепадом давления, и продуться становится трудно. Поэтому продуваться нужно с первого метра и каждые полметра-метр на спуске. Спускаться лучше ногами вниз, по верёвке или вдоль стены — так контролируешь скорость и успеваешь уравнивать. Не продулось — остановись, поднимись на полметра и попробуй снова. Никогда не продавливай силой.</p><h2>Обратный блок на всплытии</h2><p>Иногда воздух не выходит обратно при подъёме — это обратный блок, давит изнутри. Лечится тем же: остановиться, чуть опуститься, дать воздуху выйти медленно, подниматься плавнее. Чаще всего это бывает на простуде или после форсированной продувки.</p><h2>Когда лучше не нырять</h2><p>Заложенный нос, простуда, недавний синусит — повод перенести погружение. Сосудосуживающие капли «чтобы продуло» — плохая идея: они выветриваются на глубине, и блок возвращается уже под водой. Уши не прощают спешки: если сегодня не продувается — сегодня не наш день, и это нормально.</p>"},
-    {"cat":"Снаряжение","ph":"ph-h","emoji":"🥽","title":"Маска, которая не течёт и не потеет","date":"11 июн 2026","read":"6 мин","excerpt":"Маска — первое снаряжение, которое стоит купить своё. Рассказываю, как подобрать её по лицу, почему она течёт и потеет и что с этим делать.","body":"<p>Если из всего снаряжения покупать что-то одно своё — берите маску. Прокатные текут, запотевают и сидят как попало, а на лице у каждого своя геометрия. Хорошая маска стоит недорого, а удовольствие от погружения меняет кардинально.</p><h2>Примерка без ремешка</h2><p>Главный тест в магазине простой: приложите маску к лицу без ремешка и слегка вдохните носом. Если она держится сама и не подсасывает воздух по краям — силиконовый обтюратор лёг по вашему лицу. Ремешок маску не «прижимает к герметичности», он только удерживает её; герметичность даёт прилегание. Поэтому слишком туго затянутый ремешок — частая причина течи, а не лекарство от неё.</p><h2>Почему течёт</h2><p>Три обычные причины: маска не подходит по форме, ремешок перетянут и деформирует силикон, или под обтюратор попадают волосы. Усы — отдельная история: под носовой частью почти всегда подтекает, тут помогает капля силиконовой смазки или специальный гель.</p><h2>Почему потеет и что делать</h2><p>Новое стекло покрыто тонкой плёнкой с завода — именно из-за неё маска запотевает в первые погружения. Её нужно снять: классика — аккуратно протереть стекло изнутри зубной пастой без абразива или обжечь зажигалкой по стеклу (только стекло, не силикон!), потом тщательно промыть. Перед каждым погружением — антифог или капля детского шампуня, растереть по сухому стеклу и сполоснуть одним движением. Запотела под водой — впустите немного воды, поболтайте и слейте.</p><blockquote>Запотевшая маска под водой — не поломка, а забытый антифог. Две секунды на поверхности решают проблему на всё погружение.</blockquote><h2>Объём и поле зрения</h2><p>Низкопрофильные маски с маленьким подмасочным объёмом легче продувать и удобнее, если ныряешь на задержке. Широкое поле зрения и боковые стёкла дают больше обзора, но объём чуть больше. Для рекреационного дайвинга это вопрос вкуса — важнее, чтобы села по лицу.</p><h2>Уход</h2><p>После моря — промыть пресной водой, сушить в тени, не бросать стеклом на песок и возить в жёстком боксе. Силикон не любит солнце и жару в багажнике. При минимальном уходе маска живёт годами и не подведёт в самый интересный момент.</p>"},
-    {"cat":"Путешествие","ph":"ph-b","emoji":"🌊","title":"Красное море для новичка: 5 мест, с которых стоит начать","date":"4 июн 2026","read":"8 мин","excerpt":"Тёплая вода, видимость до 30 метров и рифы прямо от берега — Красное море создано для первых погружений. Разбираю пять направлений и кому какое подойдёт.","body":"<p>Если спросить, где начинать нырять, я почти всегда отвечаю — Красное море. Тёплая вода круглый год, отличная видимость, живые рифы и развитая инфраструктура: дайв-центры на русском, прокат, обучение от нуля. Вот пять направлений и кому что подойдёт.</p><h2>Шарм-эль-Шейх</h2><p>Классика для старта. Рядом заповедник Рас-Мухаммад с его стенками и сады кораллов в проливе Тиран. Много погружений с лодки, спокойные сайты для обучения и драматичные дроп-оффы для тех, кто уже уверен. Инфраструктура максимально «новичковая».</p><h2>Дахаб</h2><p>Расслабленный городок в часе езды от Шарма. Большинство погружений — с берега, заходишь прямо в риф. Идеален, чтобы спокойно набирать опыт без лодочной качки. Здесь же знаменитый Blue Hole — но его глубокая часть не для новичков, для старта есть безопасный внешний риф.</p><h2>Хургада и окрестности</h2><p>Большой выбор бюджетных дайв-центров и обзорных сайтов, много рифов средней глубины. Хороший вариант, если хочется совместить обучение с недорогим отдыхом и спокойной водой.</p><h2>Марса-Алам</h2><p>Южнее и дичее: шанс увидеть дюгоня, черепах и дельфинов, рифы менее затоптанные. Сюда стоит ехать, когда уже есть базовый сертификат и хочется природы, а не толпы.</p><h2>Что выбрать и когда ехать</h2><p>Совсем с нуля — Дахаб или Шарм: спокойно, по-русски, рифы под боком. За живностью и атмосферой — Марса-Алам. Нырять в Красном море можно весь год: летом вода под тридцать и жарко на суше, зимой около двадцати двух — двадцати четырёх, нужен гидрокостюм потолще. Виза в Египет оформляется просто, перелёт короткий, а цена погружений — одна из самых доступных в мире.</p><blockquote>Красное море прощает новичку многое: тёплая вода и хорошая видимость снимают половину стресса первых погружений.</blockquote><h2>Пара практических советов</h2><p>Бронируйте обучение в центре с инструктором, который говорит на понятном вам языке — на курсе это критично. Не гонитесь за глубиной в первую поездку: больше пользы от десяти спокойных погружений на двенадцати метрах, чем от одного «глубокого». И возьмите свою маску — об этом я уже писал отдельно.</p>"},
-    {"cat":"Путь","ph":"ph-d","emoji":"🏊","title":"День, когда моя напарница потеряла сознание под водой","date":"7 янв 2026","read":"7 мин","excerpt":"Седьмое января изменило моё отношение к дайвингу навсегда. История о том, почему я пошёл учиться на Rescue Diver — рассказываю как было.","body":"<p>Это была обычная зимняя поездка. Мы ныряли с инструктором — я и моя напарница. План простой, глубина умеренная, условия нормальные. Ничто не предвещало.</p><h2>Момент</h2><p>В какой-то момент погружения я посмотрел на неё — и понял что что-то не так. Она не отвечала на сигналы. Тело обмякло. Регулятор ещё во рту, но глаза закрыты.</p><p>Первым среагировал инструктор. Я подхватил с другой стороны. Контролируемый подъём — не быстрый, как хочется в панике, а правильный, с выдохом. Поверхность. Переворот лицом вверх. Поддуть жилет. Буксировка к лодке.</p><p>На борту — первая помощь, кислород. Вызвали скорую. Реанимация. Всё закончилось хорошо — она восстановилась полностью.</p><h2>Что я понял о себе</h2><p>Те несколько минут я помню покадрово. И главное что я помню — я не знал что делать. Я просто следовал за инструктором. Делал что говорят. Если бы его не было рядом — я бы растерялся в самый важный момент.</p><blockquote>Самое страшное под водой — не опасность. Самое страшное — быть рядом и не уметь помочь.</blockquote><p>Это не давало мне покоя неделями. Я прокручивал сценарии: а если бы мы были вдвоём? А если бы это случилось на глубине больше? А если бы регулятор выпал?</p><h2>Что я сделал</h2><p>Записался на курс Rescue Diver. Не для галочки и не для красивой карточки — чтобы в следующий раз быть тем, кто знает что делать. Прошёл EFR — первая помощь и СЛР. Отработал сценарии спасения на поверхности и под водой, поиск пропавшего дайвера, буксировку, выход из паники.</p><p>Rescue оказался самым сложным и самым важным курсом из всех. На нём не учат нырять глубже или дольше. На нём учат думать, когда всё идёт не по плану.</p><h2>Зачем я это пишу</h2><p>Если ты ныряешь и думаешь «Rescue мне рано» или «зачем, со мной ничего не случится» — подумай не о себе. Подумай о человеке, который будет рядом с тобой под водой. Возможно, именно тебе придётся стать тем, кто среагирует.</p><p>Та история закончилась хорошо, потому что рядом был подготовленный человек. Я хочу, чтобы рядом с моими бади тоже был подготовленный человек. Поэтому — учусь дальше. Divemaster в процессе.</p>"},
-    {"cat":"Техника","ph":"ph-c","emoji":"⚖️","title":"Контроль плавучести: 5 ошибок новичков","date":"12 мая 2026","read":"7 мин","excerpt":"Почему вы тратите воздух вдвое быстрее опытного дайвера и как это исправить буквально за одно погружение.","body":"<p>Плавучесть — это навык №1, который отличает новичка от уверенного дайвера. Когда она настроена, ты просто висишь в воде и дышишь; когда нет — борешься с водой и сжигаешь воздух вдвое быстрее. Хорошая новость: её можно заметно прокачать за один-два осознанных погружения. Вот пять типичных ошибок и как их исправить.</p><h2>Ошибка 1. Перегруз</h2><p>Большинство новичков берут слишком много грузов «на всякий случай». Лишний свинец заставляет накачивать компенсатор, и ты превращаешься в воздушный шар, который болтает вверх-вниз. Исправление: сделай проверку веса на поверхности — с пустым жилетом и полным вдохом ты должен висеть на уровне глаз, а на выдохе медленно опускаться. Часто лишними оказываются один-два килограмма.</p><h2>Ошибка 2. Резкое дыхание</h2><p>Лёгкие — твой главный инструмент тонкой настройки. Глубокий вдох поднимает, медленный выдох опускает — с задержкой в пару секунд. Резкие вдохи сбивают баланс и жгут воздух. Исправление: дыши ровно и медленно, и используй лёгкие для мелких поправок, а жилет — только для крупных, на смене глубины.</p><h2>Ошибка 3. Руки-вёсла</h2><p>Если ты гребёшь руками, значит плавучесть не настроена и ты компенсируешь её мышцами. Руки должны спокойно лежать или быть сложены — двигают тебя ноги. Исправление: сознательно убери руки и заставь себя двигаться только ластами; сразу почувствуешь, держит тебя вода или нет.</p><blockquote>Хороший дайвер висит в толще воды неподвижно, будто спит.</blockquote><h2>Ошибка 4. Игнор трима</h2><p>Трим — это положение тела в воде. Горизонтальный, параллельный дну корпус снижает сопротивление и расход воздуха и не даёт случайно поднимать ил ластами. Вертикальная «поза всадника» — наоборот. Исправление: вытянись горизонтально, чуть подними ласты, представь, что лежишь на невидимом стекле.</p><h2>Ошибка 5. Спешка</h2><p>Плавучесть не любит резких движений: дёрнулся — и тебя уже несёт. Чем медленнее и спокойнее ты двигаешься, тем стабильнее висишь и тем дольше длится погружение. Исправление: замедлись сознательно, делай паузы, давай поправкам подействовать, прежде чем добавлять следующую.</p><h2>Как отработать за одно погружение</h2><p>На безопасном мелководье зависни в толще воды и попробуй удержаться на месте только дыханием, без рук и без поддува. Сделай «зависание» над дном, не касаясь его. Пять минут такой осознанной практики дают больше, чем десять обычных погружений «по инерции».</p>"},
-    {"cat":"Безопасность","ph":"ph-g","emoji":"U0001fa7a","title":"Азот, декомпрессия и почему мы всплываем медленно","date":"19 мая 2026","read":"8 мин","excerpt":"Понятным языком — что происходит с азотом в организме на глубине и почему остановка безопасности — не формальность.","body":"<p>Каждый курс начинается с фразы «никогда не задерживай дыхание и всплывай медленно». Разберём, почему это не просто правило «потому что так надо», а физика, которая касается каждого погружения.</p><h2>Откуда берётся азот</h2><p>Воздух в баллоне примерно на 78% состоит из азота. На глубине давление растёт, и азот под давлением начинает растворяться в тканях тела — как углекислый газ в закрытой бутылке газировки. Чем глубже и дольше ты находишься под водой, тем больше азота накапливается.</p><h2>Что будет, если всплыть резко</h2><p>Открой газировку резко — и она вспенится. Тело работает так же: если быстро снизить давление, азот не успевает плавно выйти через лёгкие и образует пузырьки в крови и тканях. Это и есть декомпрессионная болезнь — от боли в суставах и кожной сыпи до серьёзных неврологических последствий.</p><blockquote>Правило простое: не быстрее 18 метров в минуту, а лучше ещё медленнее.</blockquote><h2>Зачем остановка безопасности</h2><p>Три минуты на пяти метрах в конце погружения дают организму время спокойно довывести лишний азот, пока пузырьки ещё микроскопические. Это не формальность, а дешёвая страховка, которая почти ничего не стоит и заметно снижает риск.</p><h2>Повторные погружения и полёты</h2><p>Азот выходит из тела не мгновенно — на это нужны часы. Поэтому второе погружение за день всегда консервативнее первого, а компьютер учитывает остаточный азот автоматически. По той же причине нельзя лететь сразу после дайвинга: в самолёте давление ниже, и растворённый азот снова может вспениться. Минимум сутки между последним погружением и перелётом, а лучше больше.</p><h2>Что повышает риск</h2><p>Обезвоживание, усталость, холод, лишний вес, возраст, алкоголь накануне и интенсивная нагрузка после погружения — всё это ухудшает выведение азота. Поэтому опытные дайверы пьют воду, не ныряют на износ и не идут в спортзал сразу после дайва.</p><h2>А наркоз</h2><p>На большой глубине азот даёт эффект, похожий на лёгкое опьянение — азотный наркоз. Он обратим: достаточно подняться на несколько метров, и ясность возвращается. Именно поэтому рекреационные лимиты — 18, 30 и 40 метров по уровням подготовки — не случайны: это не бюрократия, а граница, за которой плата за ошибку резко растёт.</p>"},
-    {"cat":"История","ph":"ph-d","emoji":"⚓","title":"Thistlegorm: корабль, который стал музеем","date":"5 мая 2026","read":"7 мин","excerpt":"История самого знаменитого рэк-дайва Красного моря: от бомбёжки 1941 года до Кусто и современных дайверов.","body":"<p>SS Thistlegorm — британское грузовое судно, построенное в 1940 году в Сандерленде. Длина — около 126 метров, название переводится с шотландского как «синий чертополох». Сегодня это, пожалуй, самый знаменитый рэк-дайв Красного моря.</p><h2>Последний рейс</h2><p>В октябре 1941 года судно стояло на якоре у рифа Sha’ab Ali, ожидая прохода через Суэцкий канал. Оно везло снабжение для британских войск в Северной Африке. Два немецких бомбардировщика Heinkel He 111, искавшие совсем другую цель, на обратном пути наткнулись на стоянку. Бомба попала в трюм с боеприпасами, сдетонировал груз, и судно затонуло за считанные минуты. Погибли девять человек.</p><h2>Что лежит в трюмах</h2><p>Именно груз делает Thistlegorm музеем под водой. В трюмах до сих пор стоят мотоциклы BSA и Norton, грузовики Bedford, бронетранспортёры, ящики с винтовками, резиновые сапоги, рельсы и запчасти к самолётам. На палубе — два железнодорожных локомотива, сорванных взрывом и лежащих рядом с корпусом. Спустя более восьмидесяти лет всё это по-прежнему узнаваемо.</p><h2>Вторая жизнь</h2><p>В начале 1950-х рэк нашёл Жак-Ив Кусто и показал в фильме «Мир тишины». Потом место снова забыли почти на сорок лет — и только в 1990-х оно вновь стало доступным для дайверов и быстро превратилось в легенду.</p><h2>Каково нырять там сейчас</h2><p>Корпус лежит на глубине примерно от шестнадцати до тридцати метров, поэтому погружение требует уровня Advanced и уверенной плавучести. Здесь часто бывает заметное течение, а внутренние помещения — это уже элемент проникновения, куда без подготовки и гида заходить не стоит. Лучшие условия — на раннем погружении, пока вода спокойнее и меньше лодок.</p><blockquote>Это не аттракцион, а военное захоронение. Нырять здесь нужно бережно, ничего не трогая и не унося.</blockquote><h2>Почему стоит увидеть</h2><p>Корпус оброс кораллами и стал искусственным рифом с богатой жизнью: барракуды, стайки каранксов, мурены в щелях. Сочетание истории и живой природы делает Thistlegorm местом, ради которого многие и едут в Красное море.</p>"},
-    {"cat":"Путешествие","ph":"ph-e","emoji":"U0001f3dd️","title":"Дахаб глазами дайвмастера: маршрут на неделю","date":"28 апр 2026","read":"9 мин","excerpt":"Дахаб — это медленный дайвинг с берега, рифы в пяти минутах ходьбы и вечера на подушках у моря. Делюсь маршрутом на неделю: куда нырять по дням и что не пропустить.","body":"<p>Дахаб не похож на Шарм. Здесь не лодки и пакетные отели, а расслабленный городок бедуинов, где почти все погружения — с берега, а между дайвами пьёшь чай на подушках у воды. Я возвращаюсь сюда раз за разом, потому что это лучшее место спокойно набирать опыт. Вот как я обычно строю неделю.</p><h2>День 1–2: вход в ритм</h2><p>Начинаю со спокойных сайтов — Lighthouse прямо в черте города. Удобный заход, пологий риф, идеально проверить снаряжение и плавучесть после перерыва. Здесь же удобно тренировать навыки: зависнуть, продуться, пройтись вдоль кораллового сада.</p><h2>День 3: Canyon</h2><p>Каньон — узкая расщелина в рифе, в которую заходишь сверху и плывёшь внутри в столбах света. Атмосферно и несложно, если держать плавучесть и не уходить глубже плана. Отличная тренировка контроля в ограниченном пространстве.</p><h2>День 4: отдых и теория</h2><p>Один день без воды — это не лень, а профилактика. Азот должен выйти, особенно если ныряли несколько дней подряд. Хорошее время погулять, разобрать логбук, почитать про следующий сайт.</p><h2>День 5: Blue Hole — с уважением</h2><p>Главная легенда Дахаба. Важно: знаменитая «Арка» на шестидесяти метрах — это технический дайвинг, и именно с ней связано большинство трагедий. Для рекреационного уровня есть прекрасный безопасный маршрут — заход через Bells и дрейф вдоль внешней стены до выхода в сам Blue Hole поверху. Стена уходит в синюю бездну, и этого впечатления хватает с лихвой, без всякого риска.</p><blockquote>Blue Hole опасен не глубиной, а соблазном. Уважение к своим пределам здесь важнее, чем где-либо.</blockquote><h2>День 6: Ras Abu Galum</h2><p>Поездка на верблюдах или джипе в заповедник севернее Blue Hole. Нетронутые рифы, мало людей, дикая красота. Дайвинг сочетается с маленьким приключением по пути — один из самых тёплых дней любой поездки.</p><h2>День 7: что полегче и домой</h2><p>Последний день держу лёгким и неглубоким — нельзя нырять перед перелётом. Минимум сутки между последним погружением и самолётом, лучше больше: остаточный азот и высота на борту несовместимы. Поэтому финал — спокойный риф с утра и неспешные сборы.</p><h2>Практика</h2><p>Жильё и дайв-центры в Дахабе недорогие, торг уместен на пакеты погружений. Берите ботинки — заходы каменистые. Зимой нужен гидрокостюм 5 мм, летом хватает трёшки. И не спешите: Дахаб про медленный дайвинг, и в этом вся его прелесть.</p>"},
-    {"cat":"Снаряжение","ph":"ph-b","emoji":"⌚","title":"Первый компьютер для дайвинга: на что смотреть","date":"9 апр 2026","read":"7 мин","excerpt":"Дайв-компьютер — это не гаджет ради цифр, а прибор, который считает за тебя азот и держит в безопасных рамках. Разбираю, на что реально смотреть при покупке первого.","body":"<p>Рано или поздно прокатный компьютер с потёртым экраном надоедает, и хочется свой. Это правильное желание: компьютер — единственный прибор, который в реальном времени считает поглощённый азот и говорит, сколько ещё можно оставаться на глубине. Но моделей десятки, и легко переплатить за функции, которые никогда не включишь. Вот на что смотреть.</p><h2>Зачем он вообще нужен</h2><p>Раньше ныряли по таблицам: посчитал на берегу глубину и время, и держись плана. Компьютер делает это непрерывно, учитывая каждое твоё всплытие и заглубление. Он показывает бездекомпрессионный предел (NDL) — сколько минут ещё можно пробыть на текущей глубине, скорость всплытия и время остановки безопасности. Это не роскошь, а базовая безопасность.</p><h2>Алгоритм</h2><p>Большинство современных компьютеров считают по модели Bühlmann ZHL-16 с поправками на консервативность. Для рекреационного дайвинга разница между алгоритмами невелика — гораздо важнее, чтобы ты понимал, что показывает экран, и не «передавливал» пределы. Возможность сделать алгоритм чуть консервативнее — приятный плюс для начинающих.</p><h2>Поддержка найтрокса</h2><p>Берите компьютер с поддержкой Nitrox, даже если пока ныряете на воздухе. Найтрокс — обогащённая кислородом смесь — даёт больше донного времени и меньше усталости, и осваивают его обычно сразу после базового курса. Компьютер без найтрокса вы перерастёте за сезон.</p><blockquote>Хороший первый компьютер — это не тот, у которого больше функций, а тот, чей экран ты мгновенно читаешь под водой.</blockquote><h2>Экран и управление</h2><p>Под водой важна читаемость: крупные цифры, контраст, подсветка. Проверьте, понятно ли с первого взгляда, где глубина, где время, где NDL. Управление одной-двумя кнопками проще, чем мудрёные меню. Размер — дело вкуса: кто-то любит часы на каждый день, кто-то — крупный «бочонок» только для воды.</p><h2>Проверенные модели для старта</h2><p>Из недорогого и надёжного классикой считаются Suunto Zoop Novo и Mares Puck Pro: простые, читаемые, с найтроксом, прощают новичку. Если хочется носить как часы — смотрите в сторону компактных моделей, но будьте готовы доплатить. Не гонитесь за воздушной интеграцией и тех-режимами на старте — это деньги за то, что понадобится нескоро.</p><h2>Уход и привычки</h2><p>Промывайте пресной водой, меняйте батарейку вовремя (севшая батарея под водой — это конец погружения), и всегда сверяйте план с напарником, а не только с экраном. Компьютер — помощник, а не автопилот: думать всё равно придётся самому.</p>"}
-  ];
-
-  /* ---------- RENDER ---------- */
-  function courseCard(c){
-    return `<div class="course ${c.feat?'feat':''}">${c.feat?'<span class="tag">ХИТ</span>':''}
-      <span class="lvl">${c.lvl}</span><h3>${c.name}</h3>
-      <div class="price">${c.price} <small>${c.unit}</small></div>
-      <ul>${c.items.map(i=>`<li>${i}</li>`).join('')}</ul>
-      <button class="btn ${c.feat?'btn-primary':'btn-ghost'}" onclick="go('book')">Записаться</button></div>`;
-  }
-  // courses section removed — no DOM targets needed
-
-  /* ---------- SVG-ИКОНКИ КАТЕГОРИЙ ---------- */
-  const ICON_ATTR='viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
-  const ICONS={
-    'Безопасность':`<svg ${ICON_ATTR}><path d="M12 3l7 2.5v5.5c0 4.2-2.9 7.4-7 8.5-4.1-1.1-7-4.3-7-8.5V5.5z"/><path d="M9 12l2 2 4-4"/></svg>`,
-    'Разбор':`<svg ${ICON_ATTR}><path d="M12 4.5l8.5 14.5H3.5z"/><path d="M12 10v4"/><path d="M12 16.6h.01"/></svg>`,
-    'Техника':`<svg ${ICON_ATTR}><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1"/><path d="M12 12l3.6-2"/><path d="M12 3.5v2M20.5 12h-2M12 20.5v-2M3.5 12h2"/></svg>`,
-    'Снаряжение':`<svg ${ICON_ATTR}><circle cx="8.5" cy="12" r="3.4"/><circle cx="15.5" cy="12" r="3.4"/><path d="M11.9 12h.2"/><path d="M5.1 12H4M20 12h-1.1"/></svg>`,
-    'Путешествие':`<svg ${ICON_ATTR}><path d="M12 21c-4-4-6.5-7-6.5-10.2A6.5 6.5 0 0 1 18.5 10.8C18.5 14 16 17 12 21z"/><circle cx="12" cy="10.8" r="2.2"/></svg>`,
-    'Путь':`<svg ${ICON_ATTR}><path d="M6.5 21V4"/><path d="M6.5 5h10l-2 3 2 3h-10"/></svg>`,
-    'История':`<svg ${ICON_ATTR}><circle cx="12" cy="5" r="2"/><path d="M12 7v13"/><path d="M8.5 10h7"/><path d="M5 14a7 7 0 0 0 14 0"/><path d="M5 14H3.5M19 14h1.5"/></svg>`
-  };
-  const ICON_DEFAULT=`<svg ${ICON_ATTR}><path d="M12 3.5c3.8 4.6 5.8 7.6 5.8 10.3A5.8 5.8 0 0 1 6.2 13.8C6.2 11.1 8.2 8.1 12 3.5z"/></svg>`;
-  function catIcon(cat){return ICONS[cat]||ICON_DEFAULT;}
-  function postCard(p){
-    const i=posts.indexOf(p);
-    return '<article class="post reveal" onclick="openArticle('+i+')"><div class="cover '+p.ph+'">'+catIcon(p.cat)+'</div>'
-      +'<div class="body"><span class="cat">'+p.cat+'</span><h3>'+p.title+'</h3><p>'+p.excerpt+'</p>'
-      +'<span class="date">'+p.date+' · '+p.read+'</span></div></article>';
-  }
-
-  /* ---------- СПОТЫ: фильтр по региону ---------- */
-  let activeSpotFilter='Все';
-  function spotCard(s){
-    const i=spots.indexOf(s);
-    return '<div class="spot reveal" data-i="'+i+'" onclick="openSpot('+i+')">'
-      +'<h4>'+s.t+'</h4><div class="meta"><span>Глубина <b>'+s.depth+'</b></span><span>Уровень <b>'+s.level+'</b></span><span>Видимость <b>'+s.vis+'</b></span></div></div>';
-  }
-  function renderSpots(filter){
-    activeSpotFilter=filter||'Все';
-    const el=document.getElementById('spot-filters');
-    if(el){
-      const cats=['Все',...new Set(spots.map(s=>s.region))];
-      el.innerHTML=cats.map(c=>'<button class="blog-filter'+(c===activeSpotFilter?' active':'')+'" onclick="renderSpots(this.dataset.cat)" data-cat="'+c+'">'+c+'</button>').join('');
-    }
-    const list=activeSpotFilter==='Все'?spots:spots.filter(s=>s.region===activeSpotFilter);
-    const sl=document.getElementById('spot-list');
-    if(sl) sl.innerHTML=list.map(spotCard).join('');
-    runReveal();
-  }
-
-  /* ---------- REVIEWS ---------- */
-  const reviews=[
-    {name:'Антон Р.',role:'Читатель блога · Advanced OWD',text:'Нашёл блог когда искал инфу по Blue Hole перед поездкой. Статья про наркоз реально помогла — пошёл на 32 метра уже зная что ожидать. Подписан, читаю каждый пост.'},
-    {name:'Маша К.',role:'Новичок в дайвинге',text:'Страх глубины у меня был серьёзный. Прочитала статью про панику — первый раз увидела объяснение что происходит с телом, не просто «не бойся». После этого легче пошло.'},
-    {name:'Дима П.',role:'Rescue Diver · бади по Египту',text:'Ныряли вместе в Шарме несколько дней. Паша спокойный, внимательный напарник — следит за группой, не торопит. Разбор погружений после — отдельное удовольствие.'},
-    {name:'Лена В.',role:'OWD · ищет бади',text:'Нашла через страницу бади. Списались, оказались в Дахабе в одно время. Отличный способ не нырять с незнакомцами с дайв-центра — хоть немного понимаешь с кем идёшь.'},
-  ];
-
-  /* ────────── LOGBOOK DATA ────────── */
-  const dives=[
-    {n:41,place:'Рас-Мухаммад, риф Акула',loc:'Шарм-эль-Шейх, Египет',date:'28 мая 2026',
-     depth:'24 м',time:'48 мин',vis:'25 м',note:'Первый раз видел леопардовую мурену в расщелине у Акульего рифа. Течение сильное — держались за стену.'},
-    {n:40,place:'Тистлегорм — кормовой трюм',loc:'Красное море, Египет',date:'26 мая 2026',
-     depth:'30 м',time:'42 мин',vis:'18 м',note:'Третье погружение на Тистлегорм. Наконец зашли в кормовой трюм — мотоциклы BSA в идеальной сохранности.'},
-    {n:39,place:'Тистлегорм — носовая часть',loc:'Красное море, Египет',date:'26 мая 2026',
-     depth:'28 м',time:'38 мин',vis:'20 м',note:'Дневное погружение. Много групп — шумно. Зато свет в трюмах днём совсем другой.'},
-    {n:38,place:'Blue Hole — садло (7 м)',loc:'Дахаб, Египет',date:'19 мая 2026',
-     depth:'18 м',time:'55 мин',vis:'30 м',note:'Остановка на садле — смотрели как фридайверы уходят вниз в арку. Снаряжение не позволяет, но это зрелище.'},
-    {n:37,place:'Blue Hole — вход с берега',loc:'Дахаб, Египет',date:'18 мая 2026',
-     depth:'22 м',time:'52 мин',vis:'28 м',note:'Первое погружение в Blue Hole. Входишь с берега по камням — неудобно, зато без лодок и суеты.'},
-    {n:36,place:'Рас-Умм-Сид, стена',loc:'Шарм-эль-Шейх, Египет',date:'12 мая 2026',
-     depth:'26 м',time:'44 мин',vis:'22 м',note:'Тренировочное погружение на плавучесть перед Дахабом. Инструктор снял видео — смотреть стыдно, но полезно.'},
-    {n:35,place:'Гили Траванган — черепаший риф',loc:'Индонезия',date:'3 апр 2026',
-     depth:'14 м',time:'60 мин',vis:'20 м',note:'Три черепахи за одно погружение. Одна подплыла вплотную — мы оба зависли и смотрели друг на друга.'},
-  ];
-
-  /* ────────── INCIDENTS DATA ────────── */
-  const incidents=[
-    {tag:'Разбор',title:'Почему дайвер не всплыл: история с утяжелением',
-     meta:'Ред Си, 2023 · Источник: DAN Accident Report',
-     summary:'Дайвер с избыточным весом на поясе не смог контролировать плавучесть после потери BCD. Разбираем как правильно проверять снаряжение и зачем нужен быстросъём.',
-     ph:'ph-d', cat:'Разбор'},
-    {tag:'Разбор',title:'Паника на глубине: что происходит с мозгом и как не дать ей захватить',
-     meta:'Сборная статистика PADI · DAN Annual Report',
-     summary:'Большинство инцидентов начинаются не с отказа оборудования, а с паники. Разбираем физиологию, триггеры и конкретные приёмы остановки реакции.',
-     ph:'ph-g', cat:'Разбор'},
-    {tag:'Разбор',title:'Азотный наркоз: когда глубина «бьёт» в голову',
-     meta:'Personal accounts · Diver Magazine',
-     summary:'На 30+ метрах азот начинает вести себя как лёгкий анестетик. Разбираю реальные истории когда это заканчивалось хорошо — и когда нет.',
-     ph:'ph-c', cat:'Разбор'},
-  ];
-
-  /* ────────── ХЕЛПЕР: экранирование пользовательских данных ────────── */
-  function esc(s){
-    return String(s==null?'':s)
-      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-  }
-  // Telegram-хэндл: только латиница/цифры/подчёркивание, 5–32 символа
-  function cleanTgHandle(tg){
-    if(!tg) return '';
-    const h=String(tg).replace(/^@+/,'').trim();
-    return /^[A-Za-z0-9_]{5,32}$/.test(h)?h:'';
-  }
-
-  document.getElementById('reviews').innerHTML=reviews.map(r=>
-    `<div class="review"><div class="stars">★★★★★</div><p>«${r.text}»</p>
-      <div class="who"><div class="av">${r.name[0]}</div><div><b>${r.name}</b><span>${r.role}</span></div></div></div>`).join('');
-
-  /* ---------- HISTORY ROUTING ---------- */
-  // База пути: на GitHub Pages это /<repo>/, иначе корень (workers.dev / локально).
-  const BASE = location.hostname.endsWith('github.io')
-    ? '/' + (location.pathname.split('/').filter(Boolean)[0] || '') + '/'
-    : '/';
-  const DEFAULT_TITLE = document.title;
-  const PAGE_TITLES = {home:'Главная',logbook:'Логбук',blog:'Блог',spots:'Споты',gallery:'Галерея',about:'Обо мне',buddy:'Найти бади',book:'Контакт'};
-  const absUrl = (path)=>location.origin + path;
-  // 3D-погружение — отдельная страница dive/index.html; сцена выбирается хешем (#reef, #thistlegorm, #blue-hole).
-  // Адрес абсолютный от BASE: после pushState относительный «dive/» уехал бы в /spots/dive/.
-  const diveUrl = (scene)=>BASE + 'dive/' + (scene ? '#' + scene : '');
-
-  function setMeta(title, url){
-    document.title = title;
-    const c=document.querySelector('link[rel="canonical"]'); if(c) c.href=url;
-    const o=document.querySelector('meta[property="og:url"]'); if(o) o.setAttribute('content',url);
-  }
-
-  // Транслитерация заголовка в URL-slug: «Почему дайвер не всплыл» → pochemu-dayver-ne-vsplyl
-  const TRANSLIT={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
-  function slugify(s){
-    return (s||'').toLowerCase().split('').map(ch=>TRANSLIT[ch]!==undefined?TRANSLIT[ch]:ch).join('')
-      .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
-  }
-  const findPostBySlug = (slug)=>posts.findIndex(p=>slugify(p.title)===slug);
-  const findSpotBySlug = (slug)=>spots.findIndex(s=>slugify(s.t)===slug);
-
-  // Открыть экран, соответствующий текущему адресу (без записи в историю).
-  function routeFromLocation(){
-    let rel = location.pathname.indexOf(BASE)===0 ? location.pathname.slice(BASE.length) : location.pathname.replace(/^\//,'');
-    rel = decodeURIComponent(rel.replace(/\/+$/,''));
-    const seg = rel.split('/').filter(Boolean);
-    if(seg.length===0) return go('home',{noHistory:true});
-    if(seg[0]==='blog' && seg[1]){ const i=findPostBySlug(seg[1]); return i>=0 ? openArticle(i,{noHistory:true}) : go('blog',{noHistory:true}); }
-    if(seg[0]==='spots' && seg[1]){ const i=findSpotBySlug(seg[1]); return i>=0 ? openSpot(i,{noHistory:true}) : go('spots',{noHistory:true}); }
-    if(PAGE_TITLES[seg[0]]) return go(seg[0],{noHistory:true});
-    return go('home',{noHistory:true});
-  }
-  window.addEventListener('popstate', routeFromLocation);
-
-  /* ---------- БУРГЕР-МЕНЮ (a11y) ---------- */
-  let navReady = false; // не уводить фокус при первой загрузке, только при навигации
-  function toggleNav(btn){
-    const open=document.getElementById('navlinks').classList.toggle('open');
-    btn.setAttribute('aria-expanded', open?'true':'false');
-  }
-  function closeNav(){
-    document.getElementById('navlinks').classList.remove('open');
-    const b=document.querySelector('.burger');
-    if(b) b.setAttribute('aria-expanded','false');
-  }
-
-  /* ---------- ROUTER ---------- */
-  function go(id, opts){
-    opts = opts || {};
-    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-    const pg=document.getElementById('page-'+id);
-    const active=(pg||document.getElementById('page-home'));
-    active.classList.add('active');
-    document.querySelectorAll('.nav-links button[data-nav]').forEach(b=>
-      b.classList.toggle('active',b.dataset.nav===id));
-    closeNav();
-    window.scrollTo({top:0,behavior:'instant'});
-    runReveal();
-    // Перевод фокуса на заголовок экрана — чтобы скринридер объявил новую страницу.
-    if(navReady){
-      const ft=active.querySelector('h1, h2') || active;
-      ft.setAttribute('tabindex','-1');
-      ft.focus({preventScroll:true});
-    }
-    if(id==='home'){renderBlogPreview();renderLogbookPreview();loadStats();}
-    if(id==='about'){renderProgress('progress-block');renderIncidentsPreview();}
-    if(id==='logbook'){renderProgress('progress-logbook');renderLogbookFull();}
-    if(id==='buddy'){renderBuddyList();}
-    if(!opts.noHistory){
-      const url = (id==='home') ? BASE : BASE + id;
-      history.pushState({page:id}, '', url);
-      setMeta(id==='home' ? DEFAULT_TITLE : (PAGE_TITLES[id] ? PAGE_TITLES[id]+' — Глубже' : DEFAULT_TITLE), absUrl(url));
-    }
-  }
-  function openSpot(i, opts){
-    opts = opts || {};
-    const s=spots[i];
-    document.getElementById('sd-title').textContent=s.t;
-    document.getElementById('sd-sub').textContent=s.sub;
-    const hero=document.getElementById('sd-hero');
-    if(s.img){
-      hero.className='';hero.innerHTML='<img class="spot-hero-img" src="'+s.img+'" alt="'+s.t+'" width="800" height="320" loading="lazy"><p class="spot-attr">'+s.attr+'</p>';
-    }else{
-      hero.className='article-hero '+s.ph;hero.textContent=s.emoji;
-    }
-    document.getElementById('sd-cards').innerHTML=
-      [['Глубина',s.depth],['Уровень',s.level],['Темп. воды',s.temp],['Видимость',s.vis]]
-      .map(([k,v])=>`<div class="info-card"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
-    document.getElementById('sd-body').innerHTML=s.body;
-    const dv=document.getElementById('sd-dive');
-    dv.hidden=!s.dive; if(s.dive) dv.href=diveUrl(s.dive);
-    go('spot-detail',{noHistory:true});
-    const url=BASE+'spots/'+slugify(s.t);
-    if(!opts.noHistory) history.pushState({page:'spot-detail',i}, '', url);
-    setMeta(s.t+' — Глубже', absUrl(url));
-  }
-  function renderRelated(p){
-    const el=document.getElementById('art-related'); if(!el) return;
-    let rel=posts.filter(x=>x!==p && x.cat===p.cat);
-    for(const x of posts){ if(rel.length>=3) break; if(x!==p && rel.indexOf(x)<0) rel.push(x); }
-    rel=rel.slice(0,3);
-    if(!rel.length){el.innerHTML='';return;}
-    el.innerHTML='<h2 class="rel-head">Читать дальше</h2><div class="rel-grid">'+rel.map(r=>{
-      const t=r.title.replace(/'/g,"\\'");
-      return `<a class="rel-card" href="${BASE}blog/${slugify(r.title)}/" onclick="openArticleByTitle('${t}');return false"><span class="rel-ic ${r.ph}">${catIcon(r.cat)}</span><span class="rel-txt"><span class="rel-cat">${r.cat}</span><span class="rel-t">${r.title}</span></span></a>`;
-    }).join('')+'</div>';
-  }
-
-  function openArticle(i, opts){
-    opts = opts || {};
-    const p=posts[i];
-    document.getElementById('art-title').textContent=p.title;
-    document.getElementById('art-meta').innerHTML=`<span>${p.cat}</span><span><b>${p.date}</b></span><span>⏱ ${p.read}</span>`;
-    const hero=document.getElementById('art-hero');
-    hero.className='article-hero '+p.ph;hero.innerHTML=catIcon(p.cat);
-    document.getElementById('art-body').innerHTML=p.body;
-    renderRelated(p);
-    go('article',{noHistory:true});
-    const url=BASE+'blog/'+slugify(p.title);
-    if(!opts.noHistory) history.pushState({page:'article',i}, '', url);
-    setMeta(p.title+' — Глубже', absUrl(url));
-  }
-
-  /* ---------- BUBBLES ---------- */
-  const bc=document.getElementById('bubbles');
-  for(let i=0;i<22;i++){const b=document.createElement('i');const s=4+Math.random()*22;
-    b.style.width=b.style.height=s+'px';b.style.left=Math.random()*100+'%';
-    b.style.animationDuration=(7+Math.random()*12)+'s';b.style.animationDelay=(Math.random()*10)+'s';bc.appendChild(b);}
-
-  /* ---------- REVEAL ---------- */
-  let io;
-  function runReveal(){
-    if(io)io.disconnect();
-    io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
-    document.querySelectorAll('.page.active .reveal').forEach(el=>{
-      el.classList.remove('in');
-      // stagger: задержка по позиции среди соседних .reveal
-      const sibs=el.parentNode?[...el.parentNode.children].filter(c=>c.classList&&c.classList.contains('reveal')):[el];
-      el.style.transitionDelay=Math.min(Math.max(sibs.indexOf(el),0),6)*70+'ms';
-      io.observe(el);
-    });
-  }
-  runReveal();
-
-  /* ---------- ШКАЛА ГЛУБИНЫ + ПАРАЛЛАКС HERO ---------- */
-  (function(){
-    const fill=document.getElementById('depth-fill'), read=document.getElementById('depth-read');
-    const rays=document.querySelector('header .rays'), bub=document.getElementById('bubbles');
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let ticking=false;
-    const MAX=42; // м — как макс. глубина в статистике
-    function upd(){
-      ticking=false;
-      const h=document.documentElement;
-      const y=h.scrollTop;
-      if(fill){
-        const sc=h.scrollHeight-h.clientHeight;
-        const pct=sc>10?Math.min(Math.max(y/sc,0),1):0;
-        fill.style.height=(pct*100)+'%';
-        read.innerHTML=Math.round(pct*MAX)+'&nbsp;м';
-      }
-      // лёгкий параллакс декоративных слоёв hero (только вблизи первого экрана)
-      if(!reduce && y<innerHeight){
-        if(rays) rays.style.transform='translateY('+(y*0.3)+'px)';
-        if(bub) bub.style.transform='translateY('+(y*0.15)+'px)';
-      }
-    }
-    addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
-    addEventListener('resize',upd);
-    upd();
-  })();
-
-  /* ---------- SPOT PIN SYNC (map page) ---------- */
-  document.querySelectorAll('.pin').forEach(p=>p.addEventListener('click',()=>openSpot(+p.dataset.i)));
-  // Рендеры главной выполняет go('home') через routeFromLocation при старте.
-
-
-  /* ---------- FORM ---------- */
-
-  function sharesite(){
-    if(navigator.share){
-      navigator.share({title:'Глубже — Павел Смотров',text:'Дайвмастер PADI, обучение с нуля. Красное море и Индонезия.',url:window.location.href});
-    } else {
-      navigator.clipboard.writeText(window.location.href).then(()=>alert('Ссылка скопирована!'));
-    }
-  }
-
-  /* ────────── RENDER: PROGRESS ────────── */
-  function renderProgress(containerId){
-    const total=100, current=41, rescue=true, adv=true, owd=true;
-    const pct=Math.round(current/total*100);
-    document.getElementById(containerId).innerHTML=`
-      <div class="progress-wrap reveal">
-        <div class="progress-title">
-          <h3>Путь к Divemaster PADI</h3>
-          <span>${current} из ${total}+ погружений</span>
-        </div>
-        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
-        <div class="prog-milestones">
-          <span><b>0</b></span>
-          <span>OWD <b>✓</b></span>
-          <span>Advanced <b>✓</b></span>
-          <span>Rescue <b>✓</b></span>
-          <span><b>DM ← цель</b></span>
-        </div>
-        <div class="cert-row">
-          <div class="cert"><div class="c-check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg></div><div class="c-name">Open Water Diver</div><div class="c-date">PADI</div></div>
-          <div class="cert"><div class="c-check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg></div><div class="c-name">Advanced OWD</div><div class="c-date">PADI</div></div>
-          <div class="cert"><div class="c-check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg></div><div class="c-name">Rescue Diver</div><div class="c-date">PADI</div></div>
-          <div class="cert"><div class="c-check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg></div><div class="c-name">EFR</div><div class="c-date">Emergency First Response</div></div>
-          <div class="cert"><div class="c-check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></div><div class="c-name">Divemaster</div><div class="c-date">в процессе</div></div>
-        </div>
-      </div>`;
-    runReveal();
-  }
-
-  /* ────────── RENDER: LOGBOOK PREVIEW (home) ────────── */
-  function makeLogCard(f){
-    const num=f.DiveNumber||'';
-    const date=f.Date?f.Date.split('-').reverse().join('.'):'?';
-    return '<div class="log-card reveal">'
-      +'<div class="log-num">#'+num+'</div>'
-      +'<div class="log-place">'+(f.Place||'')+'</div>'
-      +'<div class="log-date">'+date+' \u00b7 '+(f.Location||'')+'</div>'
-      +'<div class="log-stats">'
-      +(f.Depth?'<div class="log-stat">\u2b07\ufe0f <b>'+f.Depth+'</b></div>':'')
-      +(f.Duration?'<div class="log-stat">\u23f1 <b>'+f.Duration+'</b></div>':'')
-      +(f.Visibility?'<div class="log-stat">\ud83d\udc41 <b>'+f.Visibility+'</b></div>':'')
-      +'</div>'
-      +(f.Notes?'<div class="log-note">'+f.Notes+'</div>':'')
-      +'</div>';
-  }
-  async function renderLogbookPreview(){
-    const el=document.getElementById('logbook-preview');
-    if(!el) return;
-    try{
-      const r=await fetch('https://glubzhe-buddy.bercutishka.workers.dev?action=logbook&limit=3');
-      const data=await r.json();
-      if(!data.records||!data.records.length){el.innerHTML='';return;}
-      el.innerHTML='<div class="logbook-grid">'+data.records.map(function(rec){return makeLogCard(rec.fields);}).join('')+'</div>';
-      runReveal();
-    }catch(e){}
-  }
-
-  /* ────────── RENDER: LOGBOOK FULL ────────── */
-  async function renderLogbookFull(){
-    const el=document.getElementById('logbook-full');
-    if(!el) return;
-    el.innerHTML='<div class="skel skel-row"></div>'.repeat(4);
-    try{
-      const r=await fetch('https://glubzhe-buddy.bercutishka.workers.dev?action=logbook');
-      const data=await r.json();
-      if(!data.records||!data.records.length){
-        el.innerHTML='<div class="buddy-empty">\u041f\u043e\u043a\u0430 \u043d\u0435\u0442 \u0437\u0430\u043f\u0438\u0441\u0435\u0439.</div>';return;
-      }
-      el.innerHTML='<div class="logbook-grid">'+data.records.map(function(rec){return makeLogCard(rec.fields);}).join('')+'</div>';
-      runReveal();
-    }catch(e){
-      el.innerHTML='<div class="buddy-empty">\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044c.</div>';
-    }
-  }
-
-  /* ────────── RENDER: INCIDENTS PREVIEW ────────── */
-  function renderIncidentsPreview(){
-    const el=document.getElementById('incidents-preview');
-    if(!el) return;
-    el.innerHTML=incidents.map(inc=>`
-      <div class="incident-card reveal" onclick="openArticleByTitle('${inc.title.replace(/'/g,"\\'")}')">
-        <div class="inc-tag">${inc.tag}</div>
-        <div class="inc-title">${inc.title}</div>
-        <div class="inc-meta">${inc.meta}</div>
-        <div class="inc-summary">${inc.summary}</div>
-      </div>`).join('');
-    runReveal();
-  }
-
-  /* ────────── RENDER: BUDDY LIST ────────── */
-  async function renderBuddyList(){
-    const el=document.getElementById('buddy-list');
-    if(!el) return;
-    el.innerHTML='<div class="buddy-grid">'+'<div class="skel skel-card"></div>'.repeat(3)+'</div>';
-    try{
-      const r=await fetch('https://glubzhe-buddy.bercutishka.workers.dev?action=active');
-      const data=await r.json();
-      if(!data.records||data.records.length===0){
-        el.innerHTML='<div class="buddy-empty">Пока никого нет — будь первым 👇</div>';
-      } else {
-        el.innerHTML='<div class="buddy-grid">'+data.records.map(function(rec){
-          const f=rec.fields;
-          const init=esc((f.Name||'?')[0].toUpperCase());
-          const handle=cleanTgHandle(f.Telegram);
-          const tgUrl=handle?'https://t.me/'+handle:'';
-          return '<div class="buddy-card reveal">'
-            +'<div class="b-avatar">'+init+'</div>'
-            +'<div class="b-name">'+esc(f.Name)+'</div>'
-            +'<div class="b-level">'+esc(f.Level)+'</div>'
-            +'<div class="b-tags"><span class="b-tag">'+esc(f.Location||'—')+'</span></div>'
-            +'<div class="b-bio">'+esc(f.About)+'</div>'
-            +(tgUrl?'<a class="btn-buddy-contact" href="'+tgUrl+'" target="_blank" rel="noopener">Написать в Telegram</a>':'')
-            +'</div>';
-        }).join('')+'</div>';
-      }
-      runReveal();
-    }catch(e){
-      el.innerHTML='<div class="buddy-empty">Не удалось загрузить список.</div>';
-    }
-    // Загружаем архив пар
-    renderPairs();
-  }
-
-  async function renderPairs(){
-    const el=document.getElementById('pairs-list');
-    if(!el) return;
-    try{
-      const r=await fetch('https://glubzhe-buddy.bercutishka.workers.dev?action=archive');
-      const data=await r.json();
-      if(!data.records||data.records.length===0) return;
-      el.innerHTML=data.records.map(function(rec){
-        const f=rec.fields;
-        const buddy=f.BuddyName?esc(f.Name)+' + '+esc(f.BuddyName):esc(f.Name);
-        return '<div class="pair-card">'
-          +'<div class="pair-names">'+buddy+'</div>'
-          +'<div class="pair-meta">'+esc(f.Location)+(f.TripDate?' · '+esc(f.TripDate):'')+'</div>'
-          +'<div class="pair-story">«'+esc(f.TripStory)+'»</div>'
-          +'</div>';
-      }).join('');
-    }catch(e){
-      // Не выдаём ошибку сети за «историй пока нет»
-      el.innerHTML='<div class="pairs-empty">Не удалось загрузить истории. Обнови страницу или загляни позже.</div>';
-    }
-  }
-
-  /* ────────── BUDDY FORM ────────── */
-  // Инлайн-сообщение под формой вместо alert()
-  function showMsg(el, text, isError){
-    el.textContent=text;
-    el.classList.toggle('error', !!isError);
-    el.style.display='block';
-  }
-  // Достать текст ошибки из ответа: воркер шлёт {error:"строка"}, Airtable — {error:{message}}
-  function errText(data){
-    if(!data||!data.error) return 'Ошибка';
-    return typeof data.error==='string' ? data.error : (data.error.message||'Ошибка');
-  }
-
-  async function submitBuddy(){
-    const n=document.getElementById('b-name').value.trim();
-    const tg=document.getElementById('b-tg').value.trim();
-    const lvl=document.getElementById('b-level').value;
-    const loc=document.getElementById('b-loc').value.trim();
-    const bio=document.getElementById('b-bio').value.trim();
-    const hp=document.getElementById('b-hp').value;
-    const msg=document.getElementById('buddy-msg');
-    if(hp){return;} // honeypot: бот заполнил скрытое поле
-    if(!n||!tg){showMsg(msg,'Укажи имя и Telegram',true);return;}
-    const handle=cleanTgHandle(tg);
-    if(!handle){showMsg(msg,'Telegram укажи в формате @ник (латиница, цифры, _, от 5 символов)',true);return;}
-    const btn=document.querySelector('#page-buddy .btn-primary');
-    btn.disabled=true;btn.textContent='Отправляю...';
-    try{
-      const r=await fetch('https://glubzhe-buddy.bercutishka.workers.dev',{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          Name:n,
-          Telegram:'@'+handle,
-          Level:lvl,
-          Location:loc,
-          About:bio,
-          _hp:hp
-        })
-      });
-      const data=await r.json();
-      if(r.ok&&data.id){
-        showMsg(msg,'Заявка отправлена! Проверю и добавлю в список в течение дня 🤙',false);
-        btn.textContent='Заявка отправлена ✓';
-        document.getElementById('b-name').value='';
-        document.getElementById('b-tg').value='';
-        document.getElementById('b-bio').value='';
-      }else{
-        throw new Error(errText(data));
-      }
-    }catch(e){
-      showMsg(msg,'Не удалось отправить: '+e.message,true);
-      btn.disabled=false;btn.textContent='Добавить меня в список';
-    }
-  }
-
-  /* ────────── openArticleByTitle helper ────────── */
-  function openArticleByTitle(title){
-    const idx=posts.findIndex(p=>p.title===title);
-    if(idx>=0) openArticle(idx);
-  }
-
-
-  /* ────────── LIVE STATS FROM AIRTABLE ────────── */
-  async function loadStats(){
-    try{
-      const r=await fetch('https://glubzhe-buddy.bercutishka.workers.dev?action=stats');
-      const data=await r.json();
-      const diveCount=data.dive_count||'41';
-      const goal=parseInt(data.dive_goal||'100');
-      const current=parseInt(diveCount);
-      const el=document.getElementById('dive-count');
-      if(el) el.textContent=diveCount;
-      const fill=document.querySelector('.prog-fill');
-      if(fill) fill.style.width=Math.round(current/goal*100)+'%';
-      const pt=document.querySelector('.progress-title span');
-      if(pt) pt.textContent=diveCount+' из '+goal+'+ погружений';
-    }catch(e){}
-  }
-
-  /* ────────── BLOG FILTERS ────────── */
-  let activeBlogFilter='Все';
-  function renderBlogFilters(){
-    const cats=['Все',...new Set(posts.map(function(p){return p.cat;}))];
-    const el=document.getElementById('blog-filters');
-    if(!el) return;
-    el.innerHTML=cats.map(function(c){
-      const cls='blog-filter'+(c===activeBlogFilter?' active':'');
-      return '<button class="'+cls+'" onclick="renderBlog(this.dataset.cat)" data-cat="'+c+'">'+c+'</button>';
-    }).join('');
-  }
-  function renderBlog(filter){
-    activeBlogFilter=filter||'Все';
-    renderBlogFilters();
-    const filtered=filter==='Все'?posts:posts.filter(function(p){return p.cat===filter;});
-    const el=document.getElementById('blog-list');
-    if(el) el.innerHTML=filtered.map(postCard).join('');
-    runReveal();
-  }
-
-  // Три свежие статьи на главной (posts отсортированы от новых к старым)
-  function renderBlogPreview(){
-    const el=document.getElementById('blog-preview');
-    if(el) el.innerHTML=posts.slice(0,3).map(postCard).join('');
-    runReveal();
-  }
-
-  async function submitForm(){
-    const n=document.getElementById('f-name').value.trim();
-    const c=document.getElementById('f-contact').value.trim();
-    const type=document.getElementById('f-type').value;
-    const lvl=document.getElementById('f-lvl').value;
-    const msg_text=document.getElementById('f-msg').value.trim();
-    const hp=document.getElementById('f-hp').value;
-    const msgEl=document.getElementById('formMsg');
-    if(hp){return;} // honeypot: бот заполнил скрытое поле
-    if(!n||!c){showMsg(msgEl,'Заполни имя и контакт',true);return;}
-    // контакт — либо email, либо telegram-хэндл (@ник)
-    const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);
-    const isTg=!!cleanTgHandle(c);
-    if(!isEmail&&!isTg){showMsg(msgEl,'Укажи корректный email или Telegram (@ник)',true);return;}
-    const btn=document.querySelector('#page-book .btn-primary');
-    btn.disabled=true;btn.textContent='Отправляю...';
-    try{
-      const r=await fetch('https://formspree.io/f/xykagdvo',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({name:n,contact:c,topic:type,level:lvl,message:msg_text,_gotcha:hp,_subject:'Глубже: '+type+' от '+n})
-      });
-      const data=await r.json();
-      if(r.ok){
-        showMsg(msgEl,'Отправлено! Отвечу в течение дня.',false);
-        btn.textContent='Отправлено';
-        document.getElementById('f-name').value='';
-        document.getElementById('f-contact').value='';
-        document.getElementById('f-msg').value='';
-      }else{
-        throw new Error(data.errors?data.errors.map(function(x){return x.message;}).join(', '):'Ошибка');
-      }
-    }catch(e){
-      showMsg(msgEl,'Не удалось отправить. Напиши: bercutishka@gmail.com',true);
-      btn.disabled=false;btn.textContent='Отправить';
-    }
-  }
-
-  /* ---------- CHATBOT (офлайн, по базе знаний сайта) ---------- */
-  // Бот работает без сервера: распознаёт тему вопроса по ключевым словам
-  // и отвечает, опираясь на данные courses/spots/posts. Так он работает
-  // всегда — и в превью, и на любом хостинге.
-  let chatHistory=[];
-  let chatStarted=false;
-  const suggestions=['Сколько у тебя погружений?','Расскажи про Blue Hole','Как найти бади?','Что такое азотный наркоз?','Как написать Павлу?'];
-
-  function toggleChat(){
-    const p=document.getElementById('chat-panel');
-    const open=p.classList.toggle('open');
-    p.setAttribute('aria-hidden', open?'false':'true');
-    const fab=document.getElementById('chat-fab');
-    fab.setAttribute('aria-expanded', open?'true':'false');
-    fab.setAttribute('aria-label', open?'Закрыть чат':'Открыть чат');
-    if(open && !chatStarted){
-      chatStarted=true;
-      addMsg('bot','Привет! Я помощник блога «Глубже» — отвечу про логбук, споты, поиск бади и разборы. Спрашивай!');
-      renderSugg();
-    }
-    if(open) document.getElementById('chat-input').focus();
-  }
-  function renderSugg(){
-    document.getElementById('chat-sugg').innerHTML=suggestions.map(s=>`<button onclick="quickAsk(this.textContent)">${s}</button>`).join('');
-  }
-  function clearSugg(){document.getElementById('chat-sugg').innerHTML='';}
-  function quickAsk(t){document.getElementById('chat-input').value=t;sendChat();}
-
-  function addMsg(role,text){
-    const body=document.getElementById('chat-body');
-    const d=document.createElement('div');
-    d.className='msg '+(role==='user'?'user':'bot');
-    // поддержка простого переноса строк
-    d.innerHTML=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');
-    body.appendChild(d);
-    body.scrollTop=body.scrollHeight;
-    return d;
-  }
-
-  function norm(s){return s.toLowerCase().replace(/[ё]/g,'е');}
-  function has(t, ...kw){return kw.some(k=>t.includes(k));}
-
-  // Формирует ответ по ключевым словам, опираясь на данные сайта
-  function botReply(q){
-    const t=norm(q);
-
-    // приветствие
-    if(has(t,'привет','здравств','добрый','хай','hello') && t.length<20)
-      return 'Привет! Я помогу найти инфо о блоге, спотах, логбуке или поиске бади. Спрашивай 🤿';
-
-    // про Павла / кто ты
-    if(has(t,'кто ты','кто такой','о себе','о тебе','о павле','павел','кто автор'))
-      return 'Меня зовут Павел Смотров. У меня 41 погружение, сертификат Rescue Diver PADI, иду к Divemaster. Этот блог — открытый дневник пути: логбук, разборы аварий, заметки с погружений.';
-
-    // сколько погружений / прогресс
-    if(has(t,'сколько','погружен','счётчик','логбук','прогресс','сколько нырял','divemaster','диввмастер','дм'))
-      return 'Сейчас у меня 41 погружение. Сертификаты: OWD → Advanced → Rescue Diver. Активно учусь на Divemaster PADI. Весь логбук с заметками по каждому погружению — на странице «Логбук».';
-
-    // бади
-    if(has(t,'бади','buddy','напарник','партнёр','вместе нырять','найти','искать'))
-      return 'На странице «Найти бади» есть список людей которые ищут напарника для погружений. Можешь посмотреть кто есть сейчас — или подать заявку и я добавлю тебя в список. Связываю вручную, никаких алгоритмов.';
-
-    // разборы аварий
-    if(has(t,'авари','инцидент','разбор','случай','погиб','смерть','опасн','dcs','декомпресс','паника','наркоз'))
-      return 'В блоге есть раздел «Разборы» — реальные аварийные случаи из открытых источников (DAN, PADI, Diver Magazine). Разбираю что пошло не так и почему. Посмотри в блоге категорию «Разбор».';
-
-    // споты
-    for(const s of spots){
-      const key=norm(s.t).split(/[ ·]/)[0];
-      if(t.includes(key)
-        ||(/(blue hole|голубая дыра|бл хол)/.test(t)&&/blue/i.test(s.t))
-        ||(/(thistlegorm|тисл|корабль|рэк|wreck)/.test(t)&&/thistle/i.test(s.t))
-        ||(/(гили|индонез|черепах)/.test(t)&&/гили/i.test(s.t))
-        ||(/(ras|рас мох|заповедник|шарм)/.test(t)&&/ras/i.test(s.t))){
-        return s.t+'. '+s.sub+'\n\nГлубина: '+s.depth+'\nУровень: '+s.level+'\nВидимость: '+s.vis+'\n\nПодробнее — на странице «Споты».';
-      }
-    }
-    if(has(t,'спот','место','куда','дайв-сайт','куда поехать','египет','индонезия','красное море','дахаб')){
-      let r='Споты которые я нырял или планирую:\n';
-      spots.forEach(s=>{r+='• '+s.t+' — '+s.sub+'\n';});
-      r+='\nПодробнее про каждый — на странице «Споты».';
-      return r;
-    }
-
-    // снаряжение
-    if(has(t,'снаряж','компьютер','маска','ласты','костюм','bcd','регулятор','найтрокс','nitrox','что взять','что купить')){
-      if(has(t,'найтрокс','nitrox'))
-        return 'Nitrox — воздух с повышенным содержанием кислорода. Дольше донное время, меньше усталость. Советую освоить сразу после OWD — на спотах типа Thistlegorm разница заметна.';
-      if(has(t,'компьютер'))
-        return 'Дайв-компьютер: смотри на алгоритм Bühlmann ZHL-16, поддержку Nitrox и читаемый экран под водой. Для старта Suunto Zoop / Mares Puck Pro — проверенный выбор. Есть статья в блоге про выбор снаряжения.';
-      return 'На первые погружения снаряжение обычно предоставляет дайв-центр. Своё стоит начинать с маски — она должна сидеть плотно. Про гидрокостюм есть отдельная статья в блоге.';
-    }
-
-    // безопасность / здоровье
-    if(has(t,'безопас','опасно','страшно','азот','декомпресс','кессон','здоровье','боюсь','страх','dcs','нарк'))
-      return 'Безопасность — главная тема блога. Есть разборы про панику на глубине, азотный наркоз и декомпрессию. Коротко: не задерживай дыхание, всплывай медленно, делай остановку безопасности. Подробнее — в блоге, раздел «Разборы».';
-
-    // плавание / новичок
-    if(has(t,'плавать','не умею','новичок','первый раз','с нуля','начать нырять'))
-      return 'Для первого погружения в бассейне уметь плавать необязательно — всё под контролем инструктора. Для OWD нужно проплыть 200 м без учёта времени. Если только начинаешь — почитай статью про контроль плавучести в блоге.';
-
-    // написать / связаться
-    if(has(t,'написать','связаться','контакт','написать павлу','как попасть','telegram','телеграм','почта'))
-      return 'Написать мне можно через форму на странице «Контакт» — или в Telegram. Отвечаю обычно в течение дня.';
-
-    // блог / статьи
-    if(has(t,'блог','статья','почитать','написал','что есть')){
-      let r='В блоге:\n';
-      posts.slice(0,5).forEach(p=>{r+='• ('+p.cat+') '+p.title+'\n';});
-      r+='...и ещё '+(posts.length-5)+' статей. Открой раздел «Блог» чтобы увидеть всё.';
-      return r;
-    }
-
-    // курсы (объясняем что не продаём)
-    if(has(t,'курс','обучен','сертификат','padi','учить','записаться','try dive','open water','advanced','rescue'))
-      return 'Я пока не провожу курсы — сам учусь, иду к Divemaster. Если ищешь обучение, могу посоветовать на что обратить внимание при выборе инструктора. Или почитай мой опыт прохождения Rescue в блоге.';
-
-    // цены
-    if(has(t,'цена','стоит','сколько стоит','прайс','деньги','рубли'))
-      return 'Я не продаю курсы и не беру деньги за погружения. Блог бесплатный, бади-матчинг бесплатный. Если ищешь ценник на обучение — нужно смотреть дайв-центры в твоём регионе.';
-
-    // спасибо / пока
-    if(has(t,'спасибо','благодар','пока','до свидан','ок','окей'))
-      return 'Всегда! Если будут вопросы — пиши. Хороших погружений 🌊';
-
-    return 'Хм, не совсем понял вопрос. Я лучше всего помогаю с: логбук и прогресс, споты (Blue Hole, Thistlegorm, Гили...), поиск бади, разборы аварий, снаряжение. Или напиши Павлу напрямую через «Контакт».';
-  }
-
-
-  function sendChat(){
-    const input=document.getElementById('chat-input');
-    const text=input.value.trim();
-    if(!text)return;
-    clearSugg();
-    addMsg('user',text);
-    input.value='';
-    chatHistory.push({role:'user',content:text});
-    const typing=addMsg('bot','печатает…');
-    typing.classList.add('typing');
-    // небольшая задержка для естественности
-    setTimeout(()=>{
-      typing.remove();
-      const reply=botReply(text);
-      addMsg('bot',reply);
-      chatHistory.push({role:'assistant',content:reply});
-      // снова показать пару подсказок
-      if(chatHistory.length<8) renderSugg();
-    }, 450);
-  }
-
-  /* ---------- РЕНДЕР СТАТИКИ (вызываем в конце: renderBlog обращается к
-     activeBlogFilter, объявленному ниже по файлу — из более ранней точки это
-     ReferenceError по TDZ, который обрывал всю инициализацию) ---------- */
-  renderSpots('Все'); // фильтры регионов + карточки спотов
-  renderBlog('Все');  // фильтры категорий + карточки статей (postCard с SVG-иконками)
-
-  document.querySelectorAll('[data-dive]').forEach(a=>{a.href=diveUrl(a.dataset.dive);});
-
-  /* ---------- ROUTING INIT ---------- */
-  (function(){
-    // Восстановление адреса после редиректа из 404.html (deep-link на GitHub Pages).
-    try{
-      const saved = sessionStorage.getItem('spa-path');
-      if(saved){ sessionStorage.removeItem('spa-path'); history.replaceState(null,'',saved); }
-    }catch(e){}
-    // Открыть экран по текущему URL и зафиксировать состояние стартовой записи истории.
-    routeFromLocation();
-    try{ history.replaceState(history.state||{page:'home'}, '', location.href); }catch(e){}
-    navReady = true; // дальше — пользовательская навигация: переводим фокус
-  })();
-</script>
-
-<!-- ============ LOGBOOK ============ -->
-<div class="page" id="page-logbook">
-  <div class="band"><div class="rays"></div><div class="band-inner">
-    <div class="crumb" onclick="go('home')">← На главную</div>
-    <h1>Мой логбук</h1>
-    <p>Открытый дневник погружений. Каждая запись — место, глубина, время, заметки.</p>
-  </div></div>
-  <section><div class="narrow">
-    <div id="progress-logbook"></div>
-
-<div class="dive-map-wrap reveal">
-      <h3>География погружений</h3>
-      <p class="map-sub">Где я нырял и сколько раз.</p>
-      <div class="geo-grid">
-        <div class="geo-card geo-redsea">
-          <div class="geo-flag"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><defs><clipPath id="fEG"><rect width="34" height="24" rx="4"/></clipPath></defs><g clip-path="url(#fEG)"><rect width="34" height="8" fill="#d03a2b"/><rect y="8" width="34" height="8" fill="#f4f4f4"/><rect y="16" width="34" height="8" fill="#1e1e1e"/><circle cx="17" cy="12" r="2.2" fill="#c9a227"/></g></svg></div>
-          <div class="geo-name">Красное море</div>
-          <div class="geo-places">Шарм-эль-Шейх · Дахаб · Тистлегорм · Рас-Мухаммад</div>
-          <div class="geo-count">34 <span>погружения</span></div>
-        </div>
-        <div class="geo-card geo-indo">
-          <div class="geo-flag"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><defs><clipPath id="fID"><rect width="34" height="24" rx="4"/></clipPath></defs><g clip-path="url(#fID)"><rect width="34" height="12" fill="#d03a2b"/><rect y="12" width="34" height="12" fill="#f4f4f4"/></g></svg></div>
-          <div class="geo-name">Индонезия</div>
-          <div class="geo-places">Гили Траванган · черепаший риф</div>
-          <div class="geo-count">7 <span>погружений</span></div>
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:40px" id="logbook-full"></div>
-  </div></section>
-</div>
-
-<!-- ============ BUDDY ============ -->
-<div class="page" id="page-buddy">
-  <div class="band"><div class="rays"></div><div class="band-inner">
-    <div class="crumb" onclick="go('home')">← На главную</div>
-    <h1>Найти бади</h1>
-    <p>Ищу партнёров для совместных погружений. Подбираемся по уровню, локации и датам.</p>
-  </div></div>
-  <section><div class="narrow">
-    <div class="buddy-intro">
-      <p>Нырять в одиночку — против правил. Нырять с рандомом — лотерея. Здесь — люди, которые уже написали что ищут бади. Я связываю вас вручную — никакого алгоритма, только живой контакт.</p>
-    </div>
-    <h2 style="font-size:1.8rem;margin-bottom:24px">Кто ищет бади сейчас</h2>
-    <div class="buddy-grid" id="buddy-list"></div>
-    <div class="buddy-form-wrap">
-      <h3>Хочешь попасть в список?</h3>
-      <p>Заполни короткую анкету — добавлю тебя в течение дня. Никаких регистраций.</p>
-      <div class="form-grid">
-        <div class="field"><label>Имя</label><input id="b-name" type="text" placeholder="Как тебя зовут"></div>
-        <div class="field"><label>Telegram</label><input id="b-tg" type="text" placeholder="@ник"></div>
-        <div class="field"><label>Уровень</label>
-          <select id="b-level">
-            <option>OWD</option><option>Advanced OWD</option><option>Rescue Diver</option>
-            <option>Divemaster</option><option>Инструктор</option>
-          </select></div>
-        <div class="field"><label>Локация / куда хочу</label><input id="b-loc" type="text" placeholder="Египет, Индонезия…"></div>
-        <div class="field full"><label>Пару слов о себе</label>
-          <textarea id="b-bio" placeholder="Сколько погружений, когда планируешь, что ищешь в партнёре…"></textarea></div>
-      </div>
-      <input id="b-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button class="btn btn-primary" style="margin-top:20px;width:100%" onclick="submitBuddy()">Добавить меня в список</button>
-      <p class="form-hint">Ник в Telegram будет виден в публичном списке. Заявка появляется после ручной модерации — обычно в течение дня.</p>
-      <div class="form-msg" id="buddy-msg">Заявка отправлена! Проверю и добавлю в список в течение дня 🤙</div>
-    </div>
-
-    <div class="pairs-section" style="margin-top:64px">
-      <h2>Нашли друг друга</h2>
-      <p class="sub">Пары которые уже ныряли вместе — и написали об этом.</p>
-      <div id="pairs-list"><div class="pairs-empty">Пока историй нет — станьте первыми!</div></div>
-    </div>
-  </div></section>
-</div>
-
+<section id="chat-panel" role="dialog" aria-label="Помощник по сайту" hidden>
+  <div class="chat-h"><b>Помощник по сайту</b><button type="button" id="chat-close" aria-label="Закрыть помощника">✕</button></div>
+  <div id="chat-body" role="log" aria-live="polite"></div>
+  <div id="chat-ask"></div>
+  <form id="chat-form"><label class="vh" for="chat-input">Вопрос</label><input id="chat-input" placeholder="Спроси о дайвинге" autocomplete="off" maxlength="300"><button class="btn" type="submit" aria-label="Отправить">↑</button></form>
+</section>
+<button type="button" id="chat-fab" aria-label="Открыть помощника" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
+
+<dialog id="viewer" aria-label="Просмотр фотографии">
+  <img id="viewer-img" src="data:," alt="">
+  <div class="viewer-bar"><button type="button" data-step="-1" aria-label="Предыдущее фото">←</button><p id="viewer-cap"></p><button type="button" data-step="1" aria-label="Следующее фото">→</button><button type="button" data-close aria-label="Закрыть">✕</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="assets/data.js?v=e9868aab"></script>
+<script src="assets/render.js?v=e0dba5dd"></script>
+<script src="assets/app.js?v=b162252b"></script>
 </body>
 </html>

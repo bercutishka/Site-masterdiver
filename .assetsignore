@@ -5,14 +5,21 @@
 node_modules
 src
 scripts
+test
 .claude
 .git
 *.log
 
-# Пререндер-страницы статей/спотов — для GitHub Pages (раздаёт сам, .assetsignore игнорит).
+# Пререндер-страницы статей, спотов и разделов — для GitHub Pages (раздаёт сам, .assetsignore игнорит).
 # На workers.dev их не раздаём: deep-link там обслуживает SPA-fallback (not_found_handling).
-blog
-spots
+/blog
+/spots
+/logbook
+/tools
+/gallery
+/about
+/buddy
+/book
 
 # конфиги и служебные файлы — не часть сайта
 package.json
