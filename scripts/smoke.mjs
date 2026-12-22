@@ -41,6 +41,16 @@ await check('Pages: index.html отдаётся и похож на сайт', as
   return `${Math.round(html.length / 1024)} КБ`;
 });
 
+await check('Pages: /dive/ (3D-погружение) отдаётся вместе с обложкой', async () => {
+  const r = await fetch(PAGES + 'dive/');
+  expect(r.ok, `HTTP ${r.status}`);
+  const html = await r.text();
+  expect(html.includes('window.SCENES'), 'нет сцен (window.SCENES)');
+  const c = await fetch(PAGES + 'dive/cover.jpg', { method: 'HEAD' });
+  expect(c.ok, `cover.jpg HTTP ${c.status}`);
+  return `${Math.round(html.length / 1024)} КБ`;
+});
+
 // ── Версия воркера (что реально задеплоено) ─────────────────────────────────
 await check('GET ?action=health → 200 + версия воркера', async () => {
   const r = await fetch(`${WORKER}?action=health`);

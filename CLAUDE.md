@@ -19,6 +19,7 @@ Cloudflare Worker, данные — Airtable, контактная форма �
 | `index.html` | **Весь фронтенд в одном файле (~160 КБ).** SPA: данные в JS-массивах, стили в одном `<style>`. Фото вынесены в `img/` (раньше были base64; остались только мелкие SVG-иконки инлайн). |
 | `img/` | Фотографии сайта (hero, галерея, about) — вынесены из base64 в отдельные `.jpg` с `loading="lazy"` (кроме hero). Раздаются как статика. |
 | `blog/<slug>/index.html`, `spots/<slug>/index.html`, `blog/index.html` | **Сгенерированные** пререндер-страницы статей, спотов и листинга блога (мета + текст + JSON-LD в статике). Делает `npm run build` (`scripts/prerender.mjs`) из массивов `posts`/`spots`. Коммитятся; Pages раздаёт. Воркеру не отдаём (в `.assetsignore`: `blog`, `spots`). |
+| `dive/index.html`, `dive/cover.jpg` | **3D-погружение** (`/dive/`) — отдельная самодостаточная страница: WebGL2 без библиотек, геометрия и шейдеры генерируются в коде. Три сцены: `#reef`, `#thistlegorm`, `#blue-hole`. `cover.jpg` — обложка карточки и og-картинка (кадр из сцены). |
 | `scripts/prerender.mjs` | Генератор пререндер-страниц + `sitemap.xml`. Статьи получают `og:type=article`, `article:published_time`, JSON-LD `BlogPosting`. Экспортирует `generate()` — её же использует `npm run check` для проверки актуальности. |
 | `test/worker.test.mjs` | Юнит-тесты воркера (`validateBuddyPayload`, `atQuery`). Запуск: `npm test`. |
 | `src/worker.js` | Cloudflare Worker (ESM). API Airtable + раздача статики. |
@@ -40,6 +41,12 @@ Cloudflare Worker, данные — Airtable, контактная форма �
   Прямые ссылки на GitHub Pages ловит `404.html` (редиректит в SPA через sessionStorage);
   на workers.dev — `assets.not_found_handling: "single-page-application"`.
   Все обработчики принимают `{noHistory:true}`, чтобы не писать в историю при восстановлении.
+- **3D-погружение** — НЕ экран SPA, а отдельная страница `dive/index.html`. Ссылки на неё строй
+  через `diveUrl(scene)` (абсолютно от `BASE`), а не относительным `dive/`: после `pushState`
+  относительный путь ломается. Кнопка на странице спота появляется, если у спота есть поле `dive`.
+  В headless-браузере кадр ставит `__dive.shot(i, глубина, фонарь)` (до загрузки выставь `window.__manual=true`).
+- **Мобильная ширина.** Проверяй `document.documentElement.scrollWidth` против ширины устройства (390),
+  а не `innerWidth`: при переполнении `innerWidth` растёт вместе со страницей и проверка врёт.
 - **Строки в файле очень длинные** (данные статей/спотов). Инструмент Read падает на больших
   кусках — читай маленькими `limit` или через `grep`/`sed -n`.
 - ⚠️ **Порядок инициализации (TDZ).** Весь JS — один классический `<script>`. `function`
