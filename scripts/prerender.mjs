@@ -191,6 +191,7 @@ export function generate() {
   const urls = [
     [SITE, '1.0'],
     [SITE + 'blog/', '0.7'],
+    [SITE + 'dive/', '0.8'],
     ...posts.map(p => [SITE + 'blog/' + slugify(p.title) + '/', '0.8']),
     ...spots.map(s => [SITE + 'spots/' + slugify(s.t) + '/', '0.6']),
   ];

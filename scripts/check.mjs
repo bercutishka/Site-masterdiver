@@ -5,6 +5,7 @@
  *   - wrangler.jsonc: валидный JSON(C) и есть main + assets
  *   - index.html на месте и нетривиальный
  *   - синтаксис встроенного в index.html скрипта
+ *   - dive/index.html (3D-погружение): синтаксис скриптов, обложка, сцены совпадают со spots
  */
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -64,6 +65,22 @@ try {
   else ok('пререндер актуален (' + pages.length + ' файлов: статьи + sitemap)');
 } catch (e) {
   bad('пререндер — ошибка: ' + e.message);
+}
+
+// 6. 3D-погружение: скрипты целы, обложка на месте, у каждого spots[].dive есть сцена
+try {
+  const dive = readFileSync('dive/index.html', 'utf8');
+  const scripts = [...dive.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  if (!scripts.length) throw new Error('нет встроенных скриптов');
+  for (const s of scripts) execFileSync(process.execPath, ['--check'], { input: s });
+  readFileSync('dive/cover.jpg');
+  const ids = new Set([...scripts[0].matchAll(/\{id:'([^']+)'/g)].map((m) => m[1]));
+  const used = [...readFileSync('index.html', 'utf8').matchAll(/"dive":"([^"]+)"/g)].map((m) => m[1]);
+  const lost = used.filter((id) => !ids.has(id));
+  if (lost.length || !used.length) bad('dive — в index.html ссылки на несуществующие сцены: ' + (lost.join(', ') || 'ссылок нет'));
+  else ok('dive/index.html — скрипты без ошибок, сцены: ' + [...ids].join(', '));
+} catch (e) {
+  bad('dive/index.html — ошибка: ' + (e.stderr?.toString() || e.message));
 }
 
 console.log('');
