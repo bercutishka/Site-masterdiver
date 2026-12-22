@@ -129,9 +129,6 @@ body[data-page=article] #read{opacity:1}
 .log-main h3{font-size:21px}.log-w{color:var(--dim);font-size:16px;margin:2px 0 8px}.log-main p{max-width:36em}
 .log-f{display:flex;gap:24px}.log-f dt{font-size:15px;color:var(--dim)}.log-f dd{font-weight:600;white-space:nowrap}
 
-.quotes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px)}
-.quotes p{font:400 19px/1.5 var(--serif)}
-.quotes footer{margin-top:10px;color:var(--dim);font-size:16px}
 .final{padding-top:var(--gap);display:grid;gap:18px;justify-items:start}
 .final h2{font-size:clamp(32px,5vw,60px);max-width:14em}.final p{color:var(--dim);max-width:34em;font-size:19px}
 
@@ -281,7 +278,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #0870804d;outline-offs
   .hero-img img{aspect-ratio:5/4;object-position:60% 35%}
   .facts{gap:14px 30px}.facts dd{font-size:29px}
   .dive img{height:480px;object-position:64% 50%}.dive::after{background:linear-gradient(#03202c00 20%,#03202cf2 78%)}
-  .quotes,.about,.form,.foot .wrap{grid-template-columns:minmax(0,1fr)}
+  .about,.form,.foot .wrap{grid-template-columns:minmax(0,1fr)}
   .cover img{aspect-ratio:16/10}
   .logs li{grid-template-columns:52px minmax(0,1fr);gap:6px 14px}.log-f{grid-column:2;margin-top:6px;flex-wrap:wrap;gap:8px 20px}
   .spec{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:10px;aspect-ratio:auto}.gal a:nth-child(-n+2){grid-row:auto;aspect-ratio:3/4}.gal a{aspect-ratio:4/3}.gal a:last-child{grid-column:1/-1}
