@@ -175,7 +175,7 @@ function renderHome() {
   const el = $('#home-log');
   if (!el.dataset.ok) el.innerHTML = '<div class="skel"></div>';
   api('logbook').then((d) => {
-    el.innerHTML = depthChart(d.records.map((r) => r.fields).slice(0, 7));
+    el.innerHTML = depthChart(d.records.map((r) => r.fields), 7);
     el.dataset.ok = 1;
   }).catch(() => { el.innerHTML = failed('Логбук не загрузился.', 'renderHome'); });
 }
@@ -195,20 +195,22 @@ function loadStats() {
 /* ── Логбук ──────────────────────────────────────────────────────────────── */
 const metres = (s) => parseFloat(String(s || '').replace(',', '.')) || 0;
 // Погружения висят от поверхности вниз: длина столбца равна глубине
-function depthChart(list) {
+function depthChart(list, limit) {
+  list = list.filter((f) => metres(f.Depth)).slice(0, limit); // без глубины рисовать нечего
   const max = Math.max(30, ...list.map((f) => metres(f.Depth)));
   const rows = list.slice().sort((a, b) => (a.DiveNumber || 0) - (b.DiveNumber || 0));
   return '<ol class="chart">' + rows.map((f) => {
     const m = metres(f.Depth);
-    return '<li style="--h:' + (m / max).toFixed(3) + '"><span class="bar"><b>' + (m ? m + ' м' : '?') + '</b></span>'
-      + '<span class="chart-t">' + esc(f.Place) + '</span><span class="chart-d">№ ' + esc(f.DiveNumber) + ' · ' + ruDate(f.Date) + '</span></li>';
+    return '<li style="--h:' + (m / max).toFixed(3) + '"><span class="bar"><b>' + m + ' м' + '</b></span>'
+      + '<span class="chart-t">' + esc(f.Place) + '</span><span class="chart-d">' + [f.DiveNumber && '№ ' + esc(f.DiveNumber), ruDate(f.Date)].filter(Boolean).join(' · ') + '</span></li>';
   }).join('') + '</ol>';
 }
-function logRow(f) {
+function logRow(f) { // пустые поля не показываем: у старых погружений записано не всё
+  const facts = [['Глубина', f.Depth], ['Время', f.Duration], ['Видимость', f.Visibility]].filter((x) => x[1]);
   return '<li class="log"><span class="log-n">' + esc(f.DiveNumber) + '</span>'
-    + '<div class="log-main"><h3>' + esc(f.Place) + '</h3><p class="log-w">' + esc(f.Location) + ', ' + ruDate(f.Date) + '</p>'
+    + '<div class="log-main"><h3>' + esc(f.Place) + '</h3><p class="log-w">' + [esc(f.Location), ruDate(f.Date)].filter(Boolean).join(', ') + '</p>'
     + (f.Notes ? '<p>' + esc(f.Notes) + '</p>' : '') + '</div>'
-    + '<dl class="log-f"><div><dt>Глубина</dt><dd>' + esc(f.Depth || '—') + '</dd></div><div><dt>Время</dt><dd>' + esc(f.Duration || '—') + '</dd></div><div><dt>Видимость</dt><dd>' + esc(f.Visibility || '—') + '</dd></div></dl></li>';
+    + '<dl class="log-f">' + facts.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl></li>';
 }
 function renderLogbook() {
   loadStats();
@@ -217,7 +219,7 @@ function renderLogbook() {
   api('logbook').then((d) => {
     const list = d.records.map((r) => r.fields);
     el.innerHTML = list.length
-      ? '<div class="deep">' + depthChart(list.slice(0, 12)) + '</div><ul class="logs">' + list.map(logRow).join('') + '</ul>'
+      ? '<div class="deep">' + depthChart(list, 12) + '</div><ul class="logs">' + list.map(logRow).join('') + '</ul>'
       : '<div class="note">Записей пока нет.</div>';
     el.dataset.ok = 1;
   }).catch(() => { el.innerHTML = failed('Логбук не загрузился.', 'renderLogbook'); });
